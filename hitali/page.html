@@ -253,6 +253,14 @@ section.block#order{padding-bottom:76px}
 }
 
 /* legal pages, footer details */
+.cancel-note{margin-top:.9rem;font-size:.9rem;color:var(--muted)}
+.cancel-note button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:700 .9rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.steps-legal{padding-inline-start:22px;margin-top:6px}
+.steps-legal li{margin-top:6px}
+.refund-table{margin-top:8px;border:1px solid #d9e3e2;border-radius:12px;overflow:hidden}
+.refund-table [role=row]{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:10px 14px}
+.refund-table [role=row]+[role=row]{border-top:1px solid #d9e3e2}
+@media (max-width:520px){.refund-table [role=row]{grid-template-columns:1fr;gap:2px}}
 .price-note{margin-top:.5rem;font-size:.85rem;color:var(--muted)}
 .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
 .legal-links button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:500 .85rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -537,6 +545,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
           <a class="btn btn-primary" href="__WA__" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
           <a class="btn btn-glass" href="tel:+972526879434">להתקשר</a>
         </div>
+        <p class="cancel-note">אפשר לבטל עסקה תוך 14 יום לפי חוק הגנת הצרכן. <button type="button" data-dialog="dlg-cancel">איך מבטלים</button></p>
         <ul class="who">
           <li><b>לעצמך</b><span>טקס קטן על השולחן, שמזכיר כל בוקר במה בוחרים להאמין.</span></li>
           <li><b>מתנה עם משמעות</b><span>לחג, לבית חדש, ליום הולדת, או סתם כך.</span></li>
@@ -606,11 +615,22 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
   <div class="legal-in">
     <div class="legal-top"><h2 id="dlg-cancel-h">ביטול עסקה והחזרות</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
     <p class="legal-date">בהתאם לחוק הגנת הצרכן, התשמ״א–1981, ולתקנות הגנת הצרכן (ביטול עסקה)</p>
-    <h3>איך מבטלים</h3><p>אפשר לבטל בהודעה בוואטסאפ או בטלפון <span dir="ltr">052-6879434</span>. ציינו שם מלא, טלפון ותאריך ההזמנה.</p>
     <p><a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%91%D7%A7%D7%A9/%D7%AA%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%A9%D7%9D%3A%20___%20%2C%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94%3A%20___" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>שליחת בקשת ביטול בוואטסאפ</a></p>
-    <h3>תוך כמה זמן</h3><p>אפשר לבטל עסקה תוך 14 ימים מיום קבלת המוצר, או מיום קבלת המסמך עם פרטי העסקה, לפי המאוחר מביניהם. אזרח ותיק (מגיל 65), אדם עם מוגבלות ועולה חדש (עד 5 שנים מיום העלייה) רשאים לבטל עסקה שנעשתה בשיחה, כולל שיחה בטלפון או בוואטסאפ, תוך 4 חודשים, בתנאי שהמוצר לא נעשה בו שימוש.</p>
-    <h3>החזרת המוצר</h3><p>יש להחזיר את המוצר באריזתו, כשלא נעשה בו שימוש. ההחזרה תתואם איתכם: <mark class="todo">[להשלים: איסוף / הבאה לנקודה / משלוח חזרה]</mark>.</p>
-    <h3>החזר כספי ודמי ביטול</h3><p>ההחזר יבוצע תוך 14 ימים מקבלת הודעת הביטול, באמצעי התשלום ששולם. בביטול שלא בשל פגם ייגבו דמי ביטול של 5% ממחיר העסקה או 100 ₪, לפי הנמוך מביניהם. אם המוצר פגום, לא סופק במועד או לא תאם את ההזמנה, יוחזר מלוא הסכום ללא דמי ביטול.</p>
+    <p>אפשר גם להתקשר: <span dir="ltr">052-6879434</span>.</p>
+    <h3>איך זה עובד</h3>
+    <ol class="steps-legal">
+      <li><b>שולחים הודעת ביטול</b> בוואטסאפ או בטלפון, עם שם מלא, טלפון ותאריך ההזמנה.</li>
+      <li><b>מקבלים אישור</b> מאיתנו שהבקשה התקבלה.</li>
+      <li><b>מחזירים את המוצר</b> באריזתו, שלם וכשלא נעשה בו שימוש. אופן ההחזרה (הבאה, משלוח או איסוף) מתואם איתכם בוואטסאפ.</li>
+      <li><b>מקבלים החזר כספי</b> תוך 14 ימים מיום הודעת הביטול, בביט או בהעברה בנקאית, כמו ששילמתם.</li>
+    </ol>
+    <h3>עד מתי אפשר לבטל</h3><p>תוך 14 ימים מיום קבלת המוצר, או מיום קבלת המסמך עם פרטי העסקה, לפי המאוחר מביניהם. אזרח ותיק (מגיל 65), אדם עם מוגבלות ועולה חדש (עד 5 שנים מיום העלייה) רשאים לבטל עסקה שנעשתה בשיחה, כולל בטלפון או בוואטסאפ, תוך 4 חודשים, בתנאי שהמוצר לא נעשה בו שימוש.</p>
+    <h3>כמה כסף מקבלים בחזרה</h3>
+    <div class="refund-table" role="table" aria-label="דוגמה להחזר על הזמנה של 220 ₪">
+      <div role="row"><span role="cell">ביטול בלי פגם במוצר (התחרטות)</span><span role="cell"><b>209 ₪</b> (דמי ביטול 11 ₪, שהם 5%)</span></div>
+      <div role="row"><span role="cell">המוצר פגום, לא הגיע בזמן או לא תאם את ההזמנה</span><span role="cell"><b>220 ₪</b> מלאים, בלי דמי ביטול</span></div>
+    </div>
+    <p>דמי הביטול הם 5% ממחיר העסקה או 100 ₪, לפי הנמוך מביניהם.</p>
   </div>
 </dialog>
 <dialog class="legal" id="dlg-privacy" aria-labelledby="dlg-privacy-h">
