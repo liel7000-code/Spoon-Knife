@@ -251,6 +251,11 @@ section.block#order{padding-bottom:76px}
 }
 
 /* ---------- accessibility tool ---------- */
+.bar-end{display:flex;align-items:center;gap:8px}
+.a11y-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,82,84,.35);background:#fff;color:#1F5254;font:600 14px/1 var(--font-main);cursor:pointer}
+.a11y-top svg{width:20px;height:20px}
+.a11y-top:hover{background:#E3F1EF}
+.a11y-top:focus-visible{outline:3px solid #1F5254;outline-offset:2px}
 .a11y-btn{position:fixed;z-index:190;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#1F5254;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}
 .a11y-btn:hover{transform:scale(1.06)}
 .a11y-btn svg{width:30px;height:30px}
@@ -308,6 +313,11 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
   *{transition:none!important}
 }
 </style>
+<script>
+/* accessibility: apply the visitor's saved settings before the page paints */
+(function(){try{var s=JSON.parse(localStorage.getItem('hitali-a11y')||'null');if(!s)return;var c=document.documentElement.classList;
+if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.modes[k]&&/^[a-z]+$/.test(k))c.add('a11y-'+k)}catch(e){}})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -332,7 +342,10 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
     <a href="#order" class="nav-item">למי זה מתאים</a>
     <a href="#order" class="nav-item">הזמנה</a>
   </nav>
-  <a class="btn btn-primary" href="__WA__" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
+  <div class="bar-end">
+   <button class="a11y-top" type="button" data-a11y-open aria-controls="a11yPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg>נגישות</button>
+   <a class="btn btn-primary" href="__WA__" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
+  </div>
  </div>
 </header>
 
@@ -525,7 +538,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 
 
 
-<button class="a11y-btn" id="a11yBtn" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg></button>
+<button class="a11y-btn" id="a11yBtn" type="button" data-a11y-open aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg></button>
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="false" aria-labelledby="a11yTitle" hidden>
   <div class="a11y-head"><h2 id="a11yTitle">התאמות נגישות</h2><button class="a11y-x" id="a11yClose" type="button" aria-label="סגירת תפריט הנגישות">×</button></div>
   <div class="a11y-size" role="group" aria-label="גודל טקסט"><span>גודל טקסט</span><div><button type="button" id="a11yMinus" aria-label="הקטנת טקסט">א-</button><button type="button" id="a11yPlus" aria-label="הגדלת טקסט">א+</button></div></div>
@@ -538,6 +551,36 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
   </details>
 </div>
 <div class="a11y-guide" id="a11yGuide" hidden></div>
+<script>
+/* accessibility tool: standalone, runs even if the rest of the page's script fails */
+(function(){
+  var root=document.documentElement,panel=document.getElementById('a11yPanel'),guide=document.getElementById('a11yGuide'),btn=document.getElementById('a11yBtn');
+  if(!panel)return;
+  var openers=[].slice.call(document.querySelectorAll('[data-a11y-open]')),last=btn;
+  var st={fs:0,modes:{}},KEY='hitali-a11y';
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&typeof sv==='object')st={fs:sv.fs||0,modes:sv.modes||{}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function still(on){try{document.dispatchEvent(new CustomEvent('a11y:still',{detail:on}))}catch(e){}}
+  function apply(){
+    root.classList.remove('a11y-fs-1','a11y-fs-2','a11y-fs-3');if(st.fs>0)root.classList.add('a11y-fs-'+st.fs);
+    [].forEach.call(panel.querySelectorAll('.a11y-opt'),function(b){var m=b.getAttribute('data-mode'),on=!!st.modes[m];root.classList.toggle('a11y-'+m,on);b.setAttribute('aria-pressed',on?'true':'false')});
+    if(guide)guide.hidden=!st.modes.guide;
+  }
+  function setOpen(on,from){panel.hidden=!on;openers.forEach(function(o){o.setAttribute('aria-expanded',on?'true':'false')});
+    if(on){last=from||btn;var x=panel.querySelector('.a11y-x');if(x)x.focus()}else if(last)last.focus()}
+  openers.forEach(function(o){o.addEventListener('click',function(){setOpen(panel.hidden,o)})});
+  var cl=document.getElementById('a11yClose');if(cl)cl.addEventListener('click',function(){setOpen(false)});
+  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&!panel.hidden)setOpen(false)});
+  document.getElementById('a11yPlus').addEventListener('click',function(){st.fs=Math.min(3,st.fs+1);apply();save()});
+  document.getElementById('a11yMinus').addEventListener('click',function(){st.fs=Math.max(0,st.fs-1);apply();save()});
+  [].forEach.call(panel.querySelectorAll('.a11y-opt'),function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-mode');st.modes[m]=!st.modes[m];apply();save();if(m==='still')still(!!st.modes[m])})});
+  document.getElementById('a11yReset').addEventListener('click',function(){var wasStill=!!st.modes.still;st={fs:0,modes:{}};apply();save();if(wasStill)still(false)});
+  if(guide){guide.style.top='50%';
+    addEventListener('mousemove',function(e){if(!guide.hidden)guide.style.top=e.clientY+'px'});
+    addEventListener('touchmove',function(e){if(!guide.hidden&&e.touches[0])guide.style.top=e.touches[0].clientY+'px'},{passive:true})}
+  apply();
+})();
+</script>
 <div class="dock" aria-label="הזמנה מהירה">
   <span class="p">220 ₪<small>קופסת הִתְעַלִי</small></span>
   <a class="btn btn-primary" href="__WA__" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
@@ -668,6 +711,9 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
   }
   animate();
   var paused=false,pb=document.getElementById('pause');
+  function setPaused(on){paused=on;document.body.classList.toggle('paused',on);pb.setAttribute('aria-pressed',on?'true':'false');pb.textContent=on?'הפעלת התנועה':'עצירת התנועה'}
+  if(root.classList.contains('a11y-still'))setPaused(true);
+  document.addEventListener('a11y:still',function(e){setPaused(!!e.detail)});
   pb.addEventListener('click',function(){paused=!paused;document.body.classList.toggle('paused',paused);pb.setAttribute('aria-pressed',paused?'true':'false');pb.textContent=paused?'הפעלת התנועה':'עצירת התנועה'});
 
   /* rising water bubbles */
@@ -730,38 +776,6 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
     logo.onload=function(){if(ready)draw(performance.now())};
     size();var rt2;addEventListener('resize',function(){clearTimeout(rt2);rt2=setTimeout(size,150)});
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!ready)size();if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
-  })();
-
-  /* accessibility tool */
-  (function(){
-    var root=document.documentElement,btn=document.getElementById('a11yBtn'),panel=document.getElementById('a11yPanel'),guide=document.getElementById('a11yGuide');
-    var st={fs:0,modes:{}},KEY='hitali-a11y';
-    try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')st={fs:saved.fs||0,modes:saved.modes||{}}}catch(e){}
-    function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-    function apply(){
-      root.classList.remove('a11y-fs-1','a11y-fs-2','a11y-fs-3');if(st.fs>0)root.classList.add('a11y-fs-'+st.fs);
-      document.querySelectorAll('.a11y-opt').forEach(function(b){var m=b.dataset.mode,on=!!st.modes[m];root.classList.toggle('a11y-'+m,on);b.setAttribute('aria-pressed',on?'true':'false')});
-      guide.hidden=!st.modes.guide;
-      var still=!!st.modes.still;
-      if(still&&!paused){paused=true;document.body.classList.add('paused');pb.setAttribute('aria-pressed','true');pb.textContent='הפעלת התנועה'}
-    }
-    function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');panel.querySelector('.a11y-x').focus()}
-    function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}
-    btn.addEventListener('click',function(){panel.hidden?open():close()});
-    document.getElementById('a11yClose').addEventListener('click',close);
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close()});
-    document.getElementById('a11yPlus').addEventListener('click',function(){st.fs=Math.min(3,st.fs+1);apply();save()});
-    document.getElementById('a11yMinus').addEventListener('click',function(){st.fs=Math.max(0,st.fs-1);apply();save()});
-    document.querySelectorAll('.a11y-opt').forEach(function(b){b.addEventListener('click',function(){var m=b.dataset.mode;st.modes[m]=!st.modes[m];
-      if(m==='still'&&!st.modes[m]&&paused){paused=false;document.body.classList.remove('paused');pb.setAttribute('aria-pressed','false');pb.textContent='עצירת התנועה'}
-      apply();save()})});
-    document.getElementById('a11yReset').addEventListener('click',function(){st={fs:0,modes:{}};
-      if(paused){paused=false;document.body.classList.remove('paused');pb.setAttribute('aria-pressed','false');pb.textContent='עצירת התנועה'}
-      apply();save()});
-    addEventListener('mousemove',function(e){if(!guide.hidden)guide.style.top=e.clientY+'px'});
-    addEventListener('touchmove',function(e){if(!guide.hidden&&e.touches[0])guide.style.top=e.touches[0].clientY+'px'},{passive:true});
-    guide.style.top='50%';
-    apply();
   })();
 
   /* copy phone */
