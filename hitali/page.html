@@ -142,17 +142,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 section.block{height:100vh;height:100svh;min-height:640px;padding-block:clamp(104px,13vh,130px) clamp(40px,6vh,64px);display:flex;flex-direction:column}
 section.block > .gut{width:100%}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
-.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.6rem}
-.word{min-height:44px;font:400 16px/1 var(--font-main);color:var(--teal);background:rgba(255,255,255,.6);border:1px solid rgba(184,151,63,.55);border-radius:999px;padding:10px 16px;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
-.word:hover{border-color:var(--gold);background:#fff}
-.word:focus-visible{outline:2px solid var(--teal-deep);outline-offset:3px}
-.word[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.affirm{margin-top:1.2rem;min-height:3em;font-family:var(--font-heading);font-size:clamp(1.4rem,2.2vw,1.8rem);line-height:1.35;color:var(--brown);transition:opacity .35s}
-.affirm.fade{opacity:0}
-.turner{position:relative;justify-self:center;width:min(100%,56vh,440px);aspect-ratio:1;margin-top:25px}
-.turner img{width:100%;border-radius:50%;box-shadow:0 34px 60px -30px rgba(31,82,84,.55);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
-.turner::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--gold);opacity:.5;pointer-events:none}
-.turner .pin{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:14px;height:18px;color:var(--gold)}
 
 .ritual-pic{margin:0;overflow:hidden;border-radius:18px;box-shadow:0 34px 60px -36px rgba(31,82,84,.55)}
 .ritual-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
@@ -249,9 +238,7 @@ section.block#order{padding-bottom:76px}
   .grid2{grid-template-columns:minmax(0,1fr)}
   section.block{height:auto;min-height:100svh}
   .ritual-pic img,.lid img{aspect-ratio:2/1;object-fit:cover}
-  .turner{width:min(70%,46vh,360px)}
-  .turner{width:min(80%,360px);margin-top:1.4rem}
-}
+    }
 @media (max-width:640px){
   .bar .btn{display:none}
   .who li{grid-template-columns:1fr;gap:2px}
@@ -288,7 +275,6 @@ section.block#order{padding-bottom:76px}
   <a class="logo" href="#top" aria-label="משינוי לריפוי – לראש הדף"><img src="img/logo.webp" width="900" height="482" alt="משינוי לריפוי"></a>
   <nav class="nav" aria-label="ניווט">
     <a href="#top" class="nav-item active">בית</a>
-    <a href="#words" class="nav-item">המילים</a>
     <a href="#ritual" class="nav-item">איך משתמשים</a>
     <a href="#packages" class="nav-item">חבילות עץ</a>
     <a href="#order" class="nav-item">למי זה מתאים</a>
@@ -348,28 +334,6 @@ section.block#order{padding-bottom:76px}
           <button class="pause" id="pause" type="button" aria-pressed="false">עצירת התנועה</button>
         </div>
         <p class="side-title" aria-hidden="true">שינוי גדול<br><em>בלגימה קטנה</em></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="words" aria-labelledby="words-h">
-    <div class="gut grid2">
-      <div>
-        <span class="eyebrow">תידור הגשמה עצמית</span>
-        <h2 class="h2" id="words-h">בחרו מילה<br>לשתות איתה.</h2>
-        <div class="words" role="group" aria-label="המילים שעל התחתית">
-          <button class="word" type="button" data-a="-7" data-t="יש בי ביטחון בדרך שלי. כל צעד מוביל למקום הנכון." aria-pressed="true">ביטחון</button>
-          <button class="word" type="button" data-a="54" data-t="מגיע לי טוב, בדיוק כמו שאני." aria-pressed="false">ערך עצמי</button>
-          <button class="word" type="button" data-a="117" data-t="הלב שלי פתוח לתת ולקבל אהבה." aria-pressed="false">אהבה</button>
-          <button class="word" type="button" data-a="180" data-t="יש לי די. שמחה במה שיש, ובמה שעוד בדרך." aria-pressed="false">סיפוק</button>
-          <button class="word" type="button" data-a="-106" data-t="הכל לטובה. שהכל נהיה בדברו." aria-pressed="false">אמונה</button>
-          <button class="word" type="button" data-a="-46" data-t="אוהבת את מה שיש, כמו שהוא. משם מתחיל השינוי." aria-pressed="false">קבלה</button>
-        </div>
-        <p class="affirm" id="affirm" aria-live="polite">יש בי ביטחון בדרך שלי. כל צעד מוביל למקום הנכון.</p>
-      </div>
-      <div class="turner">
-        <svg class="pin" aria-hidden="true"><use href="#i-dropline"/></svg>
-        <img id="turnImg" src="img/wood-hagshama.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור הגשמה עצמית: מגן דוד זהוב עם המילים ביטחון, ערך עצמי, אהבה, סיפוק, אמונה וקבלה">
       </div>
     </div>
   </section>
@@ -652,15 +616,6 @@ section.block#order{padding-bottom:76px}
   }
   if(!reduce)setInterval(createBubble,400);
 
-
-  /* words turn the coaster */
-  var words=document.querySelectorAll('.word'),aff=document.getElementById('affirm'),turn=document.getElementById('turnImg'),rot=7;
-  turn.style.transform='rotate('+rot+'deg)';
-  words.forEach(function(b){b.addEventListener('click',function(){
-    words.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var target=-parseFloat(b.dataset.a),d=((target-rot)%360+540)%360-180;rot+=d;turn.style.transform='rotate('+rot+'deg)';
-    aff.classList.add('fade');setTimeout(function(){aff.textContent=b.dataset.t;aff.classList.remove('fade')},reduce?0:300);
-  })});
 
   /* copy phone */
   var cb=document.getElementById('copy'),num=document.getElementById('phone');
