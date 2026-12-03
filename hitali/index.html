@@ -276,6 +276,18 @@ section.block.crystal{height:auto;min-height:100vh;min-height:100svh}
 .crystal-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .crystal-pic:hover img{transform:scale(1.03)}
 @media (max-width:900px){.crystal-pic{width:min(100%,420px)}}
+section.block.card-sec{height:auto;min-height:100vh;min-height:100svh}
+.card-pic{margin:1.6rem 0 0;overflow:hidden;border-radius:14px;box-shadow:0 34px 60px -36px rgba(31,82,84,.55)}
+.card-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.card-pic:hover img{transform:scale(1.02)}
+.card-text{background:rgba(255,255,255,.7);border:1px solid var(--glass-border);border-radius:18px;padding:22px 24px;font-size:1rem;line-height:1.75;color:var(--ink)}
+.card-text h3{font-family:var(--font-heading);font-weight:500;font-size:1.5rem;color:var(--brown);margin-top:2px}
+.card-text h4{font-size:1.05rem;font-weight:700;color:var(--teal-deep);margin-top:14px}
+.card-text p{margin-top:8px}
+.card-text ol{padding-inline-start:22px;margin-top:6px}
+.card-text li{margin-top:6px}
+.card-bsd{font-size:.8rem;color:var(--muted);margin-top:0!important}
+.card-sign{margin-top:14px!important;font-weight:600;color:var(--teal-deep)}
 .price-note{margin-top:.5rem;font-size:.85rem;color:var(--muted)}
 .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
 .legal-links button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:500 .85rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -389,6 +401,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
     <a href="#top" class="nav-item active">בית</a>
     <a href="#ritual" class="nav-item">איך משתמשים</a>
     <a href="#crystal" class="nav-item">קריסטל ומדבקה</a>
+    <a href="#card" class="nav-item">הגלויה</a>
     <a href="#packages" class="nav-item">חבילות עץ</a>
     <a href="#order" class="nav-item">למי זה מתאים</a>
     <a href="#order" class="nav-item">הזמנה</a>
@@ -483,6 +496,35 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
         <p class="safety"><b>חשוב:</b> קריסטל הקוורץ לא נועד לבליעה. שומרים את הבקבוק עם הקריסטל הרחק מהישג ידם של ילדים קטנים, ומוציאים את הקריסטל לפני שטיפת הבקבוק במדיח.</p>
       </div>
       <figure class="crystal-pic"><img src="img/box-open.webp" width="1035" height="1153" loading="lazy" alt="קופסת הִתְעַלִי פתוחה: ערימת תחתיות עץ עם קריסטל קוורץ שקוף למעלה, ולצידן מדבקת מגן דוד זהובה עם הכיתוב ונתתי לכם מים חיים"></figure>
+    </div>
+  </section>
+
+  <section class="block card-sec" id="card" aria-labelledby="card-h">
+    <div class="gut grid2">
+      <div>
+        <span class="eyebrow">הגלויה שבקופסה</span>
+        <h2 class="h2" id="card-h">הסיפור שמאחורי התחתיות.</h2>
+        <figure class="card-pic"><img src="img/card.webp" width="1560" height="1083" loading="lazy" alt="גלויית הִתְעַלִי שמגיעה בקופסה, עם הסבר על תידור המים והוראות שימוש. הנוסח המלא מופיע כטקסט ליד התמונה."></figure>
+      </div>
+      <article class="card-text" aria-label="נוסח הגלויה">
+        <p class="card-bsd">בס״ד</p>
+        <h3>הִתְעַלִי · תחתיות מתדרות מים</h3>
+        <p><b>תני לכוונה שלך להדהד בכל לגימה!</b></p>
+        <p>ביהדות, המים הם מקור חיים, טיהור וברכה. תפילת „שהכל נהיה בדברו״ היא התידור החזק ביותר למים, שכן את הכל הוא ברא.</p>
+        <p>מים רבים לא יכבו את האהבה ורוח אלוהים על פני המים.</p>
+        <p>בהשראת ניסוייו של החוקר היפני מסרו אמוטו, שחקר את הקשר בין מילים, תפילות ומבנה גבישי המים, נולדו התחתיות המתדרות מים.</p>
+        <p>בניסוייו חשף אמוטו מים למילים, לתפילות ולמסרים שונים, ולאחר מכן הקפיא אותם וצילם את גבישי הקרח שנוצרו.</p>
+        <p>הוא הציג כיצד מים שנחשפו למילים חיוביות כמו אהבה והודיה יצרו גבישים סימטריים ומרהיבים, בעוד מים שנחשפו למילים שליליות יצרו גבישים בלתי סדירים.</p>
+        <p>כל תחתית נושאת תפילה ותדר ייחודי, המזמין אותך להפוך את שתיית המים לחוויה של חיבור, אנרגיה ומגנוט לחייך.</p>
+        <p>בחרי את התדרים שתרצי לזמן לחייך, התחברי אליהם בכל לגימה ואפשרי להם להדהד מתוכך אל העולם.</p>
+        <h4>הוראות שימוש</h4>
+        <ol>
+          <li>לערכה מצורפת מדבקת תידור לבקבוק וקריסטל הקוורץ, הגנרטור של כל הקריסטלים, שיחזק את תידור המים. הכניסי את הקריסטל לתוך הבקבוק ואת המדבקה הדביקי על צידו.</li>
+          <li>הניחי כוס מים על התחתית למשך 3 דקות לפחות.</li>
+          <li>התחברי לתפילה, נשמי עמוק ושתי בהנאה.</li>
+        </ol>
+        <p class="card-sign">הִתְעַלִי · כי שינוי גדול מתחיל בלגימה קטנה. · <span dir="ltr">052-6879434</span></p>
+      </article>
     </div>
   </section>
 
