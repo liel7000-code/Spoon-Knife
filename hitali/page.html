@@ -310,8 +310,8 @@ section.block#order{height:auto;min-height:100vh;min-height:100svh}
 .a11y-panel details{margin-top:12px;border-top:1px solid #dde5e4;padding-top:10px}
 .a11y-panel summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .a11y-panel details p{margin-top:8px;font-size:14px;color:#222}
-.a11y-guide{position:fixed;left:0;right:0;height:14px;margin-top:-7px;background:rgba(255,210,80,.35);border-top:2px solid #1F5254;border-bottom:2px solid #1F5254;z-index:185;pointer-events:none}
-.a11y-guide[hidden]{display:none}
+.a11y-ruler{position:fixed;left:0;right:0;height:14px;margin-top:-7px;background:rgba(255,210,80,.35);border-top:2px solid #1F5254;border-bottom:2px solid #1F5254;z-index:185;pointer-events:none}
+.a11y-ruler[hidden]{display:none}
 @media (max-width:640px){
   .a11y-btn{bottom:calc(86px + env(safe-area-inset-bottom,0px));width:48px;height:48px}
   .a11y-panel{bottom:calc(144px + env(safe-area-inset-bottom,0px));max-height:62vh}
@@ -594,7 +594,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
     <p>אם נתקלתם בקושי באתר, או שאתם צריכים עזרה בהזמנה, אפשר לפנות אלינו בוואטסאפ או בטלפון <span dir="ltr">052-6879434</span> ונשמח לעזור.</p>
   </details>
 </div>
-<div class="a11y-guide" id="a11yGuide" hidden></div>
+<div class="a11y-ruler" id="a11yGuide" hidden></div>
 <dialog class="legal" id="dlg-terms" aria-labelledby="dlg-terms-h">
   <div class="legal-in">
     <div class="legal-top"><h2 id="dlg-terms-h">תקנון ותנאי מכירה</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
