@@ -268,6 +268,14 @@ section.block#order{padding-bottom:76px}
 .refund-table [role=row]{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:10px 14px}
 .refund-table [role=row]+[role=row]{border-top:1px solid #d9e3e2}
 @media (max-width:520px){.refund-table [role=row]{grid-template-columns:1fr;gap:2px}}
+section.block.crystal{height:auto;min-height:100vh;min-height:100svh}
+.crystal-lead{margin-top:1rem;font-size:1.08rem;color:var(--ink);max-width:40ch}
+.crystal .steps{margin-top:1.6rem;gap:1.2rem}
+.safety{margin-top:1.4rem;padding:12px 16px;border-radius:12px;background:#FFF6DC;border:1px solid #E9D49A;color:#3A2A12;font-size:.92rem;line-height:1.6;max-width:46ch}
+.crystal-pic{margin:0;justify-self:center;width:min(100%,62vh,520px);overflow:hidden;border-radius:18px;box-shadow:0 34px 60px -36px rgba(31,82,84,.55)}
+.crystal-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.crystal-pic:hover img{transform:scale(1.03)}
+@media (max-width:900px){.crystal-pic{width:min(100%,420px)}}
 .price-note{margin-top:.5rem;font-size:.85rem;color:var(--muted)}
 .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
 .legal-links button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:500 .85rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -380,6 +388,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
   <nav class="nav" aria-label="ניווט">
     <a href="#top" class="nav-item active">בית</a>
     <a href="#ritual" class="nav-item">איך משתמשים</a>
+    <a href="#crystal" class="nav-item">קריסטל ומדבקה</a>
     <a href="#packages" class="nav-item">חבילות עץ</a>
     <a href="#order" class="nav-item">למי זה מתאים</a>
     <a href="#order" class="nav-item">הזמנה</a>
@@ -457,6 +466,23 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
         </ol>
       </div>
       <figure class="ritual-pic"><img src="img/box.webp" width="1200" height="900" loading="lazy" alt="קופסת הִתְעַלִי – תחתיות מתדרות מים, מים • תדר • תפילה"></figure>
+    </div>
+  </section>
+
+  <section class="block crystal" id="crystal" aria-labelledby="crystal-h">
+    <div class="gut grid2">
+      <div>
+        <span class="eyebrow">בתוך הקופסה</span>
+        <h2 class="h2" id="crystal-h">קריסטל ומדבקה לבקבוק המים.</h2>
+        <p class="crystal-lead">בקופסה יש גם קריסטל שקוף ומדבקת מגן דוד זהובה, כדי שהכוונה תלווה אתכם גם מחוץ לבית, בכל לגימה מהבקבוק.</p>
+        <ol class="steps">
+          <li><span class="n">01</span><div><h3>שוטפים את הקריסטל</h3><p>שוטפים אותו היטב במים לפני השימוש הראשון.</p></div></li>
+          <li><span class="n">02</span><div><h3>מכניסים אותו לבקבוק</h3><p>מכניסים את הקריסטל לבקבוק המים וממלאים מים. כדאי להשתמש בבקבוק עם פתח רחב.</p></div></li>
+          <li><span class="n">03</span><div><h3>מדביקים את מגן הדוד</h3><p>מדביקים את המדבקה הזהובה על הבקבוק, עם המילים „ונתתי לכם מים חיים״. כך המים שלכם מקבלים כוונה לאורך כל היום.</p></div></li>
+        </ol>
+        <p class="safety"><b>חשוב:</b> הקריסטל לא נועד לבליעה. שומרים את הבקבוק עם הקריסטל הרחק מהישג ידם של ילדים קטנים, ומוציאים את הקריסטל לפני שטיפת הבקבוק במדיח.</p>
+      </div>
+      <figure class="crystal-pic"><img src="img/box-open.webp" width="1035" height="1153" loading="lazy" alt="קופסת הִתְעַלִי פתוחה: ערימת תחתיות עץ עם קריסטל שקוף למעלה, ולצידן מדבקת מגן דוד זהובה עם הכיתוב ונתתי לכם מים חיים"></figure>
     </div>
   </section>
 
