@@ -252,6 +252,28 @@ section.block#order{padding-bottom:76px}
   .dock .p small{display:block;font:400 .75rem var(--font-main);letter-spacing:.1em;color:var(--muted)}
 }
 
+/* legal pages, footer details */
+.price-note{margin-top:.5rem;font-size:.85rem;color:var(--muted)}
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
+.legal-links button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:500 .85rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.legal-links .cancel-link{font-weight:700}
+.biz,.disclaimer{margin-top:4px;font-size:.75rem;color:var(--muted);text-align:center;line-height:1.6}
+.disclaimer{max-width:min(100%,760px);margin-inline:auto}
+mark.todo{background:#FFE58A;color:#3A2A12;padding:0 4px;border-radius:4px;font-weight:600}
+dialog.legal{margin:auto;border:0;padding:0;border-radius:20px;width:min(720px,calc(100vw - 32px));max-height:min(86vh,900px);background:#fff;color:#1d2b2b;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+dialog.legal::backdrop{background:rgba(10,30,30,.45)}
+.legal-in{padding:22px clamp(18px,4vw,34px) 28px;direction:rtl;text-align:right;font-size:16px;line-height:1.7}
+.legal-top{position:sticky;top:-22px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding-block:12px 10px;border-bottom:1px solid #e3e9e8;margin:-12px 0 8px}
+.legal-top h2{font:500 1.6rem/1.2 var(--font-heading);color:var(--teal-deep)}
+.legal-x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #cfd8d7;background:#f4f6f6;font-size:22px;cursor:pointer;color:#111}
+.legal-in h3{font-size:1.05rem;font-weight:700;color:var(--teal-deep);margin-top:16px}
+.legal-in p,.legal-in li{margin-top:6px}
+.legal-in ul{padding-inline-start:20px}
+.legal-date{font-size:.85rem;color:#5b6b6a}
+.legal-in .btn{margin-top:6px}
+.a11y-statement{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:2px solid #1F5254;background:#fff;color:#1F5254;font:700 14px Arial,"Heebo",sans-serif;cursor:pointer}
+section.block#order{height:auto;min-height:100vh;min-height:100svh}
+
 /* ---------- accessibility tool ---------- */
 .bar-end{display:flex;align-items:center;gap:8px}
 .a11y-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,82,84,.35);background:#fff;color:#1F5254;font:600 14px/1 var(--font-main);cursor:pointer}
@@ -428,7 +450,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
           <h2 class="h2" id="packages-h">ארבע תחתיות עץ, ארבע כוונות.</h2>
         </div>
         <div class="pack-side">
-          <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות</span></p>
+          <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות · כולל מע״מ</span></p>
           <p class="pack-lead">תחתיות מעץ טבעי, בלי צבע, עם מגן דוד זהוב. בחבילה ארבע תחתיות, כל אחת עם תידור משלה.</p>
           <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%E2%80%93%20%D7%90%D7%A8%D7%91%D7%A2%20%D7%AA%D7%97%D7%AA%D7%99%D7%95%D7%AA%20%D7%A2%D7%A5%20%D7%98%D7%91%D7%A2%D7%99%20%D7%A9%D7%9C%20%D7%94%D6%B4%D7%AA%D6%B0%D7%A2%D6%B7%D7%9C%D6%B4%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 1</a>
         </div>
@@ -470,7 +492,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
           <h2 class="h2" id="packages-2-h">ארבע כוונות אחרות, אותו עץ.</h2>
         </div>
         <div class="pack-side">
-          <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות</span></p>
+          <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות · כולל מע״מ</span></p>
           <p class="pack-lead">עוד ארבע תחתיות מעץ טבעי, בלי צבע, עם מגן דוד זהוב: ייעוד, הגשמה, שמירה ושפע.</p>
           <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%E2%80%93%20%D7%90%D7%A8%D7%91%D7%A2%20%D7%AA%D7%97%D7%AA%D7%99%D7%95%D7%AA%20%D7%A2%D7%A5%20%D7%98%D7%91%D7%A2%D7%99%20%D7%A9%D7%9C%20%D7%94%D6%B4%D7%AA%D6%B0%D7%A2%D6%B7%D7%9C%D6%B4%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 2</a>
         </div>
@@ -510,6 +532,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
         <span class="eyebrow">קופסת מתנה</span>
         <h2 class="h2" id="order-h">הִתְעַלִי<br>בקופסת מתנה.</h2>
         <p class="price"><strong>220 ₪</strong><span>לקופסה</span></p>
+        <p class="price-note">המחירים סופיים וכוללים מע״מ כחוק. משלוח: <mark class="todo">[להשלים: עלות וזמן משלוח]</mark></p>
         <div class="ctas">
           <a class="btn btn-primary" href="__WA__" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
           <a class="btn btn-glass" href="tel:+972526879434">להתקשר</a>
@@ -533,6 +556,14 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
     <img src="img/logo.webp" width="900" height="482" alt="משינוי לריפוי">
     <span>כי שינוי גדול מתחיל בלגימה קטנה.</span>
   </div>
+  <nav class="gut legal-links" aria-label="מידע משפטי">
+    <button type="button" data-dialog="dlg-terms">תקנון ותנאי מכירה</button>
+    <button type="button" data-dialog="dlg-cancel" class="cancel-link">ביטול עסקה והחזרות</button>
+    <button type="button" data-dialog="dlg-privacy">מדיניות פרטיות</button>
+    <button type="button" data-dialog="dlg-a11y">הצהרת נגישות</button>
+  </nav>
+  <p class="gut biz">משינוי לריפוי · <mark class="todo">[להשלים: שם העסק הרשום]</mark> · <mark class="todo">[להשלים: עוסק פטור / עוסק מורשה]</mark> מס׳ <mark class="todo">[להשלים: מספר עוסק]</mark> · <mark class="todo">[להשלים: עיר]</mark> · <span dir="ltr">052-6879434</span></p>
+  <p class="gut disclaimer">התחתיות הן מוצר רוחני ודקורטיבי, והשפעתן נשענת על אמונה וכוונה אישית ולא על הוכחה מדעית. המוצר אינו מוצר רפואי ואינו מחליף ייעוץ, אבחון או טיפול רפואי.</p>
   <p class="gut site-support">תמיכה באתר: <a href="tel:+972526879434" dir="ltr">052-6879434</a></p>
 </footer>
   </section>
@@ -547,13 +578,84 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
   <div class="a11y-size" role="group" aria-label="גודל טקסט"><span>גודל טקסט</span><div><button type="button" id="a11yMinus" aria-label="הקטנת טקסט">א-</button><button type="button" id="a11yPlus" aria-label="הגדלת טקסט">א+</button></div></div>
   <div class="a11y-grid"><button class="a11y-opt" type="button" data-mode="contrast" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>ניגודיות גבוהה</button><button class="a11y-opt" type="button" data-mode="gray" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/></svg>שחור לבן</button><button class="a11y-opt" type="button" data-mode="links" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>הדגשת קישורים</button><button class="a11y-opt" type="button" data-mode="font" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 10 4h1l6 16"/><path d="M6.5 14h8"/></svg>גופן קריא</button><button class="a11y-opt" type="button" data-mode="spacing" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>ריווח טקסט</button><button class="a11y-opt" type="button" data-mode="still" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>עצירת אנימציות</button><button class="a11y-opt" type="button" data-mode="cursor" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l12 11-6 1 3 6-3 1-3-6-4 4z"/></svg>סמן גדול</button><button class="a11y-opt" type="button" data-mode="guide" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v4H3z"/></svg>סרגל קריאה</button></div>
   <button class="a11y-reset" id="a11yReset" type="button">איפוס הגדרות</button>
+  <button type="button" class="a11y-statement" data-dialog="dlg-a11y">להצהרת הנגישות המלאה</button>
   <details>
-    <summary>הצהרת נגישות</summary>
+    <summary>הצהרת נגישות בקצרה</summary>
     <p>אנחנו רוצים שכל אחד ואחת יוכלו להכיר את הִתְעַלִי ולהזמין בקלות. באתר יש כלי נגישות שמאפשר להגדיל טקסט, לשנות ניגודיות וגופן, להדגיש קישורים, להגדיל את הסמן ולעצור אנימציות. אפשר לנווט באתר כולו גם עם המקלדת (Tab, Enter, Esc), ולכל התמונות יש תיאור טקסטואלי.</p>
     <p>אם נתקלתם בקושי באתר, או שאתם צריכים עזרה בהזמנה, אפשר לפנות אלינו בוואטסאפ או בטלפון <span dir="ltr">052-6879434</span> ונשמח לעזור.</p>
   </details>
 </div>
 <div class="a11y-guide" id="a11yGuide" hidden></div>
+<dialog class="legal" id="dlg-terms" aria-labelledby="dlg-terms-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-terms-h">תקנון ותנאי מכירה</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">עודכן: דצמבר 2026</p>
+    <h3>1. כללי</h3><p>האתר מציג את מוצרי „משינוי לריפוי״ (<mark class="todo">[להשלים: שם העסק הרשום ומספר עוסק]</mark>). ההזמנה באתר נעשית בפנייה בוואטסאפ או בטלפון 052-6879434. הזמנה מהווה הסכמה לתנאים אלה.</p>
+    <h3>2. המוצרים</h3><p>קופסת מתנה „הִתְעַלִי״ וחבילות של ארבע תחתיות עץ טבעי. התחתיות עשויות עץ טבעי, ולכן ייתכנו הבדלים קלים בגוון ובסיבי העץ בין מוצר למוצר ובין המוצר לתמונות באתר. התמונות להמחשה.</p>
+    <h3>3. מחירים ותשלום</h3><p>המחירים באתר בשקלים, סופיים וכוללים מע״מ כחוק. אמצעי תשלום: <mark class="todo">[להשלים: למשל ביט, פייבוקס, העברה בנקאית, מזומן]</mark>. ההזמנה מאושרת לאחר תיאום הפרטים וקבלת התשלום. לאחר ההזמנה יישלח אליכם בכתב (בוואטסאפ) סיכום ההזמנה, המחיר, מועד האספקה ותנאי הביטול.</p>
+    <h3>4. אספקה</h3><p>אזורי משלוח: <mark class="todo">[להשלים: אזורים]</mark>. עלות משלוח: <mark class="todo">[להשלים: מחיר]</mark>. זמן אספקה: <mark class="todo">[להשלים: מספר ימי עסקים]</mark>. אפשר גם איסוף עצמי: <mark class="todo">[להשלים: כן/לא, ומאיפה]</mark>.</p>
+    <h3>5. ביטול עסקה והחזרות</h3><p>זכות הביטול מפורטת בעמוד „ביטול עסקה והחזרות״, בהתאם לחוק הגנת הצרכן.</p>
+    <h3>6. אופי המוצר</h3><p>התחתיות הן מוצר רוחני ודקורטיבי. השמות והמילים שעליהן (כמו „ריפוי״, „בריאות״ ו„שמירה״) מבטאים כוונה, ברכה ואמונה. אין בהן ובתוכן האתר הבטחה לתוצאה כלשהי, והמוצר אינו מוצר רפואי ואינו מחליף ייעוץ, אבחון או טיפול רפואי.</p>
+    <h3>7. אחריות</h3><p>מוצר שהגיע פגום או שונה ממה שהוזמן יוחלף או שכספו יוחזר במלואו. אחריות העסק מוגבלת למחיר המוצר שנרכש, ככל שהדין מתיר.</p>
+    <h3>8. קניין רוחני</h3><p>העיצובים, הטקסטים, הלוגו והתמונות באתר שייכים ל„משינוי לריפוי״ ואין להעתיקם ללא אישור.</p>
+    <h3>9. דין וסמכות שיפוט</h3><p>על התקנון יחולו דיני מדינת ישראל, וסמכות השיפוט נתונה לבתי המשפט המוסמכים בישראל.</p>
+    <h3>10. יצירת קשר</h3><p>וואטסאפ וטלפון: <span dir="ltr">052-6879434</span>.</p>
+  </div>
+</dialog>
+<dialog class="legal" id="dlg-cancel" aria-labelledby="dlg-cancel-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-cancel-h">ביטול עסקה והחזרות</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">בהתאם לחוק הגנת הצרכן, התשמ״א–1981, ולתקנות הגנת הצרכן (ביטול עסקה)</p>
+    <h3>איך מבטלים</h3><p>אפשר לבטל בהודעה בוואטסאפ או בטלפון <span dir="ltr">052-6879434</span>. ציינו שם מלא, טלפון ותאריך ההזמנה.</p>
+    <p><a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%91%D7%A7%D7%A9/%D7%AA%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%A9%D7%9D%3A%20___%20%2C%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94%3A%20___" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>שליחת בקשת ביטול בוואטסאפ</a></p>
+    <h3>תוך כמה זמן</h3><p>אפשר לבטל עסקה תוך 14 ימים מיום קבלת המוצר, או מיום קבלת המסמך עם פרטי העסקה, לפי המאוחר מביניהם. אזרח ותיק (מגיל 65), אדם עם מוגבלות ועולה חדש (עד 5 שנים מיום העלייה) רשאים לבטל עסקה שנעשתה בשיחה, כולל שיחה בטלפון או בוואטסאפ, תוך 4 חודשים, בתנאי שהמוצר לא נעשה בו שימוש.</p>
+    <h3>החזרת המוצר</h3><p>יש להחזיר את המוצר באריזתו, כשלא נעשה בו שימוש. ההחזרה תתואם איתכם: <mark class="todo">[להשלים: איסוף / הבאה לנקודה / משלוח חזרה]</mark>.</p>
+    <h3>החזר כספי ודמי ביטול</h3><p>ההחזר יבוצע תוך 14 ימים מקבלת הודעת הביטול, באמצעי התשלום ששולם. בביטול שלא בשל פגם ייגבו דמי ביטול של 5% ממחיר העסקה או 100 ₪, לפי הנמוך מביניהם. אם המוצר פגום, לא סופק במועד או לא תאם את ההזמנה, יוחזר מלוא הסכום ללא דמי ביטול.</p>
+  </div>
+</dialog>
+<dialog class="legal" id="dlg-privacy" aria-labelledby="dlg-privacy-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-privacy-h">מדיניות פרטיות</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">עודכן: דצמבר 2026</p>
+    <h3>מה אנחנו אוספים</h3><p>האתר עצמו לא אוסף פרטים אישיים, לא משתמש בעוגיות מעקב ולא בכלי ניתוח תנועה. כשמזמינים בוואטסאפ או בטלפון אנחנו מקבלים את הפרטים שמסרתם: שם, טלפון וכתובת למשלוח.</p>
+    <h3>למה</h3><p>רק כדי לטפל בהזמנה, לתאם משלוח ולחזור אליכם. לא נשלח הודעות פרסום בלי הסכמה מפורשת שלכם.</p>
+    <h3>עם מי משתפים</h3><p>הפרטים לא נמכרים ולא מועברים לאחרים, למעט מה שנחוץ למשלוח (<mark class="todo">[להשלים: שם חברת השליחויות, אם יש]</mark>) או מה שהחוק מחייב. ההתכתבות בוואטסאפ כפופה גם למדיניות הפרטיות של WhatsApp (Meta).</p>
+    <h3>כמה זמן שומרים</h3><p>פרטי הזמנה נשמרים כל עוד נדרש לטיפול בהזמנה ולפי חובות שמירת המסמכים בחוק.</p>
+    <h3>הגדרות נגישות</h3><p>אם בחרתם הגדרות בכלי הנגישות, הן נשמרות רק בדפדפן שלכם, במכשיר שלכם, ולא מגיעות אלינו.</p>
+    <h3>הזכויות שלכם</h3><p>לפי חוק הגנת הפרטיות אפשר לבקש לעיין בפרטים שלכם, לתקן אותם או למחוק אותם. פנו אלינו בוואטסאפ או בטלפון <span dir="ltr">052-6879434</span>.</p>
+  </div>
+</dialog>
+<dialog class="legal" id="dlg-a11y" aria-labelledby="dlg-a11y-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-a11y-h">הצהרת נגישות</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">עודכנה: דצמבר 2026</p>
+    <p>אנחנו רוצים שכל אחד ואחת יוכלו להכיר את הִתְעַלִי ולהזמין בקלות, ופועלים להנגיש את האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות ולתקן הישראלי 5568 (המבוסס על הנחיות WCAG 2.0 ברמה AA).</p>
+    <h3>מה הונגש באתר</h3><ul>
+      <li>ניווט מלא במקלדת (Tab, Enter, Esc) וקישור „דילוג לתוכן״.</li>
+      <li>טקסט חלופי לכל התמונות, כותרות מסודרות ושפת האתר מוגדרת לעברית.</li>
+      <li>כלי נגישות: הגדלת טקסט, ניגודיות גבוהה, שחור לבן, הדגשת קישורים, גופן קריא, ריווח טקסט, עצירת אנימציות, סמן גדול וסרגל קריאה.</li>
+      <li>כפתור לעצירת התנועה במסך הראשון, והתחשבות בהגדרת „הפחתת תנועה״ של המכשיר.</li>
+      <li>התאמה למחשב, לטאבלט ולטלפון.</li></ul>
+    <h3>מגבלות ידועות</h3><p>ההזמנה מתבצעת דרך WhatsApp, שהוא שירות חיצוני שאינו בשליטתנו. מי שמתקשה בכך מוזמן להתקשר ונשמח לקבל את ההזמנה בטלפון.</p>
+    <h3>רכז/ת נגישות ופנייה</h3><p><mark class="todo">[להשלים: שם רכז/ת הנגישות]</mark> · טלפון וּוואטסאפ: <span dir="ltr">052-6879434</span>. נתקלתם בקושי? ספרו לנו ונטפל בהקדם.</p>
+  </div>
+</dialog>
+<script>
+/* legal dialogs: standalone */
+(function(){
+  var lastOpener=null;
+  function open(id,from){var d=document.getElementById(id);if(!d)return;lastOpener=from||null;
+    if(typeof d.showModal==='function'){try{d.showModal()}catch(e){d.setAttribute('open','')}}else d.setAttribute('open','');
+    var x=d.querySelector('[data-close]');if(x)x.focus()}
+  function close(d){if(typeof d.close==='function')d.close();else d.removeAttribute('open');if(lastOpener)lastOpener.focus()}
+  [].forEach.call(document.querySelectorAll('[data-dialog]'),function(b){b.addEventListener('click',function(){open(b.getAttribute('data-dialog'),b)})});
+  [].forEach.call(document.querySelectorAll('dialog.legal'),function(d){
+    [].forEach.call(d.querySelectorAll('[data-close]'),function(x){x.addEventListener('click',function(){close(d)})});
+    d.addEventListener('click',function(e){if(e.target===d)close(d)});
+    d.addEventListener('close',function(){if(lastOpener)lastOpener.focus()});
+  });
+})();
+</script>
 <script>
 /* accessibility tool: standalone, runs even if the rest of the page's script fails */
 (function(){
