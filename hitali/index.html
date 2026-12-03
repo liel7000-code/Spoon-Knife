@@ -280,6 +280,27 @@ section.block.card-sec{height:auto;min-height:100vh;min-height:100svh}
 .card-pic{margin:1.6rem 0 0;overflow:hidden;border-radius:14px;box-shadow:0 34px 60px -36px rgba(31,82,84,.55)}
 .card-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .card-pic:hover img{transform:scale(1.02)}
+.pcard{position:relative;margin-top:1.6rem;aspect-ratio:1.45/1;container-type:inline-size;border-radius:14px;overflow:hidden;background:#FBF7EC;color:#2B3F40;box-shadow:0 34px 60px -36px rgba(31,82,84,.55),0 0 0 1px rgba(184,151,63,.18);animation:pcfloat 7s ease-in-out infinite}
+@keyframes pcfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pcard-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pcard-in{position:absolute;inset:13% 4.5% 11%;display:grid;grid-template-columns:1.5fr 1fr;gap:5%;direction:rtl;text-align:right;font-family:var(--font-main);line-height:1.42}
+.pc-main,.pc-side{display:flex;flex-direction:column;min-width:0}
+.pc-bsd{font-size:1.35cqw;align-self:flex-start;margin-bottom:-.6cqw}
+.pc-title{font-family:var(--font-heading);font-weight:500;font-size:7.4cqw;line-height:1.05;background:linear-gradient(100deg,#7A5A2E 0%,#B8973F 35%,#F0D898 47%,#B8973F 58%,#7A5A2E 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out 1s infinite}
+.pc-title.sm{font-size:3.6cqw;align-self:center;margin-top:.6cqw}
+.pc-sub{font-size:2.15cqw;color:#2C6E70;margin-bottom:1.3cqw}
+.pc-lead{font-size:1.4cqw;font-weight:600;margin-bottom:.5cqw}
+.pc-p{font-size:1.33cqw;margin-top:.55cqw}
+.pc-logo{width:46%;align-self:center;margin-bottom:1.6cqw}
+.pc-h{font-size:1.45cqw;font-weight:700;margin-bottom:.4cqw}
+.pc-li{font-size:1.33cqw;margin-top:.7cqw}
+.pc-li b{font-weight:600;margin-left:.4cqw}
+.pc-rule{display:flex;align-items:center;gap:1.2cqw;margin-top:2.2cqw;width:80%;align-self:center}
+.pc-rule i{flex:1;height:1px;background:#C9AE66}
+.pc-rule svg{width:1.1cqw;fill:#8FD3CB;flex:none}
+.pc-motto{font-size:1.5cqw;font-weight:700;align-self:center;margin-top:.6cqw}
+.pc-phone{font-size:1.5cqw;align-self:center;direction:ltr;letter-spacing:.04em}
+.paused .pcard,.paused .pc-title{animation:none}
 .card-text{background:rgba(255,255,255,.7);border:1px solid var(--glass-border);border-radius:18px;padding:22px 24px;font-size:1rem;line-height:1.75;color:var(--ink)}
 .card-text h3{font-family:var(--font-heading);font-weight:500;font-size:1.5rem;color:var(--brown);margin-top:2px}
 .card-text h4{font-size:1.05rem;font-weight:700;color:var(--teal-deep);margin-top:14px}
@@ -504,7 +525,35 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
       <div>
         <span class="eyebrow">הגלויה שבקופסה</span>
         <h2 class="h2" id="card-h">הסיפור שמאחורי התחתיות.</h2>
-        <figure class="card-pic"><img src="img/card.webp" width="1560" height="1083" loading="lazy" alt="גלויית הִתְעַלִי שמגיעה בקופסה, עם הסבר על תידור המים והוראות שימוש. הנוסח המלא מופיע כטקסט ליד התמונה."></figure>
+        <div class="pcard" aria-hidden="true">
+          <canvas class="pcard-bg" id="cardCanvas"></canvas>
+          <div class="pcard-in">
+            <div class="pc-main">
+              <span class="pc-bsd">בס״ד</span>
+              <span class="pc-title">הִתְעַלִי</span>
+              <span class="pc-sub">תחתיות מתדרות מים</span>
+              <span class="pc-lead">תני לכוונה שלך להדהד בכל לגימה!</span>
+              <span class="pc-p">ביהדות, המים הם מקור חיים, טיהור וברכה. תפילת „שהכל נהיה בדברו״ היא התידור החזק ביותר למים, שכן את הכל הוא ברא.</span>
+              <span class="pc-p">מים רבים לא יכבו את האהבה ורוח אלוהים על פני המים.</span>
+              <span class="pc-p">בהשראת ניסוייו של החוקר היפני מסרו אמוטו, שחקר את הקשר בין מילים, תפילות ומבנה גבישי המים, נולדו התחתיות המתדרות מים.</span>
+              <span class="pc-p">בניסוייו חשף אמוטו מים למילים, לתפילות ולמסרים שונים, ולאחר מכן הקפיא אותם וצילם את גבישי הקרח שנוצרו.</span>
+              <span class="pc-p">הוא הציג כיצד מים שנחשפו למילים חיוביות כמו אהבה והודיה יצרו גבישים סימטריים ומרהיבים, בעוד מים שנחשפו למילים שליליות יצרו גבישים בלתי סדירים.</span>
+              <span class="pc-p">כל תחתית נושאת תפילה ותדר ייחודי, המזמין אותך להפוך את שתיית המים לחוויה של חיבור, אנרגיה ומגנוט לחייך.</span>
+              <span class="pc-p">בחרי את התדרים שתרצי לזמן לחייך, התחברי אליהם בכל לגימה ואפשרי להם להדהד מתוכך אל העולם.</span>
+            </div>
+            <div class="pc-side">
+              <img class="pc-logo" src="img/logo.webp" width="900" height="482" alt="">
+              <span class="pc-h">הוראות שימוש</span>
+              <span class="pc-li"><b>1.</b> לערכה מצורפת מדבקת תידור לבקבוק וקריסטל הקוורץ, הגנרטור של כל הקריסטלים, שיחזק את תידור המים. הכניסי את הקריסטל לתוך הבקבוק ואת המדבקה הדביקי על צידו.</span>
+              <span class="pc-li"><b>2.</b> הניחי כוס מים על התחתית למשך 3 דקות לפחות.</span>
+              <span class="pc-li"><b>3.</b> התחברי לתפילה, נשמי עמוק ושתי בהנאה.</span>
+              <span class="pc-rule"><i></i><svg viewBox="0 0 14 18"><path d="M7 0C5 4 0 8 0 11.5a7 7 0 0 0 14 0C14 8 9 4 7 0Z"/></svg><i></i></span>
+              <span class="pc-title sm">הִתְעַלִי</span>
+              <span class="pc-motto">כי שינוי גדול מתחיל בלגימה קטנה.</span>
+              <span class="pc-phone">052-6879434</span>
+            </div>
+          </div>
+        </div>
       </div>
       <article class="card-text" aria-label="נוסח הגלויה">
         <p class="card-bsd">בס״ד</p>
@@ -978,6 +1027,47 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
     function loop(t){raf=0;if(!vis)return;if(!(typeof paused!=='undefined'&&paused))draw(t);raf=requestAnimationFrame(loop)}
     logo.onload=function(){if(ready)draw(performance.now())};
     size();var rt2;addEventListener('resize',function(){clearTimeout(rt2);rt2=setTimeout(size,150)});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!ready)size();if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
+  })();
+
+  /* animated card: watercolor bands, gold veins, glitter, sheen */
+  (function(){
+    var cv=document.getElementById('cardCanvas');if(!cv||!cv.getContext)return;
+    var ctx=cv.getContext('2d'),base=null,veins=[],sparks=[],w=0,h=0,dpr=1,vis=false,raf=0,ready=false,sd=11;
+    function r(){sd=(sd*16807)%2147483647;return (sd-1)/2147483646}
+    function wave(y0,amp,ph,len,W){var a=[];for(var i=0;i<=90;i++){var t=i/90;a.push([t*W,y0+Math.sin(t*Math.PI*len+ph)*amp+Math.sin(t*Math.PI*len*2.6+ph*1.7)*amp*.32])}return a}
+    function build(){
+      var W=w+40,H=h;base=document.createElement('canvas');base.width=Math.round(W*dpr);base.height=Math.round(H*dpr);
+      var b=base.getContext('2d');b.scale(dpr,dpr);sd=11;veins=[];
+      b.fillStyle='#FBF7EC';b.fillRect(0,0,W,H);
+      function band(top,y0,amp,ph){
+        var edge=top?0:H,cols=['124,199,192','168,221,214','214,240,236','96,176,170','186,228,222'];
+        for(var k=0;k<10;k++){var pts=wave(y0+(r()-.5)*H*.04,amp*(.7+r()*.6),ph+r()*.9,1.1+r()*.6,W);
+          b.save();b.filter='blur('+(1+r()*4).toFixed(1)+'px)';b.beginPath();b.moveTo(0,edge);pts.forEach(function(q){b.lineTo(q[0],q[1])});b.lineTo(W,edge);b.closePath();
+          b.fillStyle='rgba('+cols[k%5]+','+(.14+r()*.16).toFixed(2)+')';b.fill();b.restore()}
+        for(var s=0;s<10;s++){var pl=wave(y0+(top?-1:1)*r()*H*.06,amp*.9,ph+r(),1.3,W);b.beginPath();pl.forEach(function(q,i){i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1])});b.strokeStyle='rgba(70,150,146,'+(.08+r()*.14).toFixed(2)+')';b.lineWidth=.5+r()*1.4;b.stroke()}
+        var v=wave(y0+(top?1:-1)*H*.01,amp*.8,ph+.4,1.4,W);veins.push(v);
+        b.beginPath();v.forEach(function(q,i){i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1])});b.strokeStyle='rgba(184,151,63,.9)';b.lineWidth=1.3;b.setLineDash([2,4,9,3,1,6]);b.stroke();b.setLineDash([]);
+        for(var i=0;i<380;i++){var q=v[Math.floor(r()*v.length)],t=r();b.beginPath();b.arc(q[0]+(r()-.5)*26,q[1]+(r()-.5)*(t<.7?10:36),.3+r()*1.1,0,6.283);b.fillStyle=r()<.35?'rgba(236,212,130,'+(.5+r()*.5).toFixed(2)+')':'rgba(184,151,63,'+(.45+r()*.5).toFixed(2)+')';b.fill()}
+      }
+      band(true,H*.08,H*.045,.6);band(false,H*.93,H*.045,2.4);
+      sparks=[];for(var s2=0;s2<36;s2++){var vv=veins[s2%2],qq=vv[Math.floor(r()*vv.length)];sparks.push({x:qq[0]+(r()-.5)*30,y:qq[1]+(r()-.5)*20,s:1.6+r()*2.8,sp:.0012+r()*.002,ph:r()*6.28})}
+    }
+    function star(x,y,s,a){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.fillStyle='#FFF4C8';ctx.beginPath();
+      ctx.moveTo(0,-s);ctx.quadraticCurveTo(s*.18,-s*.18,s,0);ctx.quadraticCurveTo(s*.18,s*.18,0,s);ctx.quadraticCurveTo(-s*.18,s*.18,-s,0);ctx.quadraticCurveTo(-s*.18,-s*.18,0,-s);ctx.fill();ctx.restore()}
+    function draw(t){
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      var sway=reduce?0:Math.sin(t*.00035)*12;ctx.drawImage(base,-20+sway,0,w+40,h);
+      if(!reduce){
+        for(var i=0;i<sparks.length;i++){var s=sparks[i],a=Math.sin(t*s.sp+s.ph);if(a>0){a=a*a*a;star(s.x+sway-20,s.y,s.s*(.6+a*.6),a)}}
+        var per=7000,ph=(t%per)/per,x0=-w*.4+ph*w*1.8;
+        ctx.save();ctx.globalCompositeOperation='soft-light';var g=ctx.createLinearGradient(x0-w*.16,0,x0+w*.16,h*.3);
+        g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();
+      }
+    }
+    function size(){var rc=cv.getBoundingClientRect();if(!rc.width)return;dpr=Math.min(devicePixelRatio||1,2);w=rc.width;h=rc.height;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);build();ready=true;draw(performance.now())}
+    function loop(t){raf=0;if(!vis)return;if(!(typeof paused!=='undefined'&&paused))draw(t);raf=requestAnimationFrame(loop)}
+    size();var rt3;addEventListener('resize',function(){clearTimeout(rt3);rt3=setTimeout(size,150)});
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!ready)size();if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
   })();
 
