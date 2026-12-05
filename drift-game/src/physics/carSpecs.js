@@ -88,6 +88,17 @@ export const CAR_SPECS = {
     muF: 1.05, muR: 1.1, springF: 44000, springR: 54000, arbF: 24000, arbR: 10000,
     lockDeg: 54, brakeTorque: 5600, brakeBias: 0.58, downforce: 0.16, downforceFront: 0.35,
   },
+  // two-door coupe, front-mid twin-turbo six, active LSD: quick and balanced, a little lively on power
+  arven: {
+    ...BASE, mass: 1560, weightFront: 0.52, cgHeight: 0.47, frontZ: -1.52, rearZ: 1.29, trackF: 0.79, trackR: 0.814, wheelR: 0.345,
+    wheelInertia: 1.4, yawInertia: 1.02, engineInertia: 0.2,
+    torque: [[1000, 330], [2000, 520], [3000, 560], [5000, 560], [6000, 520], [7000, 450], [7600, 400]],
+    idle: 800, redline: 7300, limiter: 7600, clutchTorque: 900,
+    gears: [4.1, 2.5, 1.68, 1.25, 1.0, 0.83], reverse: 3.7, final: 3.46,
+    diff: { type: 'lsd', lock: 0.5, preload: 90 },
+    muF: 1.05, muR: 1.08, springF: 56000, springR: 54000, arbF: 28000, arbR: 15000,
+    lockDeg: 50, brakeTorque: 7400, brakeBias: 0.64,
+  },
 };
 
 export const specFor = (id) => CAR_SPECS[id] || CAR_SPECS.kaito;

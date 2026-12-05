@@ -6,7 +6,7 @@ This file lists every piece of the Drift Game that was not written for this proj
 
 | Asset | How it is made |
 | --- | --- |
-| All 3D car models (Kaito Ryusei, Hoshi Kaze, Shogun R4, Valkor S5, Adler V8 Sport, Strassen 9 Widebody) | Generated in code from lofted cross-sections and Three.js primitives (`src/kaito.js`, `src/cars.js`, `src/moreCars.js`, `src/carkit.js`, `src/parts.js`). Original fictional designs. |
+| All 3D car models (Kaito Ryusei, Hoshi Kaze, Shogun R4, Valkor S5, Adler V8 Sport, Strassen 9 Widebody, Arven K6 Coupe) | Generated in code from lofted cross-sections and Three.js primitives (`src/kaito.js`, `src/cars.js`, `src/moreCars.js`, `src/carkit.js`, `src/parts.js`). Original fictional designs. The Arven K6's overall measurements (length, wheelbase, track, height, roof and deck heights) were taken from a reference 3D file supplied by the player; no mesh, shape data or styling from that file is included, and the file itself is not in the project. |
 | Brand marks and badges (the six fictional logos, "Ryusei" script, "KR-90" plate) | Drawn in code (`brandMark()` in `src/carkit.js`, canvas textures in `src/kaito.js`). Fictional makes, no real trademarks. |
 | Traffic vehicles (hatchback, sedan, SUV, van, truck) | Generated in code (`src/trafficModels.js`). Generic, unbranded. |
 | Road, asphalt, signs, scenery, sky, night city | Generated in code (`src/world.js`). Canvas textures and procedural noise. Sign place names are fictional. |

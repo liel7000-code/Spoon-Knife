@@ -8,7 +8,7 @@ import { MAT, carPaint } from './materials.js';
 import { curve, mesh, addWheels, blobShadow, mergeStatic } from './parts.js';
 import { rbox, lofted, mirrors, wing, addCockpit, brandMark } from './carkit.js';
 import { buildKaito } from './kaito.js';
-import { buildValkor, buildAdler, buildStrassen } from './moreCars.js';
+import { buildValkor, buildAdler, buildStrassen, buildArven } from './moreCars.js';
 
 /* ------------------------------------------------------------- the cars */
 export const PLAYER_CARS = [
@@ -157,6 +157,15 @@ PLAYER_CARS.push(
     color: '#f2f1ec', colors: ['#f2f1ec', '#121316', '#f2c80f', '#2e6b3a'],
     length: 4.24, width: 1.95,
     build(root, body, paint) { buildStrassen(root, body, paint); },
+  },
+  {
+    id: 'arven', name: 'Arven K6 Coupe',
+    tag: 'קופה ספורט שתי דלתות, שש בשורה טורבו כפול והנעה אחורית. מאוזנת, חדה ומהירה.',
+    topSpeed: 300, accel: 0.86, handling: 0.82,
+    color: '#2a6fb8', colors: ['#2a6fb8', '#121316', '#eef0f2', '#e0661a'],
+    paint: { metalness: 0.6, roughness: 0.26 },
+    length: 4.67, width: 1.87,
+    build(root, body, paint) { buildArven(root, body, paint); },
   },
 );
 

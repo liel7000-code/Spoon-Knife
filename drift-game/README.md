@@ -171,6 +171,7 @@ badge or plate text: each make has its own simple brand mark built from basic sh
 | Valkor S5 | 310 km/h | 10/10 | 6/10 | German-style super-sedan, heavy and stable |
 | Adler V8 Sport | 290 km/h | 9/10 | 7/10 | Muscular V8 sedan, loudest exhaust, biggest backfire flames |
 | Strassen 9 Widebody | 268 km/h | 8/10 | 10/10 | Classic rear-engine widebody coupe, lightest, sharpest steering |
+| Arven K6 Coupe | 300 km/h | 9/10 | 8/10 | Two-door twin-turbo six coupe, balanced and quick |
 
 All cars are lofted from cross-sections (rounded panels, wheel arches, tinted glass cabins) with PBR paint
 (matte on the Adler), multi-spoke alloys with brake discs and calipers, working head/tail/brake lights and a cockpit
@@ -193,7 +194,7 @@ See [`ASSETS_LICENSES.md`](ASSETS_LICENSES.md) and the licence texts in [`licens
 | `src/config.js` | All tunable numbers and quality presets |
 | `src/cars.js` | Car list, Hoshi Kaze, Shogun R4 |
 | `src/kaito.js` | Kaito Ryusei hero car (Stock / Tuned) |
-| `src/moreCars.js` | Valkor S5, Adler V8 Sport, Strassen 9 Widebody |
+| `src/moreCars.js` | Valkor S5, Adler V8 Sport, Strassen 9 Widebody, Arven K6 Coupe |
 | `src/carkit.js` | Shared lofted-body pieces, cockpit, mirrors, lamps, fictional brand marks |
 | `src/parts.js` | Loft builder, wheels, blob shadows, static mesh merging |
 | `src/materials.js` | Shared PBR materials |

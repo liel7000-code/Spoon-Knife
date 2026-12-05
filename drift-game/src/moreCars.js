@@ -346,3 +346,86 @@ export function buildStrassen(root, body, paint) {
   body.position.y = body.userData.baseY;
   addCockpit(root, body, { eye: { x: -0.36, y: 0.98, z: 0.5 }, dashZ: -0.3, dashY: 0.8, maxKmh: 300, roof: S.roof });
 }
+
+/* ============================================================== Arven K6 Coupe */
+// Our own two-door sports coupe. Its proportions (length, wheelbase, track, height, roof and
+// deck line) were measured from a reference 3D model the player supplied; the styling, lights,
+// grille and badge are original: one wide slatted grille bar (no split grille), slim L-shaped
+// lamps, a hood with twin power ridges, a fender vent and a split ducktail.
+export function buildArven(root, body, paint) {
+  const S = {
+    zF: -2.335, zR: 2.335, halfW: 0.915, pF: 3.6, pR: 5.2, endFront: 0.4, endRear: 0.55, flat: 2.8,
+    top: curve([[-2.335, 0.56], [-2.27, 0.64], [-2.17, 0.69], [-2.0, 0.76], [-1.8, 0.84], [-1.5, 0.9], [-1.2, 0.925], [-0.97, 0.94], [0.5, 0.97], [1.4, 1.0], [1.75, 1.03], [2.15, 1.01], [2.27, 0.97], [2.335, 0.8]]),
+    // twin ridges on the hood come from a separate trim; the crown keeps the hood gently domed
+    crown: curve([[-2.335, 0], [-2.0, -0.01], [-1.2, 0.012], [-0.97, 0], [1.75, 0.004], [2.335, 0]]),
+    belt: curve([[-2.335, 0.56], [-2.1, 0.7], [-1.5, 0.82], [-0.9, 0.86], [0.5, 0.9], [1.3, 0.9], [1.9, 0.87], [2.2, 0.8], [2.335, 0.7]]),
+    floor: curve([[-2.335, 0.3], [-2.15, 0.14], [2.1, 0.15], [2.335, 0.3]]),
+    rocker: curve([[-2.335, 0.33], [-2.1, 0.2], [2.15, 0.22], [2.335, 0.36]]),
+    bulge: curve([[-2.335, 0], [-1.9, 0.012], [-1.52, 0.022], [-1.0, 0.006], [0.5, 0.008], [1.29, 0.03], [1.9, 0.016], [2.335, 0]]),
+    arches: [{ z: -1.52, cy: 0.345, r: 0.39, inner: 0.64 }, { z: 1.29, cy: 0.345, r: 0.395, inner: 0.66 }],
+    cabF: -0.97, cabR: 1.73, roofF: -0.1, roofR: 1.1,
+    roof: curve([[-0.97, 0.94], [-0.8, 1.02], [-0.5, 1.17], [-0.1, 1.32], [0.3, 1.36], [0.9, 1.36], [1.1, 1.33], [1.4, 1.18], [1.73, 1.04]]),
+    cabBase: curve([[-0.97, 0.74], [-0.5, 0.8], [0.9, 0.8], [1.73, 0.68]]),
+    cabRoof: curve([[-0.97, 0.6], [-0.1, 0.62], [1.0, 0.6], [1.73, 0.52]]),
+  };
+  const sec = shell(root, body, S, paint);
+  const fz = (x) => endZ(S, x, false), rz = (x) => endZ(S, x, true);
+  beltTrim(body, S, -0.9, 1.6, M.grille);
+  doorLines(body, sec, [-0.9, 0.95], 0.88);
+  // twin ridges along the hood
+  for (const s of [-1, 1]) {
+    const pts = range(-2.05, -1.02, 20).map((z) => V(s * 0.24, surfaceY(sec, z, 0.24) - 0.004, z));
+    body.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.018, 8), paint));
+  }
+  // one wide grille bar across the nose with horizontal slats, the badge above it
+  {
+    const g = new THREE.Group();
+    g.add(mesh(roundedPlate(1.0, 0.14, 0.05, 0.03), M.grille, 0, 0, 0, false));
+    for (let i = -2; i <= 2; i++) g.add(mesh(new THREE.BoxGeometry(0.92, 0.008, 0.012), MAT.satin, 0, i * 0.026, 0.018, false));
+    const gw = facingFront(g, 0, 0.12); gw.position.set(0, 0.47, fz(0) + 0.03); body.add(gw);
+    const mk = facingFront(brandMark('arven', 0.9), 0, 0.45); mk.position.set(0, surfaceY(sec, -2.2, 0) + 0.008, -2.2); body.add(mk);
+  }
+  for (const s of [-1, 1]) {
+    // slim headlight with an L-shaped LED signature
+    const h = new THREE.Group();
+    h.add(mesh(roundedPlate(0.4, 0.085, 0.03, 0.02), M.housing, 0, 0, 0, false));
+    h.add(mesh(new THREE.BoxGeometry(0.3, 0.01, 0.01), M.ledStrip, s * 0.03, 0.026, 0.022, false));
+    h.add(mesh(new THREE.BoxGeometry(0.01, 0.06, 0.01), M.ledStrip, s * 0.18, 0.0, 0.022, false));
+    for (const x of [-0.1, 0.0]) h.add(mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.01, 16).rotateX(Math.PI / 2), MAT.head, s * x, -0.012, 0.02, false));
+    h.add(mesh(roundedPlate(0.41, 0.09, 0.03, 0.01, 0.004), M.lens, 0, 0, 0.028, false));
+    h.rotation.z = s * -0.06;
+    const hw = facingFront(h, s * 0.36, 0.42); hw.position.set(s * 0.62, 0.64, fz(0.62) + 0.035); body.add(hw);
+    // corner intakes
+    const intake = facingFront(mesh(roundedPlate(0.3, 0.15, 0.04, 0.05), M.grille, 0, 0, 0, false), s * 0.3, 0.05);
+    intake.position.set(s * 0.66, 0.3, fz(0.66) + 0.02); body.add(intake);
+    // fender vent behind the front wheel
+    for (let k = 0; k < 3; k++) body.add(mesh(rbox(0.012, 0.024, 0.16, 0.006), M.grille, s * (sideX(sec, -0.98) + 0.004), 0.56 + k * 0.035, -0.98, false));
+  }
+  body.add(mesh(roundedPlate(1.5, 0.14, 0.06, 0.016, 0.004).rotateX(Math.PI / 2), MAT.carbon, 0, 0.15, -2.12, false));
+  for (const s of [-1, 1]) body.add(mesh(rbox(0.05, 0.06, 1.9, 0.02), MAT.carbon, s * 0.9, 0.2, -0.12));
+  mirrors(body, paint, 0.98, 0.98, -0.66, 1.1);
+  // rear: two L-shaped lamps, a dark panel between them, split ducktail, diffuser, twin oval tips
+  for (const s of [-1, 1]) {
+    const t = new THREE.Group();
+    t.add(mesh(roundedPlate(0.46, 0.13, 0.035, 0.02), M.darkRed, 0, 0, 0, false));
+    t.add(mesh(new THREE.BoxGeometry(0.4, 0.014, 0.01), MAT.tail, 0, 0.03, 0.018, false));
+    t.add(mesh(new THREE.BoxGeometry(0.014, 0.085, 0.01), MAT.tail, s * 0.2, -0.008, 0.018, false));
+    t.position.set(s * 0.58, 0.86, rz(0.58) - 0.045); t.rotation.y = s * 0.28; body.add(t);
+    const lip = mesh(roundedPlate(0.6, 0.04, 0.1, 0.015).rotateX(-Math.PI / 2.3), paint, s * 0.34, S.top(2.25) + 0.02, 2.24); body.add(lip);
+  }
+  body.add(mesh(roundedPlate(0.6, 0.05, 0.02, 0.015), M.grille, 0, 0.86, rz(0) - 0.04, false));
+  const ar = brandMark('arven', 0.85); ar.position.set(0, 0.76, rz(0) + 0.002); body.add(ar);
+  body.add(mesh(roundedPlate(1.44, 0.15, 0.05, 0.05), MAT.carbon, 0, 0.3, rz(0) - 0.1, false));
+  for (let k = -3; k <= 3; k++) body.add(mesh(new THREE.BoxGeometry(0.01, 0.07, 0.2), MAT.carbon, k * 0.12, 0.22, rz(0) - 0.22, false));
+  body.add(mesh(new THREE.BoxGeometry(0.52, 0.12, 0.02), MAT.plate, 0, 0.52, rz(0) + 0.004, false));
+  const tips = [];
+  for (const s of [-1, 1]) {
+    const tip = exhaustTip(body, s * 0.56, 0.24, rz(0.56) - 0.07, 0.05, 0.12);
+    body.children[body.children.length - 1].scale.set(1.35, 0.8, 1); // oval
+    tips.push(tip);
+  }
+  root.userData.exhausts = tips; root.userData.exhaust = tips[0];
+  addWheels(root, { front: -1.52, rear: 1.29, track: 0.79, r: 0.345, rimR: 0.25, width: 0.27, spokes: 7, style: 'double', rimMat: M.graphite, caliper: M.caliperBlue, sidewall: true });
+  root.userData.wheels.forEach((w, i) => { if (i >= 2) w.position.x *= 1.03; });
+  addCockpit(root, body, { eye: { x: -0.38, y: 1.13, z: 0.45 }, dashZ: -0.48, dashY: 0.97, maxKmh: 320, roof: S.roof });
+}
