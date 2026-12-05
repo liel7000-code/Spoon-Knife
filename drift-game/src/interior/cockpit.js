@@ -198,10 +198,11 @@ export class Cockpit {
   // planes must agree: clipIntersection), so you look into the cabin tub instead.
   setVisible(on) {
     this.group.visible = on;
-    const paint = this.root.userData.paint;
-    if (!paint) return;
+    // a car can list more materials to cut (a loaded 3D model has its own dash and seats in the cabin)
+    const mats = this.root.userData.clipMats || [this.root.userData.paint];
+    if (!mats[0]) return;
     const want = on ? this.clipWorld : null;
-    if (paint.clippingPlanes !== want) { paint.clippingPlanes = want; paint.clipIntersection = true; paint.needsUpdate = true; }
+    for (const m of mats) if (m.clippingPlanes !== want) { m.clippingPlanes = want; m.clipIntersection = true; m.needsUpdate = true; }
     if (on) this.updateClip();
   }
   updateClip() {

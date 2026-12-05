@@ -238,6 +238,7 @@ const circlePts = (r, n = 32) => Array.from({ length: n }, (_, i) => [Math.cos((
 export function brandMark(kind, scale = 1) {
   const g = new THREE.Group();
   const add = (geo) => g.add(new THREE.Mesh(geo, MARK_MAT));
+  if (kind === 'none') return g;
   if (kind === 'kaito') { add(outline(circlePts(0.055), 0.18)); add(solid([[-0.03, -0.025], [0.035, 0], [-0.03, 0.025], [-0.012, 0]])); }
   else if (kind === 'hoshi') add(solid([[0, 0.06], [0.014, 0.014], [0.06, 0], [0.014, -0.014], [0, -0.06], [-0.014, -0.014], [-0.06, 0], [-0.014, 0.014]]));
   else if (kind === 'shogun') add(outline(Array.from({ length: 6 }, (_, i) => [Math.cos(i * Math.PI / 3) * 0.055, Math.sin(i * Math.PI / 3) * 0.045]), 0.22));

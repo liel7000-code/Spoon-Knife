@@ -100,5 +100,7 @@ export const CAR_SPECS = {
     lockDeg: 50, brakeTorque: 7400, brakeBias: 0.64,
   },
 };
+// the player's own model: same drivetrain as the Arven, wheel positions measured from the file
+CAR_SPECS.m4 = { ...CAR_SPECS.arven, frontZ: -1.523, rearZ: 1.292, trackF: 0.765, trackR: 0.79, wheelR: 0.345 };
 
 export const specFor = (id) => CAR_SPECS[id] || CAR_SPECS.kaito;

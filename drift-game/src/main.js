@@ -14,6 +14,7 @@ import '@fontsource/heebo/hebrew-800.css';
 import './style.css';
 import * as THREE from 'three';
 import { PLAYER_CARS } from './cars.js';
+import { m4Ready } from './m4Model.js';
 import { Game } from './game.js';
 import { Showroom } from './showroom.js';
 import { UI } from './ui.js';
@@ -262,6 +263,8 @@ window.addEventListener('orientationchange', () => setTimeout(resize, 150));
 resize();
 
 showCar();
+// the player's 3D-file car loads in the background: rebuild the showroom car once it is in
+m4Ready.then(() => { if (PLAYER_CARS[settings.car]?.id === 'm4') showCar(); });
 FLAKES.uFlake.value = Q().flakes ? 0.12 : 0;
 showroom.setQuality(Q());
 ui.setCamPref(settings.cam);

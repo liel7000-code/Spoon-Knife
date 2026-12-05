@@ -31,3 +31,9 @@ The project contains **no** downloaded 3D models, image textures, HDRIs, sound f
 | Vite 5 | https://github.com/vitejs/vite (npm `vite`) | MIT | Evan You and Vite contributors | Build tool only, not shipped |
 
 No font, model, texture or sound is loaded from a CDN or any other server at runtime.
+
+## Player-supplied model
+
+| Asset | Source |
+|---|---|
+| `src/assets/m4_all.stl` (the "M4" car) | 3D model file supplied by the project owner and used as-is (wheels cut out and replaced by the game's own, materials assigned by position in `src/m4Model.js`). Not made for this project and not covered by the notes above: its licence and the rights to use it are the owner's responsibility. Remove the file and the `m4` entry in `src/cars.js` before sharing the game publicly unless those rights are confirmed. |

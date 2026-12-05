@@ -8,6 +8,7 @@ import { MAT, carPaint } from './materials.js';
 import { curve, mesh, addWheels, blobShadow, mergeStatic } from './parts.js';
 import { rbox, lofted, mirrors, wing, addCockpit, brandMark } from './carkit.js';
 import { buildKaito } from './kaito.js';
+import { buildM4 } from './m4Model.js';
 import { buildValkor, buildAdler, buildStrassen, buildArven } from './moreCars.js';
 
 /* ------------------------------------------------------------- the cars */
@@ -166,6 +167,16 @@ PLAYER_CARS.push(
     paint: { metalness: 0.6, roughness: 0.26 },
     length: 4.67, width: 1.87,
     build(root, body, paint) { buildArven(root, body, paint); },
+  },
+  {
+    // the player's own 3D model (src/assets/m4_all.stl), loaded as-is; see m4Model.js
+    id: 'm4', name: 'M4',
+    tag: 'מודל התלת-ממד שלך, נטען מהקובץ כמו שהוא. קופה שתי דלתות, שש בשורה טורבו והנעה אחורית.',
+    topSpeed: 300, accel: 0.86, handling: 0.82,
+    color: '#1f5fbf', colors: ['#1f5fbf', '#121316', '#eef0f2', '#c8641a'],
+    paint: { metalness: 0.6, roughness: 0.26 },
+    length: 4.67, width: 1.87,
+    build(root, body, paint) { buildM4(root, body, paint); },
   },
 );
 

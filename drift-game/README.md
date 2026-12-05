@@ -172,6 +172,7 @@ badge or plate text: each make has its own simple brand mark built from basic sh
 | Adler V8 Sport | 290 km/h | 9/10 | 7/10 | Muscular V8 sedan, loudest exhaust, biggest backfire flames |
 | Strassen 9 Widebody | 268 km/h | 8/10 | 10/10 | Classic rear-engine widebody coupe, lightest, sharpest steering |
 | Arven K6 Coupe | 300 km/h | 9/10 | 8/10 | Two-door twin-turbo six coupe, balanced and quick |
+| M4 | 300 km/h | 9/10 | 8/10 | The player's own 3D model (`src/assets/m4_all.stl`), loaded as-is (`src/m4Model.js`) |
 
 All cars are lofted from cross-sections (rounded panels, wheel arches, tinted glass cabins) with PBR paint
 (matte on the Adler), multi-spoke alloys with brake discs and calipers, working head/tail/brake lights and a cockpit
