@@ -8,6 +8,17 @@
 <title>הִתְעַלִי</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="הִתְעַלִי – תחתיות מתדרות מים במילים טובות, מבית משינוי לריפוי. מים • תדר • תפילה. כי שינוי גדול מתחיל בלגימה קטנה.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EC'/%3E%3Cpath d='M32 8C26 20 14 31 14 41a18 18 0 0 0 36 0C50 31 38 20 32 8Z' fill='%232C6E70'/%3E%3Cpath d='M24 40c0-5 3-9 6-12' stroke='%23E2C377' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FAF6EC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="הִתְעַלִי – משינוי לריפוי">
+<meta property="og:title" content="הִתְעַלִי – תחתיות מתדרות מים">
+<meta property="og:description" content="תחתיות עץ עם מגן דוד זהוב ומילים טובות, קריסטל קוורץ ומדבקה לבקבוק. 220 ₪ כולל משלוח. כי שינוי גדול מתחיל בלגימה קטנה.">
+<meta property="og:image" content="img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
@@ -223,6 +234,9 @@ section.block#order{padding-bottom:76px}
 
 @media (max-width:1200px){
   .nav{display:none}
+  .bar .menu-btn{display:inline-flex}
+  .bar.open .nav{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 8px);inset-inline:0;padding:10px;background:#fff;border-radius:18px;border:1px solid rgba(31,82,84,.18);box-shadow:0 24px 50px -20px rgba(31,82,84,.45);z-index:160}
+  .bar.open .nav-item{min-height:48px;padding:0 16px;font-size:1rem;justify-content:flex-start}
   .hero-end{width:auto}
 }
 @media (max-width:900px){
@@ -250,6 +264,7 @@ section.block#order{padding-bottom:76px}
     }
 @media (max-width:640px){
   .bar .btn{display:none}
+  .bar-end{gap:6px}
   .who li{grid-template-columns:1fr;gap:2px}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .dock{display:flex;position:fixed;z-index:150;inset:auto 0 0;align-items:center;justify-content:space-between;gap:12px;
@@ -331,6 +346,10 @@ dialog.legal::backdrop{background:rgba(10,30,30,.45)}
 section.block#order{height:auto;min-height:100vh;min-height:100svh}
 
 /* ---------- accessibility tool ---------- */
+.menu-btn{display:none;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,82,84,.35);background:#fff;color:#1F5254;font:600 14px/1 var(--font-main);cursor:pointer}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn:focus-visible{outline:3px solid #1F5254;outline-offset:2px}
+.bar{position:relative}
 .bar-end{display:flex;align-items:center;gap:8px}
 .a11y-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,82,84,.35);background:#fff;color:#1F5254;font:600 14px/1 var(--font-main);cursor:pointer}
 .a11y-top svg{width:20px;height:20px}
@@ -386,6 +405,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 html.a11y-still .hero-center{opacity:1}
 html.a11y-still #bubbles{display:none}
 html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l30 27-13 2 8 15-6 3-8-15-11 9z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2,auto!important}
+@media (max-width:400px){.bar-end .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.menu-btn,.a11y-top{padding:0 12px;min-width:44px;justify-content:center}}
 @media (prefers-reduced-motion: reduce){
   .hero-center{animation:fadeIn .01s forwards}
   .hero-start,.hero-end{animation:none}
@@ -397,6 +417,8 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 <body>
 
 <script>
+/* language and direction for screen readers, also inside the preview viewer */
+document.documentElement.lang='he';document.documentElement.dir='rtl';
 /* accessibility: apply the visitor's saved settings before the page paints */
 (function(){try{var s=JSON.parse(localStorage.getItem('hitali-a11y')||'null');if(!s)return;var c=document.documentElement.classList;
 if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.modes[k]&&/^[a-z]+$/.test(k))c.add('a11y-'+k)}catch(e){}})();
@@ -418,7 +440,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
  <a class="skip" href="#top">דילוג לתוכן</a>
  <div class="bar">
   <a class="logo" href="#top" aria-label="משינוי לריפוי – לראש הדף"><img src="img/logo.webp" width="900" height="482" alt="משינוי לריפוי"></a>
-  <nav class="nav" aria-label="ניווט">
+  <nav class="nav" id="mainNav" aria-label="ניווט">
     <a href="#top" class="nav-item active">בית</a>
     <a href="#ritual" class="nav-item">איך משתמשים</a>
     <a href="#crystal" class="nav-item">קריסטל ומדבקה</a>
@@ -428,7 +450,8 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
     <a href="#order" class="nav-item">הזמנה</a>
   </nav>
   <div class="bar-end">
-   <button class="a11y-top" type="button" data-a11y-open aria-controls="a11yPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg>נגישות</button>
+   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">תפריט</span></button>
+   <button class="a11y-top" type="button" data-a11y-open aria-controls="a11yPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg><span class="lbl">נגישות</span></button>
    <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A7%D7%95%D7%A4%D7%A1%D7%AA%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
   </div>
  </div>
@@ -722,6 +745,17 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
   </details>
 </div>
 <div class="a11y-ruler" id="a11yGuide" hidden></div>
+<script>
+/* phone and tablet menu: standalone */
+(function(){
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');if(!btn||!nav)return;var bar=btn.closest('.bar');
+  function set(on){bar.classList.toggle('open',on);btn.setAttribute('aria-expanded',on?'true':'false');if(on){var f=nav.querySelector('a');if(f)f.focus()}}
+  btn.addEventListener('click',function(){set(!bar.classList.contains('open'))});
+  [].forEach.call(nav.querySelectorAll('a'),function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&bar.classList.contains('open')){set(false);btn.focus()}});
+  document.addEventListener('click',function(e){if(bar.classList.contains('open')&&!bar.contains(e.target))set(false)});
+})();
+</script>
 <dialog class="legal" id="dlg-terms" aria-labelledby="dlg-terms-h">
   <div class="legal-in">
     <div class="legal-top"><h2 id="dlg-terms-h">תקנון ותנאי מכירה</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
