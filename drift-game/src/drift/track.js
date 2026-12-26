@@ -371,14 +371,14 @@ export class Track {
   // road, run-off, kerbs, start line, clip markers (walls and scenery come from the theme)
   buildSurface(maxAniso = 4) {
     const d = this.def, w = d.width / 2, q = this.quality;
-    const res = q.roadRes >= 2048 ? 1024 : q.roadRes >= 1536 ? 1024 : 512;
+    const res = q.roadRes >= 3072 ? 2048 : q.roadRes >= 1536 ? 1024 : 512;
     const roadTex = asphaltTexture(res, d.theme, d.width);
     roadTex.anisotropy = maxAniso;
     roadTex.repeat.set(1, 1);
     const roadMat = bakedMaterial(new THREE.MeshStandardMaterial({ map: roadTex, vertexColors: true, roughness: d.theme === 'neon' ? 0.5 : 0.85, metalness: 0 }));
     if (q.normalMaps) {
       // aggregate relief + roughness (shared tileable maps, ~3 m tiles); Neon's surface is damp and glossy
-      const am = asphaltMaps(maxAniso);
+      const am = asphaltMaps(maxAniso, q.texRes || 512);
       const rep = (src) => { const tx = src.clone(); tx.repeat.set(4, 4); tx.needsUpdate = true; return tx; };
       roadMat.normalMap = rep(am.normalMap); roadMat.normalScale = new THREE.Vector2(0.8, 0.8);
       roadMat.roughnessMap = rep(am.roughnessMap); roadMat.roughness = d.theme === 'neon' ? 0.7 : 1.05;

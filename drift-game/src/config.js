@@ -64,10 +64,13 @@ export const QUALITY = {
   low: { label: 'נמוכה', pixelRatio: 1.25, roadRes: 1024, shadows: false, shadowSize: 0, post: false, bloom: false, ao: false, clouds: false, scenery: 0.6, headlights: false, flakes: false, sceneryShadows: false, smaa: false, normalMaps: false },
   medium: { label: 'בינונית', pixelRatio: 2, roadRes: 1536, shadows: true, shadowSize: 2048, post: true, bloom: true, ao: false, clouds: true, scenery: 0.85, headlights: true, flakes: true, sceneryShadows: false, smaa: false, normalMaps: true },
   high: { label: 'גבוהה', pixelRatio: 2, roadRes: 2048, shadows: true, shadowSize: 2048, post: true, bloom: true, ao: true, clouds: true, scenery: 1, headlights: true, flakes: true, sceneryShadows: true, smaa: false, normalMaps: true },
-  ultra: { label: 'אולטרה', pixelRatio: 2.5, roadRes: 2048, shadows: true, shadowSize: 4096, post: true, bloom: true, ao: true, clouds: true, scenery: 1, headlights: true, flakes: true, sceneryShadows: true, smaa: true, normalMaps: true },
+  ultra: { label: 'אולטרה', texRes: 1024, pixelRatio: 2.5, roadRes: 2048, shadows: true, shadowSize: 4096, post: true, bloom: true, ao: true, clouds: true, scenery: 1, headlights: true, flakes: true, sceneryShadows: true, smaa: true, normalMaps: true },
+  // Max: full native resolution plus 1.5x supersampling (sharper than the screen on 1x monitors), 4k-8k shadows,
+  // 2k road and asphalt-detail textures, full-resolution bloom. For strong desktop GPUs; auto steps down if slow.
+  max: { label: 'מקסימלית', texRes: 2048, supersample: 1.5, pixelRatio: 3, roadRes: 3072, shadows: true, shadowSize: 8192, post: true, bloom: true, bloomFull: true, ao: true, clouds: true, scenery: 1, headlights: true, flakes: true, sceneryShadows: true, smaa: true, normalMaps: true },
 };
-export const QUALITY_ORDER = ['auto', 'ultra', 'high', 'medium', 'low'];
-export const QUALITY_DOWN = { ultra: 'high', high: 'medium', medium: 'low', low: 'low' };
+export const QUALITY_ORDER = ['auto', 'max', 'ultra', 'high', 'medium', 'low'];
+export const QUALITY_DOWN = { max: 'ultra', ultra: 'high', high: 'medium', medium: 'low', low: 'low' };
 
 /* ------------------------------------------------------------ drift mode */
 // Drift-mode car physics lives in src/physics/ (vehicle.js + carSpecs.js); only scoring is set here.

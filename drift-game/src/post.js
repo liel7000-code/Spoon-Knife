@@ -107,12 +107,15 @@ export class Post {
     this.bloom.enabled = q.bloom;
     this.ao.enabled = q.ao;
     this.smaa.enabled = !!q.smaa;
+    this.bloomFull = !!q.bloomFull;
+    if (this.w) this.bloom.resolution.set(this.bloomFull ? this.w : this.w / 2, this.bloomFull ? this.h : this.h / 2);
   }
 
   setSize(w, h) {
     this.composer.setPixelRatio(this.renderer.getPixelRatio());
     this.composer.setSize(w, h);
-    this.bloom.resolution.set(w / 2, h / 2);
+    this.w = w; this.h = h;
+    this.bloom.resolution.set(this.bloomFull ? w : w / 2, this.bloomFull ? h : h / 2);
     this.final.uniforms.uAspect.value = w / Math.max(1, h);
   }
 

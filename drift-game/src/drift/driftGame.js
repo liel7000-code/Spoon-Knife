@@ -216,7 +216,7 @@ export class DriftGame {
     const r = this.renderer;
     if (r.shadowMap.enabled !== q.shadows) { r.shadowMap.enabled = q.shadows; this.scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); }); }
     this.sun.castShadow = q.shadows;
-    const size = Math.min(2048, q.shadowSize || 1024);
+    const size = Math.min(q.shadowSize >= 8192 ? 4096 : 2048, q.shadowSize || 1024, this.renderer.capabilities.maxTextureSize);
     if (q.shadows && this.sun.shadow.mapSize.x !== size) { this.sun.shadow.mapSize.set(size, size); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } }
     this.post.setQuality(q);
     this.fx.setQuality(q);

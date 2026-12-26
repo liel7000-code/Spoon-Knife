@@ -70,14 +70,15 @@ const saveAssist = () => { store.set('driftgame.assist2', settings.assist); dui.
 let tuneDraft = null;
 if (!QUALITY[settings.quality] && settings.quality !== 'auto') settings.quality = 'auto';
 // 'auto': start at a level that suits the device, step down when the frame rate stays low
-let autoLevel = Input.isTouch() ? 'medium' : 'high';
+// auto: strong desktop GPUs start at full resolution (Max) and step down by themselves if the frame rate drops
+let autoLevel = Input.isTouch() ? 'medium' : renderer.capabilities.maxTextureSize >= 16384 ? 'max' : 'high';
 const levelName = () => (settings.quality === 'auto' ? autoLevel : settings.quality);
 const Q = () => QUALITY[levelName()];
 const qualityLabel = () => (settings.quality === 'auto' ? `אוטומטית · ${QUALITY[autoLevel].label}` : Q().label);
 // pixel ratio: device ratio capped at 2 (or the quality preset's cap); the adaptive
 // fallback in the loop steps it down if the frame rate drops
 let pixelRatio = 1;
-const applyPixelRatio = () => { pixelRatio = Math.min(window.devicePixelRatio || 1, Q().pixelRatio); renderer.setPixelRatio(pixelRatio); };
+const applyPixelRatio = () => { pixelRatio = Math.min((window.devicePixelRatio || 1) * (Q().supersample || 1), Q().pixelRatio); renderer.setPixelRatio(pixelRatio); };
 applyPixelRatio();
 if (!PLAYER_CARS[settings.car]) settings.car = 0;
 const colorOf = (i) => settings.colors[PLAYER_CARS[i].id] || PLAYER_CARS[i].color;

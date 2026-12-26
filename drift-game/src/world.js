@@ -38,7 +38,7 @@ function roadTextures(maxAniso, res = 1024) {
   hg.fillStyle = '#808080'; hg.fillRect(0, 0, W, H);
   rg.fillStyle = 'rgb(0,232,0)'; rg.fillRect(0, 0, W, H);
   // aggregate: thousands of small stones
-  for (let i = 0; i < 60000; i++) {
+  for (let i = 0, n = Math.round(60000 * (W * H) / (1024 * 1536)); i < n; i++) {
     const x = Math.random() * W, y = Math.random() * H, r = Math.random() * 1.8 + 0.4;
     const v = 45 + Math.random() * 40 | 0;
     g.fillStyle = `rgba(${v},${v},${v + 3},${0.35 + Math.random() * 0.4})`; g.fillRect(x, y, r, r);
@@ -514,8 +514,9 @@ export class World {
       this.scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); });
     }
     this.sun.castShadow = shadows;
-    if (shadows && this.sun.shadow.mapSize.x !== q.shadowSize) {
-      this.sun.shadow.mapSize.set(q.shadowSize, q.shadowSize);
+    const shadowSize = Math.min(q.shadowSize, r.capabilities.maxTextureSize);
+    if (shadows && this.sun.shadow.mapSize.x !== shadowSize) {
+      this.sun.shadow.mapSize.set(shadowSize, shadowSize);
       if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; }
     }
     if (this.clouds) this.clouds.visible = q.clouds && !this.night;

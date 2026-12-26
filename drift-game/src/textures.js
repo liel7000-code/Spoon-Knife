@@ -30,9 +30,10 @@ const tex = (c, { repeat = [1, 1], wrapS = THREE.RepeatWrapping, wrapT = THREE.R
 // Tileable asphalt relief (normal map) and roughness, built once from a value-noise height field in plain
 // arrays (no canvas read-back: that cost seconds per track) and shared by every road. Coarse aggregate +
 // fine grain; roughness varies a little with the height (exposed stones are rougher than the binder).
-export function asphaltMaps(aniso = 4) {
-  if (cache.has('asphalt')) return cache.get('asphalt');
-  const S = 512, N = S * S, hgt = new Float32Array(N);
+export function asphaltMaps(aniso = 4, size = 512) {
+  const key = 'asphalt' + size;
+  if (cache.has(key)) return cache.get(key);
+  const S = size, N = S * S, hgt = new Float32Array(N);
   const grid = (cells) => { const g = new Float32Array(cells * cells); for (let i = 0; i < g.length; i++) g[i] = Math.random(); return g; };
   const layer = (cells, amp) => {
     const g = grid(cells), k = cells / S;
@@ -44,7 +45,8 @@ export function asphaltMaps(aniso = 4) {
       hgt[y * S + x] += amp * (a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v);
     }
   };
-  layer(16, 0.35); layer(64, 0.4); layer(170, 0.35);
+  const k = S / 512; // same physical detail at any size, plus a finer layer on the big maps
+  layer(16, 0.35); layer(64, 0.4); layer(170, 0.35); if (k > 1) layer(Math.round(340 * k / 2), 0.2);
   for (let i = 0; i < N; i++) hgt[i] += (Math.random() - 0.5) * 0.12; // grit
   const [nc, ng] = canvas(S, S), [rc, rg] = canvas(S, S), nimg = ng.createImageData(S, S), rimg = rg.createImageData(S, S);
   const H = (x, y) => hgt[((y + S) % S) * S + ((x + S) % S)];
@@ -55,7 +57,7 @@ export function asphaltMaps(aniso = 4) {
   }
   ng.putImageData(nimg, 0, 0); rg.putImageData(rimg, 0, 0);
   const res = { normalMap: tex(nc, { aniso }), roughnessMap: tex(rc, { aniso }) };
-  cache.set('asphalt', res);
+  cache.set(key, res);
   return res;
 }
 
