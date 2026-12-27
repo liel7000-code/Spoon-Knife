@@ -1,4 +1,5 @@
 <title>הִתְעַלִי</title>
+<meta name="claude:search" content="דף נחיתה בעברית לתחתיות עץ מתדרות מים עם מגן דוד זהוב, בגווני קרם, טורקיז וזהב. אפשר לראות את התחתיות ואת קופסת המתנה, לקרוא על השימוש, ולבחור חבילה 1 או חבילה 2 להזמנה בוואטסאפ עם הודעה מוכנה. Hebrew product landing page for wooden water coasters with ordering by WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="הִתְעַלִי – תחתיות מתדרות מים במילים טובות, מבית משינוי לריפוי. מים • תדר • תפילה. כי שינוי גדול מתחיל בלגימה קטנה.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EC'/%3E%3Cpath d='M32 8C26 20 14 31 14 41a18 18 0 0 0 36 0C50 31 38 20 32 8Z' fill='%232C6E70'/%3E%3Cpath d='M24 40c0-5 3-9 6-12' stroke='%23E2C377' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -317,6 +318,22 @@ section.block.card-sec{height:auto;min-height:100vh;min-height:100svh}
 .card-text li{margin-top:6px}
 .card-bsd{font-size:.8rem;color:var(--muted);margin-top:0!important}
 .card-sign{margin-top:14px!important;font-weight:600;color:var(--teal-deep)}
+.choose{margin-top:1.6rem}
+.choose-t{font-size:.95rem;color:var(--ink);font-weight:500}
+.choose-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.75);border:1.5px solid rgba(184,151,63,.55);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.pick:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 18px 36px -22px rgba(31,82,84,.5)}
+.pick:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px}
+.pick-n{font-family:var(--font-heading);font-size:1.6rem;line-height:1.1;color:var(--brown)}
+.pick-d{font-size:.85rem;color:var(--muted);line-height:1.5}
+.pick-go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;min-height:44px;padding:4px 16px 4px 4px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;font-size:.9rem;align-self:flex-start}
+.pick:hover .pick-go{background:var(--teal-deep)}
+.pick-go svg{width:17px;height:17px}
+.choose .ctas{margin-top:12px}
+.dock-picks{display:flex;gap:8px}
+.dock-picks .btn{padding:0 16px;font-size:15px}
+@media (max-width:520px){.choose-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.dock .p small{display:none}.dock-picks .btn{padding:0 12px;font-size:14px}}
 .price-note{margin-top:.5rem;font-size:.85rem;color:var(--muted)}
 .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
 .legal-links button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:500 .85rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -442,7 +459,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
   <div class="bar-end">
    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">תפריט</span></button>
    <button class="a11y-top" type="button" data-a11y-open aria-controls="a11yPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg><span class="lbl">נגישות</span></button>
-   <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A7%D7%95%D7%A4%D7%A1%D7%AA%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
+   <a class="btn btn-primary" href="#order-choose"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה</a>
   </div>
  </div>
 </header>
@@ -462,7 +479,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
         <span class="kicker">משינוי לריפוי · תחתיות מתדרות מים</span>
         <h1 class="main-title" id="mark"><span>הִתְעַלִי</span></h1>
         <p class="description">תחתיות שמתדרות את המים במילים טובות של אהבה, אמונה וביטחון. כוס מים אחת ביום, עם כוונה.</p>
-        <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A7%D7%95%D7%A4%D7%A1%D7%AA%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
+        <a class="btn btn-primary" href="#order-choose"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה</a>
         <div class="award-badge">
           <div class="award-icon"><svg aria-hidden="true"><use href="#i-dropline"/></svg></div>
           <div class="award-text"><span class="award-title">מים • תדר • תפילה</span><span class="award-subtitle">220 ₪ לקופסת מתנה, כולל משלוח</span></div>
@@ -600,7 +617,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
         <div class="pack-side">
           <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות · מחיר סופי כולל משלוח</span></p>
           <p class="pack-lead">תחתיות מעץ טבעי, בלי צבע, עם מגן דוד זהוב. בחבילה ארבע תחתיות, כל אחת עם תידור משלה.</p>
-          <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%E2%80%93%20%D7%90%D7%A8%D7%91%D7%A2%20%D7%AA%D7%97%D7%AA%D7%99%D7%95%D7%AA%20%D7%A2%D7%A5%20%D7%98%D7%91%D7%A2%D7%99%20%D7%A9%D7%9C%20%D7%94%D6%B4%D7%AA%D6%B0%D7%A2%D6%B7%D7%9C%D6%B4%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 1</a>
+          <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%98%D7%99%D7%94%D7%95%D7%A8%20%D7%A8%D7%95%D7%97%D7%A0%D7%99%2C%20%D7%A9%D7%9E%D7%97%D7%94%20%D7%95%D7%94%D7%AA%D7%A2%D7%9C%D7%95%D7%AA%2C%20%D7%A8%D7%99%D7%A4%D7%95%D7%99%20%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%2C%20%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%D7%9E%D7%95%D7%A6%D7%9C%D7%97%D7%AA%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 1</a>
         </div>
       </div>
       <ol class="wood-grid">
@@ -642,7 +659,7 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
         <div class="pack-side">
           <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות · מחיר סופי כולל משלוח</span></p>
           <p class="pack-lead">עוד ארבע תחתיות מעץ טבעי, בלי צבע, עם מגן דוד זהוב: ייעוד, הגשמה, שמירה ושפע.</p>
-          <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%E2%80%93%20%D7%90%D7%A8%D7%91%D7%A2%20%D7%AA%D7%97%D7%AA%D7%99%D7%95%D7%AA%20%D7%A2%D7%A5%20%D7%98%D7%91%D7%A2%D7%99%20%D7%A9%D7%9C%20%D7%94%D6%B4%D7%AA%D6%B0%D7%A2%D6%B7%D7%9C%D6%B4%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 2</a>
+          <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%94%D7%92%D7%A9%D7%9E%D7%AA%20%D7%94%D7%99%D7%A2%D7%95%D7%93%2C%20%D7%94%D7%92%D7%A9%D7%9E%D7%94%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA%2C%20%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%A2%D7%9C%D7%99%D7%95%D7%A0%D7%94%2C%20%D7%A9%D7%A4%D7%A2%20%D7%95%D7%A4%D7%A8%D7%A0%D7%A1%D7%94%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 2</a>
         </div>
       </div>
       <ol class="wood-grid">
@@ -681,9 +698,21 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
         <h2 class="h2" id="order-h">הִתְעַלִי<br>בקופסת מתנה.</h2>
         <p class="price"><strong>220 ₪</strong><span>לקופסה</span></p>
         <p class="price-note">המחירים סופיים. המשלוח בדואר ישראל כלול במחיר ומגיע תוך עד 14 ימי עסקים. תשלום בביט או בהעברה בנקאית.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A7%D7%95%D7%A4%D7%A1%D7%AA%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
-          <a class="btn btn-glass" href="tel:+972526879434">להתקשר</a>
+        <div class="choose" id="order-choose" role="group" aria-labelledby="choose-t">
+          <p class="choose-t" id="choose-t">בחרו חבילה, ותיפתח לכם הודעת וואטסאפ מוכנה עם החבילה שבחרתם:</p>
+          <div class="choose-row">
+            <a class="pick" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%98%D7%99%D7%94%D7%95%D7%A8%20%D7%A8%D7%95%D7%97%D7%A0%D7%99%2C%20%D7%A9%D7%9E%D7%97%D7%94%20%D7%95%D7%94%D7%AA%D7%A2%D7%9C%D7%95%D7%AA%2C%20%D7%A8%D7%99%D7%A4%D7%95%D7%99%20%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%2C%20%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%D7%9E%D7%95%D7%A6%D7%9C%D7%97%D7%AA%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">
+              <span class="pick-n">חבילה 1</span>
+              <span class="pick-d">טיהור רוחני · שמחה והתעלות · ריפוי ובריאות · זוגיות מוצלחת</span>
+              <span class="pick-go"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 1 בוואטסאפ</span>
+            </a>
+            <a class="pick" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%94%D7%92%D7%A9%D7%9E%D7%AA%20%D7%94%D7%99%D7%A2%D7%95%D7%93%2C%20%D7%94%D7%92%D7%A9%D7%9E%D7%94%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA%2C%20%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%A2%D7%9C%D7%99%D7%95%D7%A0%D7%94%2C%20%D7%A9%D7%A4%D7%A2%20%D7%95%D7%A4%D7%A8%D7%A0%D7%A1%D7%94%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">
+              <span class="pick-n">חבילה 2</span>
+              <span class="pick-d">הגשמת היעוד · הגשמה עצמית · שמירה עליונה · שפע ופרנסה</span>
+              <span class="pick-go"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 2 בוואטסאפ</span>
+            </a>
+          </div>
+          <div class="ctas"><a class="btn btn-glass" href="tel:+972526879434">להתקשר</a></div>
         </div>
         <p class="cancel-note">אפשר לבטל עסקה תוך 14 יום לפי חוק הגנת הצרכן. <button type="button" data-dialog="dlg-cancel">איך מבטלים</button></p>
         <ul class="who">
@@ -858,8 +887,8 @@ if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.mod
 })();
 </script>
 <div class="dock" aria-label="הזמנה מהירה">
-  <span class="p">220 ₪<small>קופסת הִתְעַלִי</small></span>
-  <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A7%D7%95%D7%A4%D7%A1%D7%AA%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה בוואטסאפ</a>
+  <span class="p">220 ₪<small>להזמנה בוואטסאפ</small></span>
+  <span class="dock-picks"><a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%98%D7%99%D7%94%D7%95%D7%A8%20%D7%A8%D7%95%D7%97%D7%A0%D7%99%2C%20%D7%A9%D7%9E%D7%97%D7%94%20%D7%95%D7%94%D7%AA%D7%A2%D7%9C%D7%95%D7%AA%2C%20%D7%A8%D7%99%D7%A4%D7%95%D7%99%20%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%2C%20%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%D7%9E%D7%95%D7%A6%D7%9C%D7%97%D7%AA%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">חבילה 1</a><a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%94%D7%92%D7%A9%D7%9E%D7%AA%20%D7%94%D7%99%D7%A2%D7%95%D7%93%2C%20%D7%94%D7%92%D7%A9%D7%9E%D7%94%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA%2C%20%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%A2%D7%9C%D7%99%D7%95%D7%A0%D7%94%2C%20%D7%A9%D7%A4%D7%A2%20%D7%95%D7%A4%D7%A8%D7%A0%D7%A1%D7%94%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">חבילה 2</a></span>
 </div>
 
 <script>
