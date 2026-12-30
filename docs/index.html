@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<title>הִתְעַלִי</title>
+<meta name="claude:search" content="דף נחיתה בעברית לתחתיות עץ מתדרות מים עם מגן דוד זהוב, בגווני קרם, טורקיז וזהב. אפשר לראות את התחתיות ואת קופסת המתנה, לקרוא על השימוש, ולבחור חבילה 1 או חבילה 2 להזמנה בוואטסאפ עם הודעה מוכנה. Hebrew product landing page for wooden water coasters with ordering by WhatsApp.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="הִתְעַלִי – תחתיות מתדרות מים במילים טובות, מבית משינוי לריפוי. מים • תדר • תפילה. כי שינוי גדול מתחיל בלגימה קטנה.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EC'/%3E%3Cpath d='M32 8C26 20 14 31 14 41a18 18 0 0 0 36 0C50 31 38 20 32 8Z' fill='%232C6E70'/%3E%3Cpath d='M24 40c0-5 3-9 6-12' stroke='%23E2C377' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FAF6EC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="הִתְעַלִי – משינוי לריפוי">
+<meta property="og:title" content="הִתְעַלִי – תחתיות מתדרות מים">
+<meta property="og:description" content="תחתיות עץ עם מגן דוד זהוב ומילים טובות, קריסטל קוורץ ומדבקה לבקבוק. 220 ₪ כולל משלוח. כי שינוי גדול מתחיל בלגימה קטנה.">
+<link rel="canonical" href="https://www.hetali.co.il/">
+<meta property="og:url" content="https://www.hetali.co.il/">
+<meta property="og:image" content="https://www.hetali.co.il/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+/* Layout: a full-viewport product hero (Soda structure) in the box's colors — radial cream→turquoise light, the coaster as a 3D object
+   that tilts to the cursor, drops and gold stars repelled by the pointer, rising water bubbles, glass pill nav, two "flavor" cards
+   (coaster / box) that trigger a spin + implode/explode switch. Below the fold: the words, the ritual and the order, in glass. */
+:root{
+  color-scheme:light;
+  --bg-inner:#FFFDF6;
+  --bg-mid:#CFEDE8;
+  --bg-outer:#7CC7C0;
+  --paper:#FAF6EC;
+  --aqua:#A8DDD6;
+  --aqua-mid:#7CC7C0;
+  --teal:#2C6E70;
+  --teal-deep:#1F5254;
+  --ink:#24494A;
+  --muted:#4A6664;
+  --gold-ink:#7A5E1F;
+  --gold:#B8973F;
+  --accent:#E2C377;
+  --on-accent:#3A2A12;
+  --brown:#5A3A22;
+  --glass-bg:rgba(255,255,255,.32);
+  --glass-border:rgba(255,255,255,.75);
+  --line:rgba(44,110,112,.18);
+  --font-main:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-heading:"Frank Ruhl Libre","Noto Serif Hebrew",Georgia,serif;
+  --gutter:clamp(20px,6vw,96px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-main);direction:rtl;text-align:right;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--teal-deep);outline-offset:3px;border-radius:8px}
+.gut{padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+
+/* header (glass pill nav) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:200;background:var(--bg-inner)}
+.header{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;z-index:150;padding-block:1rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:.4rem 14px;margin-inline:-14px;border-radius:100px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 32px rgba(31,82,84,.10);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{width:92px}
+.nav{display:flex;gap:.3rem}
+.nav-item{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:500;padding:.5rem 1.2rem;border-radius:100px;transition:all .3s ease;white-space:nowrap}
+.nav-item:hover,.nav-item.active{background:var(--accent);color:var(--on-accent)}
+.skip{position:fixed;top:-80px;right:16px;z-index:300;background:var(--teal-deep);color:#fff;padding:12px 18px;border-radius:10px}
+.skip:focus{top:12px}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at center,var(--bg-inner) 0%,var(--bg-mid) 50%,var(--bg-outer) 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(180deg,transparent,var(--paper));z-index:5;pointer-events:none}
+#bubbles{position:absolute;inset:0 0 90px 0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;bottom:-50px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 14%,rgba(255,255,255,.18) 30%,rgba(124,199,192,.10) 62%,rgba(44,110,112,.35) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}10%{opacity:var(--o)}90%{opacity:var(--o)}100%{transform:translateY(-110vh) translateX(30px) rotate(360deg);opacity:0}}
+
+.hero-content{position:relative;height:100%;display:flex;justify-content:space-between;align-items:stretch;padding-top:5rem}
+.lotus-layer,.berries-bg,.berries-fg{position:absolute;inset:0;pointer-events:none}
+.lotus-layer{z-index:1}
+.berries-bg{z-index:2}
+.berries-fg{z-index:12}
+.lotus{position:absolute;width:70px;height:70px;color:var(--teal);opacity:.35}
+.l1{top:12%;left:14%}
+.l2{top:40%;left:82%;width:130px;height:130px;opacity:.18}
+.l3{top:70%;left:74%;width:84px;height:84px;opacity:.3}
+.l4{top:82%;left:20%;width:120px;height:120px;opacity:.16}
+.berry{position:absolute;width:120px;height:120px;filter:drop-shadow(0 10px 18px rgba(31,82,84,.25))}
+.berry svg{width:100%;height:100%;display:block}
+.b1{top:22%;left:28%;width:120px;height:120px}
+.b2{top:62%;left:40%;width:56px;height:56px}
+.b3{top:28%;left:64%;width:130px;height:130px}
+.b4{top:12%;left:47%;width:72px;height:72px}
+.b5{top:74%;left:22%;width:70px;height:70px}
+.b6{top:48%;left:74%;width:96px;height:96px}
+.b7{top:16%;left:38%;width:44px;height:44px;opacity:.7}
+.b8{top:52%;left:56%;width:40px;height:40px;opacity:.6}
+.b9{top:80%;left:34%;width:42px;height:42px;opacity:.7}
+
+.hero-start{position:relative;z-index:10;display:flex;flex-direction:column;gap:1.1rem;padding-block:3rem 1.8rem;max-width:30rem;animation:enter .9s cubic-bezier(.22,1,.36,1) .1s backwards}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}}
+.kicker{font-size:.8rem;letter-spacing:.18em;color:var(--teal-deep);font-weight:600}
+.main-title{font-family:var(--font-heading);font-weight:500;font-size:clamp(5rem,10vw,11rem);line-height:.95;color:var(--brown)}
+.main-title span{background:linear-gradient(180deg,var(--brown) 0%,var(--brown) 45%,var(--gold) 115%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.description{color:var(--ink);font-size:1.12rem;line-height:1.65;max-width:25rem}
+.award-badge{display:flex;align-items:center;gap:1rem;margin-top:auto}
+.award-icon{width:48px;height:48px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;display:grid;place-items:center;color:var(--teal);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.award-icon svg{width:20px;height:24px}
+.award-text{display:flex;flex-direction:column;line-height:1.35}
+.award-title{font-size:.75rem;letter-spacing:.14em;color:var(--ink)}
+.award-subtitle{font-size:.92rem;font-weight:700;color:var(--teal-deep)}
+
+.hero-center{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;opacity:0;animation:fadeIn 1.5s ease-out .3s forwards,float 6s ease-in-out infinite;
+  background:radial-gradient(circle at center,rgba(255,255,255,.45) 0%,transparent 60%)}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.stage{perspective:1400px;width:var(--sw);height:var(--sh)}
+.obj{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.face,.layer,.side{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{inset:0;background-size:cover;background-position:center}
+.obj.coaster .face,.obj.coaster .layer{border-radius:50%}
+.obj.coaster .layer{inset:0;background:#B8925F;backface-visibility:visible;-webkit-backface-visibility:visible}
+.obj.coaster .layer.rim{background:#D2B183}
+.obj.coaster .back{background:radial-gradient(circle,#F7F1E1 0 58%,#EFE5CB 100%);display:grid;place-items:center}
+.obj.coaster .back img{width:62%}
+.obj.box .face{border-radius:4px}
+.obj.box .side{background:linear-gradient(180deg,#E9F5F2,#CFE9E4);border:1px solid rgba(184,151,63,.35)}
+
+.hero-end{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding-block:calc(3rem + 40px) 1.8rem;width:420px;pointer-events:none;animation:enter .9s cubic-bezier(.22,1,.36,1) .3s backwards}
+.product-carousel{display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start;pointer-events:auto}
+.carousel-cards{display:flex;gap:1rem}
+.card{background:var(--glass-bg);border:1px solid var(--glass-border);padding:5rem 1rem 1rem;border-radius:28px;display:flex;flex-direction:column;align-items:center;gap:1.2rem;cursor:pointer;width:140px;position:relative;text-align:center;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:all .4s cubic-bezier(.175,.885,.32,1.275);font:inherit;color:inherit}
+.card:hover{background:rgba(255,255,255,.5);border-color:#fff}
+.card.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.card img{width:116px;margin-top:-7.5rem;filter:drop-shadow(0 18px 28px rgba(31,82,84,.35));transition:transform .5s cubic-bezier(.34,1.56,.64,1);will-change:transform;pointer-events:none}
+.card[data-flavor="coaster"] img{border-radius:50%}
+.card[data-flavor="box"] img{border-radius:6px;width:128px;margin-top:-6.5rem}
+.card:hover img{transform:translateY(-26px) rotate(-12deg) scale(1.12)}
+.card-info{display:flex;flex-direction:column;font-size:.8rem;line-height:1.4;width:100%}
+.card-info span:first-child{font-weight:700;color:var(--teal-deep)}
+.card-info span:last-child{color:var(--ink)}
+.pause{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(44,110,112,.35);background:rgba(255,255,255,.55);color:var(--teal-deep);font:500 14px/1 var(--font-main);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .25s}
+.pause:hover{background:#fff}
+.paused .hero-center{animation:fadeIn .01s forwards}
+.paused .bubble{animation-play-state:paused!important}
+.side-title{font-family:var(--font-heading);font-weight:400;font-size:clamp(3rem,5.4vw,6.2rem);line-height:.98;color:var(--teal);white-space:nowrap}
+.side-title em{font-style:normal;color:var(--gold)}
+
+/* below the fold */
+.eyebrow{display:inline-block;border-right:2px solid var(--gold);background:rgba(255,255,255,.7);padding:6px 14px;font-size:.8rem;font-weight:600;letter-spacing:.14em;color:var(--teal-deep)}
+.h2{font-family:var(--font-heading);font-weight:400;font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02;color:var(--teal);margin-top:1rem}
+section.block{height:100vh;height:100svh;min-height:640px;padding-block:clamp(104px,13vh,130px) clamp(40px,6vh,64px);display:flex;flex-direction:column}
+section.block > .gut{width:100%}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
+
+.ritual-pic{margin:0;overflow:hidden;border-radius:18px;box-shadow:0 34px 60px -36px rgba(31,82,84,.55)}
+.ritual-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ritual-pic:hover img{transform:scale(1.03)}
+/* package 1: natural wood */
+.packs{background:linear-gradient(180deg,var(--paper),#F3ECDD 50%,var(--paper))}
+.pack-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:end}
+.pack-side{display:grid;gap:18px;justify-items:start}
+.pack-price{display:flex;align-items:baseline;gap:10px}
+.pack-price strong{font-family:var(--font-heading);font-weight:400;font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:1;color:var(--brown)}
+.pack-price span{font-size:.85rem;letter-spacing:.12em;color:var(--gold-ink)}
+.pack-lead{color:var(--ink);font-size:1.08rem;max-width:34ch}
+.wood-grid{list-style:none;margin-top:clamp(28px,5vh,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.wc{display:flex;flex-direction:column;align-items:center;text-align:center}
+.wc-pic{margin:0;width:min(100%,250px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 26px 44px -26px rgba(90,58,34,.55)}
+.wc-pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.wc:hover .wc-pic img{transform:scale(1.03)}
+.wc-n{margin-top:18px;font-size:.75rem;letter-spacing:.16em;color:var(--gold-ink);font-weight:600}
+.wc h3{font-family:var(--font-heading);font-weight:500;font-size:1.35rem;color:var(--brown);margin-top:4px}
+.wc-words{margin-top:6px;font-size:.95rem;color:var(--muted);max-width:24ch}
+@media (max-width:900px){
+  .pack-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .wood-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+  .wc-pic{width:min(100%,180px)}
+  .wc h3{font-size:1.15rem}
+}
+
+.ritual{background:linear-gradient(180deg,var(--paper),#E6F4F1 40%,var(--paper))}
+.panel{border-radius:24px;border:1px solid var(--glass-border);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding-inline:26px;box-shadow:0 30px 60px -40px rgba(31,82,84,.5)}
+.steps{list-style:none;margin-top:2.2rem;display:grid;gap:1.6rem}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps .n{padding-top:6px;font-size:.78rem;letter-spacing:.16em;color:var(--gold-ink);font-weight:600}
+.steps h3{font-size:1.25rem;font-weight:600;color:var(--teal);margin-top:.5rem}
+.steps p{margin-top:.4rem;color:var(--muted);font-size:.98rem}
+
+.price{display:flex;align-items:baseline;gap:12px;margin-top:1.2rem}
+.price strong{font-family:var(--font-heading);font-weight:400;font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:.9;color:var(--brown)}
+.price span{font-size:.9rem;letter-spacing:.14em;color:var(--gold-ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;border-radius:999px;font:600 15px/1 var(--font-main);padding:0 22px;transition:background-color .25s,transform .2s,border-color .25s;white-space:nowrap;border:1px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--teal);color:#fff;padding-inline:6px 22px}
+.btn-primary:hover{background:var(--teal-deep)}
+.btn-ico{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.btn-glass{background:rgba(255,255,255,.6);border-color:rgba(44,110,112,.35);color:var(--teal-deep)}
+.btn-glass:hover{background:#fff;border-color:var(--teal)}
+.order-side{display:grid;gap:18px}
+.lid{position:relative;margin:0;overflow:hidden;border-radius:18px;aspect-ratio:1.6/1;background:#FAF5E9;box-shadow:0 30px 60px -40px rgba(31,82,84,.55)}
+.lid img,.lid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.lid:hover img,.lid:hover canvas{transform:scale(1.03)}
+.who{margin-top:1.4rem}
+.who{list-style:none}
+.who li{display:block;padding-block:7px}
+.who b,.who span{display:block}
+.who li + li{border-top:1px solid var(--line)}
+.who b{font-weight:600;color:var(--teal)}
+.who span{color:var(--muted);font-size:1rem;margin-top:2px}
+.phone{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 18px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid var(--glass-border)}
+.phone .num{font-size:1.5rem;font-weight:300;letter-spacing:.06em;color:var(--teal);direction:ltr;unicode-bidi:isolate;user-select:all;font-variant-numeric:tabular-nums}
+.copy{font:600 13px/1 var(--font-main);letter-spacing:.06em;background:transparent;border:0;color:var(--gold-ink);cursor:pointer;padding:0 8px;min-height:44px;border-radius:6px}
+.copy:hover{background:rgba(184,151,63,.12)}
+.site-foot{margin-top:auto;padding-top:20px}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;font-size:.9rem;color:var(--muted)}
+.foot-row img{width:84px}
+.site-support{margin-top:6px;font-size:.75rem;color:var(--muted);text-align:center}
+.site-support a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;min-height:24px;padding:4px 2px}
+section.block#order{padding-bottom:76px}
+.site-foot{margin-bottom:-56px}
+.dock{display:none}
+
+@media (max-width:1200px){
+  .nav{display:none}
+  .bar .menu-btn{display:inline-flex}
+  .bar.open .nav{display:flex;flex-direction:column;gap:2px;position:absolute;top:calc(100% + 8px);inset-inline:0;padding:10px;background:#fff;border-radius:18px;border:1px solid rgba(31,82,84,.18);box-shadow:0 24px 50px -20px rgba(31,82,84,.45);z-index:160}
+  .bar.open .nav-item{min-height:48px;padding:0 16px;font-size:1rem;justify-content:flex-start}
+  .hero-end{width:auto}
+}
+@media (max-width:900px){
+  .hero{height:auto;min-height:100svh}
+  .hero-content{flex-direction:column;align-items:stretch;padding-top:5.4rem}
+  .hero-start{padding-block:.6rem 0;max-width:none;align-items:center;text-align:center;gap:.8rem}
+  .main-title{font-size:clamp(4rem,19vw,6rem)}
+  .description{font-size:1rem}
+  .hero-start .award-badge{display:none}
+  .description{margin-inline:auto}
+  .hero-center{position:relative;inset:auto;height:min(46vw,280px);margin-block:.4rem 1rem}
+  .hero-end{width:auto;align-items:center;text-align:center;padding-block:1.6rem 1.4rem;gap:1rem}
+  .card{padding-top:4rem;width:128px}
+  .card img{width:96px;margin-top:-6rem}
+  .card[data-flavor="box"] img{width:108px;margin-top:-5.4rem}
+  .product-carousel{align-items:center}
+  .side-title{display:none}
+  .berries-fg{z-index:3}
+  .berry{transform-origin:center}
+  .berries-fg .berry,.berries-bg .berry{width:44px!important;height:44px!important;opacity:.75}
+  .berries-fg .b1,.berries-fg .b3,.berries-fg .b6{width:58px!important;height:58px!important}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  section.block{height:auto;min-height:100svh}
+  .ritual-pic img{aspect-ratio:2/1;object-fit:cover}
+    }
+@media (max-width:640px){
+  .bar .btn{display:none}
+  .bar-end{gap:6px}
+  .who li{grid-template-columns:1fr;gap:2px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .dock{display:flex;position:fixed;z-index:150;inset:auto 0 0;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    background:rgba(250,246,236,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+  .dock .p{font-family:var(--font-heading);font-size:1.3rem;color:var(--brown);line-height:1.1}
+  .dock .p small{display:block;font:400 .75rem var(--font-main);letter-spacing:.1em;color:var(--muted)}
+}
+
+/* legal pages, footer details */
+.cancel-note{margin-top:.9rem;font-size:.9rem;color:var(--muted)}
+.cancel-note button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:700 .9rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.steps-legal{padding-inline-start:22px;margin-top:6px}
+.steps-legal li{margin-top:6px}
+.refund-table{margin-top:8px;border:1px solid #d9e3e2;border-radius:12px;overflow:hidden}
+.refund-table [role=row]{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:10px 14px}
+.refund-table [role=row]+[role=row]{border-top:1px solid #d9e3e2}
+@media (max-width:520px){.refund-table [role=row]{grid-template-columns:1fr;gap:2px}}
+section.block.crystal{height:auto;min-height:100vh;min-height:100svh}
+.crystal-lead{margin-top:1rem;font-size:1.08rem;color:var(--ink);max-width:40ch}
+.crystal .steps{margin-top:1.6rem;gap:1.2rem}
+.safety{margin-top:1.4rem;padding:12px 16px;border-radius:12px;background:#FFF6DC;border:1px solid #E9D49A;color:#3A2A12;font-size:.92rem;line-height:1.6;max-width:46ch}
+.crystal-pic{margin:0;justify-self:center;width:min(100%,62vh,520px);overflow:hidden;border-radius:18px;box-shadow:0 34px 60px -36px rgba(31,82,84,.55)}
+.crystal-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.crystal-pic:hover img{transform:scale(1.03)}
+@media (max-width:900px){.crystal-pic{width:min(100%,420px)}}
+section.block.card-sec{height:auto;min-height:100vh;min-height:100svh}
+.card-pic{margin:1.6rem 0 0;overflow:hidden;border-radius:14px;box-shadow:0 34px 60px -36px rgba(31,82,84,.55)}
+.card-pic img{width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.card-pic:hover img{transform:scale(1.02)}
+.pcard{position:relative;margin-top:1.6rem;aspect-ratio:1.45/1;container-type:inline-size;border-radius:14px;overflow:hidden;background:#FBF7EC;color:#2B3F40;box-shadow:0 34px 60px -36px rgba(31,82,84,.55),0 0 0 1px rgba(184,151,63,.18);animation:pcfloat 7s ease-in-out infinite}
+@keyframes pcfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pcard-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pcard-in{position:absolute;inset:13% 4.5% 11%;display:grid;grid-template-columns:1.5fr 1fr;gap:5%;direction:rtl;text-align:right;font-family:var(--font-main);line-height:1.42}
+.pc-main,.pc-side{display:flex;flex-direction:column;min-width:0}
+.pc-bsd{font-size:1.35cqw;align-self:flex-start;margin-bottom:-.6cqw}
+.pc-title{font-family:var(--font-heading);font-weight:500;font-size:7.4cqw;line-height:1.05;background:linear-gradient(100deg,#7A5A2E 0%,#B8973F 35%,#F0D898 47%,#B8973F 58%,#7A5A2E 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out 1s infinite}
+.pc-title.sm{font-size:3.6cqw;align-self:center;margin-top:.6cqw}
+.pc-sub{font-size:2.15cqw;color:#2C6E70;margin-bottom:1.3cqw}
+.pc-lead{font-size:1.4cqw;font-weight:600;margin-bottom:.5cqw}
+.pc-p{font-size:1.33cqw;margin-top:.55cqw}
+.pc-logo{width:46%;align-self:center;margin-bottom:1.6cqw}
+.pc-h{font-size:1.45cqw;font-weight:700;margin-bottom:.4cqw}
+.pc-li{font-size:1.33cqw;margin-top:.7cqw}
+.pc-li b{font-weight:600;margin-left:.4cqw}
+.pc-rule{display:flex;align-items:center;gap:1.2cqw;margin-top:2.2cqw;width:80%;align-self:center}
+.pc-rule i{flex:1;height:1px;background:#C9AE66}
+.pc-rule svg{width:1.1cqw;fill:#8FD3CB;flex:none}
+.pc-motto{font-size:1.5cqw;font-weight:700;align-self:center;margin-top:.6cqw}
+.pc-phone{font-size:1.5cqw;align-self:center;direction:ltr;letter-spacing:.04em}
+.paused .pcard,.paused .pc-title{animation:none}
+.card-text{background:rgba(255,255,255,.7);border:1px solid var(--glass-border);border-radius:18px;padding:22px 24px;font-size:1rem;line-height:1.75;color:var(--ink)}
+.card-text h3{font-family:var(--font-heading);font-weight:500;font-size:1.5rem;color:var(--brown);margin-top:2px}
+.card-text h4{font-size:1.05rem;font-weight:700;color:var(--teal-deep);margin-top:14px}
+.card-text p{margin-top:8px}
+.card-text ol{padding-inline-start:22px;margin-top:6px}
+.card-text li{margin-top:6px}
+.card-bsd{font-size:.8rem;color:var(--muted);margin-top:0!important}
+.card-sign{margin-top:14px!important;font-weight:600;color:var(--teal-deep)}
+.choose{margin-top:1.6rem}
+.choose-t{font-size:.95rem;color:var(--ink);font-weight:500}
+.choose-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.75);border:1.5px solid rgba(184,151,63,.55);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.pick:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 18px 36px -22px rgba(31,82,84,.5)}
+.pick:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px}
+.pick-n{font-family:var(--font-heading);font-size:1.6rem;line-height:1.1;color:var(--brown)}
+.pick-d{font-size:.85rem;color:var(--muted);line-height:1.5}
+.pick-go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;min-height:44px;padding:4px 16px 4px 4px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;font-size:.9rem;align-self:flex-start}
+.pick:hover .pick-go{background:var(--teal-deep)}
+.pick-go svg{width:17px;height:17px}
+.choose .ctas{margin-top:12px}
+.dock-picks{display:flex;gap:8px}
+.dock-picks .btn{padding:0 16px;font-size:15px}
+@media (max-width:520px){.choose-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.dock .p small{display:none}.dock-picks .btn{padding:0 12px;font-size:14px}}
+.price-note{margin-top:.5rem;font-size:.85rem;color:var(--muted)}
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
+.legal-links button{min-height:44px;padding:0 4px;background:none;border:0;color:var(--teal-deep);font:500 .85rem/1 var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.legal-links .cancel-link{font-weight:700}
+.biz,.disclaimer{margin-top:4px;font-size:.75rem;color:var(--muted);text-align:center;line-height:1.6}
+.disclaimer{max-width:min(100%,760px);margin-inline:auto}
+mark.todo{background:#FFE58A;color:#3A2A12;padding:0 4px;border-radius:4px;font-weight:600}
+dialog.legal{margin:auto;border:0;padding:0;border-radius:20px;width:min(720px,calc(100vw - 32px));max-height:min(86vh,900px);background:#fff;color:#1d2b2b;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+dialog.legal::backdrop{background:rgba(10,30,30,.45)}
+.legal-in{padding:22px clamp(18px,4vw,34px) 28px;direction:rtl;text-align:right;font-size:16px;line-height:1.7}
+.legal-top{position:sticky;top:-22px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding-block:12px 10px;border-bottom:1px solid #e3e9e8;margin:-12px 0 8px}
+.legal-top h2{font:500 1.6rem/1.2 var(--font-heading);color:var(--teal-deep)}
+.legal-x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #cfd8d7;background:#f4f6f6;font-size:22px;cursor:pointer;color:#111}
+.legal-in h3{font-size:1.05rem;font-weight:700;color:var(--teal-deep);margin-top:16px}
+.legal-in p,.legal-in li{margin-top:6px}
+.legal-in ul{padding-inline-start:20px}
+.legal-date{font-size:.85rem;color:#5b6b6a}
+.legal-in .btn{margin-top:6px}
+.a11y-statement{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:2px solid #1F5254;background:#fff;color:#1F5254;font:700 14px Arial,"Heebo",sans-serif;cursor:pointer}
+section.block#order{height:auto;min-height:100vh;min-height:100svh}
+
+/* ---------- accessibility tool ---------- */
+.menu-btn{display:none;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,82,84,.35);background:#fff;color:#1F5254;font:600 14px/1 var(--font-main);cursor:pointer}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn:focus-visible{outline:3px solid #1F5254;outline-offset:2px}
+.bar{position:relative}
+.bar-end{display:flex;align-items:center;gap:8px}
+.a11y-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,82,84,.35);background:#fff;color:#1F5254;font:600 14px/1 var(--font-main);cursor:pointer}
+.a11y-top svg{width:20px;height:20px}
+.a11y-top:hover{background:#E3F1EF}
+.a11y-top:focus-visible{outline:3px solid #1F5254;outline-offset:2px}
+.a11y-btn{position:fixed;z-index:190;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#1F5254;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}
+.a11y-btn:hover{transform:scale(1.06)}
+.a11y-btn svg{width:30px;height:30px}
+.a11y-btn:focus-visible{outline:3px solid #E2C377;outline-offset:3px}
+.a11y-panel{position:fixed;z-index:195;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));max-height:min(76vh,640px);overflow:auto;background:#fff;color:#111;border-radius:18px;border:1px solid #cfd8d7;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);padding:18px;font-family:Arial,"Heebo",sans-serif;font-size:16px;line-height:1.5;text-align:right;direction:rtl}
+.a11y-panel[hidden]{display:none}
+.a11y-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.a11y-head h2{font:700 19px/1.2 Arial,"Heebo",sans-serif;color:#111}
+.a11y-x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #cfd8d7;background:#f4f6f6;color:#111;font-size:22px;line-height:1;cursor:pointer}
+.a11y-size{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:#f4f6f6;margin-bottom:10px}
+.a11y-size span{font-weight:700}
+.a11y-size div{display:flex;gap:6px}
+.a11y-size button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #9fb3b2;background:#fff;color:#111;font:700 18px/1 Arial,sans-serif;cursor:pointer}
+.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-opt{min-height:64px;padding:8px;border-radius:12px;border:2px solid #d5dedd;background:#fff;color:#111;font:600 14px/1.25 Arial,"Heebo",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+.a11y-opt svg{width:22px;height:22px;color:#1F5254}
+.a11y-opt[aria-pressed="true"]{border-color:#1F5254;background:#E3F1EF}
+.a11y-opt:focus-visible,.a11y-x:focus-visible,.a11y-size button:focus-visible,.a11y-reset:focus-visible,.a11y-panel summary:focus-visible{outline:3px solid #1F5254;outline-offset:2px}
+.a11y-reset{margin-top:10px;width:100%;min-height:46px;border-radius:12px;border:0;background:#1F5254;color:#fff;font:700 15px Arial,"Heebo",sans-serif;cursor:pointer}
+.a11y-panel details{margin-top:12px;border-top:1px solid #dde5e4;padding-top:10px}
+.a11y-panel summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.a11y-panel details p{margin-top:8px;font-size:14px;color:#222}
+.a11y-ruler{position:fixed;left:0;right:0;height:14px;margin-top:-7px;background:rgba(255,210,80,.35);border-top:2px solid #1F5254;border-bottom:2px solid #1F5254;z-index:185;pointer-events:none}
+.a11y-ruler[hidden]{display:none}
+@media (max-width:640px){
+  .a11y-btn{bottom:calc(86px + env(safe-area-inset-bottom,0px));width:48px;height:48px}
+  .a11y-panel{bottom:calc(144px + env(safe-area-inset-bottom,0px));max-height:62vh}
+}
+/* modes */
+html.a11y-fs-1 body{zoom:1.12}
+html.a11y-fs-2 body{zoom:1.25}
+html.a11y-fs-3 body{zoom:1.4}
+html.a11y-gray{filter:grayscale(1)}
+html.a11y-contrast{--paper:#FFFFFF;--ink:#000000;--muted:#111111;--teal:#003C3E;--teal-deep:#002628;--brown:#2B1608;--gold-ink:#4A3500;--bg-inner:#FFFFFF;--bg-mid:#FFFFFF;--bg-outer:#FFFFFF;--glass-bg:#FFFFFF;--glass-border:#000000;--line:#000000}
+html.a11y-contrast .shadow,html.a11y-contrast *{text-shadow:none!important}
+html.a11y-contrast .hero,html.a11y-contrast .packs,html.a11y-contrast .ritual{background:#fff!important}
+html.a11y-contrast .card,html.a11y-contrast .panel,html.a11y-contrast .phone,html.a11y-contrast .eyebrow,html.a11y-contrast .bar,html.a11y-contrast .btn-glass,html.a11y-contrast .pause{background:#fff!important;border:2px solid #000!important}
+html.a11y-contrast .main-title span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#2B1608}
+html.a11y-contrast .side-title em{color:#4A3500}
+html.a11y-contrast .btn-primary{background:#002628!important;color:#fff!important;border:2px solid #000!important}
+html.a11y-contrast .berry,html.a11y-contrast .lotus,html.a11y-contrast #bubbles{opacity:.25!important}
+html.a11y-links a,html.a11y-links button:not(.a11y-opt):not(.a11y-x){outline:3px solid #E2A400!important;outline-offset:2px}
+html.a11y-links a{text-decoration:underline!important;text-underline-offset:3px}
+html.a11y-font body,html.a11y-font body *:not(svg):not(path){font-family:Arial,"Heebo",sans-serif!important}
+html.a11y-spacing body *:not(.a11y-panel *){letter-spacing:.05em!important;word-spacing:.16em!important}
+html.a11y-spacing body p,html.a11y-spacing body li,html.a11y-spacing body span{line-height:1.9!important}
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-still .hero-center{opacity:1}
+html.a11y-still #bubbles{display:none}
+html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M6 3l30 27-13 2 8 15-6 3-8-15-11 9z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2,auto!important}
+@media (max-width:400px){.bar-end .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.menu-btn,.a11y-top{padding:0 12px;min-width:44px;justify-content:center}}
+@media (prefers-reduced-motion: reduce){
+  .hero-center{animation:fadeIn .01s forwards}
+  .hero-start,.hero-end{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<script>
+/* language and direction for screen readers, also inside the preview viewer */
+document.documentElement.lang='he';document.documentElement.dir='rtl';
+/* accessibility: apply the visitor's saved settings before the page paints */
+(function(){try{var s=JSON.parse(localStorage.getItem('hitali-a11y')||'null');if(!s)return;var c=document.documentElement.classList;
+if(s.fs>0)c.add('a11y-fs-'+Math.min(3,s.fs));for(var k in (s.modes||{}))if(s.modes[k]&&/^[a-z]+$/.test(k))c.add('a11y-'+k)}catch(e){}})();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-drop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9F8F5"/><stop offset=".55" stop-color="#8FD3CB"/><stop offset="1" stop-color="#2C6E70"/></linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DFA2"/><stop offset=".5" stop-color="#D4B25C"/><stop offset="1" stop-color="#8E6F25"/></linearGradient>
+    <symbol id="o-drop" viewBox="0 0 40 52"><path d="M20 1C16 10 3 22 3 33a17 17 0 0 0 34 0C37 22 24 10 20 1Z" fill="url(#g-drop)" opacity=".92"/><path d="M12 30c0-5 3-9 6-12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="13" cy="37" r="2.2" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="o-star" viewBox="0 0 100 100"><path d="M50 4 89 72H11Z M50 96 11 28h78Z" fill="url(#g-gold)"/><path d="M50 4 89 72H11Z M50 96 11 28h78Z" fill="none" stroke="#FFF3CF" stroke-width="1.5" opacity=".7"/></symbol>
+    <symbol id="o-lotus" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6c-6 7-7 17 0 26 7-9 6-19 0-26Z"/><path d="M32 32c-9-2-15-10-15-20 8 1 13 7 15 13"/><path d="M32 32c9-2 15-10 15-20-8 1-13 7-15 13"/><path d="M32 33c-12 2-21-3-26-10 8-2 15 0 20 5"/><path d="M32 33c12 2 21-3 26-10-8-2-15 0-20 5"/><path d="M14 38c10 5 26 5 36 0"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-dropline" viewBox="0 0 20 24"><path d="M10 2C8 6 3 11 3 15.5a7 7 0 0 0 14 0C17 11 12 6 10 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="header gut">
+ <a class="skip" href="#top">דילוג לתוכן</a>
+ <div class="bar">
+  <a class="logo" href="#top" aria-label="משינוי לריפוי – לראש הדף"><img src="img/logo.webp" width="900" height="482" alt="משינוי לריפוי"></a>
+  <nav class="nav" id="mainNav" aria-label="ניווט">
+    <a href="#top" class="nav-item active">בית</a>
+    <a href="#ritual" class="nav-item">איך משתמשים</a>
+    <a href="#crystal" class="nav-item">קריסטל ומדבקה</a>
+    <a href="#card" class="nav-item">הגלויה</a>
+    <a href="#packages" class="nav-item">חבילות עץ</a>
+    <a href="#order" class="nav-item">למי זה מתאים</a>
+    <a href="#order" class="nav-item">הזמנה</a>
+  </nav>
+  <div class="bar-end">
+   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">תפריט</span></button>
+   <button class="a11y-top" type="button" data-a11y-open aria-controls="a11yPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg><span class="lbl">נגישות</span></button>
+   <a class="btn btn-primary" href="#order-choose"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה</a>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" aria-labelledby="mark">
+    <div id="bubbles" aria-hidden="true"></div>
+    <div class="hero-content gut">
+      <div class="lotus-layer" id="lotusLayer" aria-hidden="true">
+        <svg class="lotus l1"><use href="#o-lotus"/></svg>
+        <svg class="lotus l2"><use href="#o-lotus"/></svg>
+        <svg class="lotus l3"><use href="#o-lotus"/></svg>
+        <svg class="lotus l4"><use href="#o-lotus"/></svg>
+      </div>
+
+      <div class="hero-start">
+        <span class="kicker">משינוי לריפוי · תחתיות מתדרות מים</span>
+        <h1 class="main-title" id="mark"><span>הִתְעַלִי</span></h1>
+        <p class="description">תחתיות שמתדרות את המים במילים טובות של אהבה, אמונה וביטחון. כוס מים אחת ביום, עם כוונה.</p>
+        <a class="btn btn-primary" href="#order-choose"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנה</a>
+        <div class="award-badge">
+          <div class="award-icon"><svg aria-hidden="true"><use href="#i-dropline"/></svg></div>
+          <div class="award-text"><span class="award-title">מים • תדר • תפילה</span><span class="award-subtitle">220 ₪ לקופסת מתנה, כולל משלוח</span></div>
+        </div>
+      </div>
+
+      <div class="berries-bg" id="berriesBG" aria-hidden="true">
+        <div class="berry b7"></div><div class="berry b8"></div><div class="berry b9"></div>
+      </div>
+
+      <div class="hero-center" aria-hidden="true">
+        <div class="stage" id="stage"><div class="obj" id="obj"></div></div>
+      </div>
+
+      <div class="berries-fg" id="berriesFG" aria-hidden="true">
+        <div class="berry b1"></div><div class="berry b2"></div><div class="berry b3"></div>
+        <div class="berry b4"></div><div class="berry b5"></div><div class="berry b6"></div>
+      </div>
+
+      <div class="hero-end">
+        <div class="product-carousel">
+          <div class="carousel-cards" role="group" aria-label="בחירת תצוגה">
+            <button class="card active" type="button" data-flavor="coaster" aria-pressed="true">
+              <img src="img/wood-hagshama.webp" width="800" height="800" alt="">
+              <span class="card-info"><span>התחתית</span><span>תידור הגשמה עצמית</span></span>
+            </button>
+            <button class="card" type="button" data-flavor="box" aria-pressed="false">
+              <img src="img/box.webp" width="1200" height="900" alt="">
+              <span class="card-info"><span>קופסת הִתְעַלִי</span><span>220 ₪</span></span>
+            </button>
+          </div>
+          <button class="pause" id="pause" type="button" aria-pressed="false">עצירת התנועה</button>
+        </div>
+        <p class="side-title" aria-hidden="true">שינוי גדול<br><em>בלגימה קטנה</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block ritual" id="ritual" aria-labelledby="ritual-h">
+    <div class="gut grid2">
+      <div>
+        <span class="eyebrow">איך משתמשים</span>
+        <h2 class="h2" id="ritual-h">שלושה רגעים, לגימה אחת.</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><div><h3>בוחרים כוונה</h3><p>קוראים את המילים שעל התחתית ובוחרים את מה שהלב צריך היום.</p></div></li>
+          <li><span class="n">02</span><div><h3>מניחים כוס מים</h3><p>מניחים את הכוס על התחתית ונותנים לה כמה דקות של שקט.</p></div></li>
+          <li><span class="n">03</span><div><h3>שותים בכוונה</h3><p>לוגמים לאט, עם המילה הטובה בלב. שינוי גדול מתחיל כאן.</p></div></li>
+        </ol>
+      </div>
+      <figure class="ritual-pic"><img src="img/box.webp" width="1200" height="900" loading="lazy" alt="קופסת הִתְעַלִי – תחתיות מתדרות מים, מים • תדר • תפילה"></figure>
+    </div>
+  </section>
+
+  <section class="block crystal" id="crystal" aria-labelledby="crystal-h">
+    <div class="gut grid2">
+      <div>
+        <span class="eyebrow">בתוך הקופסה</span>
+        <h2 class="h2" id="crystal-h">קריסטל ומדבקה לבקבוק המים.</h2>
+        <p class="crystal-lead">בקופסה יש גם קריסטל קוורץ שקוף ומדבקת מגן דוד זהובה, כדי שהכוונה תלווה אתכם גם מחוץ לבית, בכל לגימה מהבקבוק. קוורץ שקוף נחשב בעולם הקריסטלים ל„גנרטור״ של הקריסטלים, אבן שמגבירה ומעצימה אנרגיה וכוונה.</p>
+        <ol class="steps">
+          <li><span class="n">01</span><div><h3>שוטפים את קריסטל הקוורץ</h3><p>שוטפים אותו היטב במים לפני השימוש הראשון.</p></div></li>
+          <li><span class="n">02</span><div><h3>מכניסים אותו לבקבוק</h3><p>מכניסים את הקריסטל לבקבוק המים וממלאים מים. כדאי להשתמש בבקבוק עם פתח רחב.</p></div></li>
+          <li><span class="n">03</span><div><h3>מדביקים את מגן הדוד</h3><p>מדביקים את המדבקה הזהובה על הבקבוק, עם המילים „ונתתי לכם מים חיים״. כך המים שלכם מקבלים כוונה לאורך כל היום.</p></div></li>
+        </ol>
+        <p class="safety"><b>חשוב:</b> קריסטל הקוורץ לא נועד לבליעה. שומרים את הבקבוק עם הקריסטל הרחק מהישג ידם של ילדים קטנים, ומוציאים את הקריסטל לפני שטיפת הבקבוק במדיח.</p>
+      </div>
+      <figure class="crystal-pic"><img src="img/box-open.webp" width="1035" height="1153" loading="lazy" alt="קופסת הִתְעַלִי פתוחה: ערימת תחתיות עץ עם קריסטל קוורץ שקוף למעלה, ולצידן מדבקת מגן דוד זהובה עם הכיתוב ונתתי לכם מים חיים"></figure>
+    </div>
+  </section>
+
+  <section class="block card-sec" id="card" aria-labelledby="card-h">
+    <div class="gut grid2">
+      <div>
+        <span class="eyebrow">הגלויה שבקופסה</span>
+        <h2 class="h2" id="card-h">הסיפור שמאחורי התחתיות.</h2>
+        <div class="pcard" aria-hidden="true">
+          <canvas class="pcard-bg" id="cardCanvas"></canvas>
+          <div class="pcard-in">
+            <div class="pc-main">
+              <span class="pc-bsd">בס״ד</span>
+              <span class="pc-title">הִתְעַלִי</span>
+              <span class="pc-sub">תחתיות מתדרות מים</span>
+              <span class="pc-lead">תני לכוונה שלך להדהד בכל לגימה!</span>
+              <span class="pc-p">ביהדות, המים הם מקור חיים, טיהור וברכה. תפילת „שהכל נהיה בדברו״ היא התידור החזק ביותר למים, שכן את הכל הוא ברא.</span>
+              <span class="pc-p">מים רבים לא יכבו את האהבה ורוח אלוהים על פני המים.</span>
+              <span class="pc-p">בהשראת ניסוייו של החוקר היפני מסרו אמוטו, שחקר את הקשר בין מילים, תפילות ומבנה גבישי המים, נולדו התחתיות המתדרות מים.</span>
+              <span class="pc-p">בניסוייו חשף אמוטו מים למילים, לתפילות ולמסרים שונים, ולאחר מכן הקפיא אותם וצילם את גבישי הקרח שנוצרו.</span>
+              <span class="pc-p">הוא הציג כיצד מים שנחשפו למילים חיוביות כמו אהבה והודיה יצרו גבישים סימטריים ומרהיבים, בעוד מים שנחשפו למילים שליליות יצרו גבישים בלתי סדירים.</span>
+              <span class="pc-p">כל תחתית נושאת תפילה ותדר ייחודי, המזמין אותך להפוך את שתיית המים לחוויה של חיבור, אנרגיה ומגנוט לחייך.</span>
+              <span class="pc-p">בחרי את התדרים שתרצי לזמן לחייך, התחברי אליהם בכל לגימה ואפשרי להם להדהד מתוכך אל העולם.</span>
+            </div>
+            <div class="pc-side">
+              <img class="pc-logo" src="img/logo.webp" width="900" height="482" alt="">
+              <span class="pc-h">הוראות שימוש</span>
+              <span class="pc-li"><b>1.</b> לערכה מצורפת מדבקת תידור לבקבוק וקריסטל הקוורץ, הגנרטור של כל הקריסטלים, שיחזק את תידור המים. הכניסי את הקריסטל לתוך הבקבוק ואת המדבקה הדביקי על צידו.</span>
+              <span class="pc-li"><b>2.</b> הניחי כוס מים על התחתית למשך 3 דקות לפחות.</span>
+              <span class="pc-li"><b>3.</b> התחברי לתפילה, נשמי עמוק ושתי בהנאה.</span>
+              <span class="pc-rule"><i></i><svg viewBox="0 0 14 18"><path d="M7 0C5 4 0 8 0 11.5a7 7 0 0 0 14 0C14 8 9 4 7 0Z"/></svg><i></i></span>
+              <span class="pc-title sm">הִתְעַלִי</span>
+              <span class="pc-motto">כי שינוי גדול מתחיל בלגימה קטנה.</span>
+              <span class="pc-phone">052-6879434</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <article class="card-text" aria-label="נוסח הגלויה">
+        <p class="card-bsd">בס״ד</p>
+        <h3>הִתְעַלִי · תחתיות מתדרות מים</h3>
+        <p><b>תני לכוונה שלך להדהד בכל לגימה!</b></p>
+        <p>ביהדות, המים הם מקור חיים, טיהור וברכה. תפילת „שהכל נהיה בדברו״ היא התידור החזק ביותר למים, שכן את הכל הוא ברא.</p>
+        <p>מים רבים לא יכבו את האהבה ורוח אלוהים על פני המים.</p>
+        <p>בהשראת ניסוייו של החוקר היפני מסרו אמוטו, שחקר את הקשר בין מילים, תפילות ומבנה גבישי המים, נולדו התחתיות המתדרות מים.</p>
+        <p>בניסוייו חשף אמוטו מים למילים, לתפילות ולמסרים שונים, ולאחר מכן הקפיא אותם וצילם את גבישי הקרח שנוצרו.</p>
+        <p>הוא הציג כיצד מים שנחשפו למילים חיוביות כמו אהבה והודיה יצרו גבישים סימטריים ומרהיבים, בעוד מים שנחשפו למילים שליליות יצרו גבישים בלתי סדירים.</p>
+        <p>כל תחתית נושאת תפילה ותדר ייחודי, המזמין אותך להפוך את שתיית המים לחוויה של חיבור, אנרגיה ומגנוט לחייך.</p>
+        <p>בחרי את התדרים שתרצי לזמן לחייך, התחברי אליהם בכל לגימה ואפשרי להם להדהד מתוכך אל העולם.</p>
+        <h4>הוראות שימוש</h4>
+        <ol>
+          <li>לערכה מצורפת מדבקת תידור לבקבוק וקריסטל הקוורץ, הגנרטור של כל הקריסטלים, שיחזק את תידור המים. הכניסי את הקריסטל לתוך הבקבוק ואת המדבקה הדביקי על צידו.</li>
+          <li>הניחי כוס מים על התחתית למשך 3 דקות לפחות.</li>
+          <li>התחברי לתפילה, נשמי עמוק ושתי בהנאה.</li>
+        </ol>
+        <p class="card-sign">הִתְעַלִי · כי שינוי גדול מתחיל בלגימה קטנה. · <span dir="ltr">052-6879434</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block packs" id="packages" aria-labelledby="packages-h">
+    <div class="gut">
+      <div class="pack-head">
+        <div>
+          <span class="eyebrow">חבילה 1 · עץ טבעי</span>
+          <h2 class="h2" id="packages-h">ארבע תחתיות עץ, ארבע כוונות.</h2>
+        </div>
+        <div class="pack-side">
+          <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות · מחיר סופי כולל משלוח</span></p>
+          <p class="pack-lead">תחתיות מעץ טבעי, בלי צבע, עם מגן דוד זהוב. בחבילה ארבע תחתיות, כל אחת עם תידור משלה.</p>
+          <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%98%D7%99%D7%94%D7%95%D7%A8%20%D7%A8%D7%95%D7%97%D7%A0%D7%99%2C%20%D7%A9%D7%9E%D7%97%D7%94%20%D7%95%D7%94%D7%AA%D7%A2%D7%9C%D7%95%D7%AA%2C%20%D7%A8%D7%99%D7%A4%D7%95%D7%99%20%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%2C%20%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%D7%9E%D7%95%D7%A6%D7%9C%D7%97%D7%AA%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 1</a>
+        </div>
+      </div>
+      <ol class="wood-grid">
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-tihur.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור טיהור רוחני: מגן דוד זהוב עם המילים טיהור, ניקוי, הרפיה, זרימה, איזון, שחרור"></figure>
+            <span class="wc-n">תחתית 1</span>
+            <h3>תידור טיהור רוחני</h3>
+            <p class="wc-words">טיהור · ניקוי · הרפיה · זרימה · איזון · שחרור</p>
+          </li>
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-simcha.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור שמחה והתעלות: מגן דוד זהוב עם המילים שמחה, ריקוד, חיים, תשוקה, חיוניות, התעלות"></figure>
+            <span class="wc-n">תחתית 2</span>
+            <h3>תידור שמחה והתעלות</h3>
+            <p class="wc-words">שמחה · ריקוד · חיים · תשוקה · חיוניות · התעלות</p>
+          </li>
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-refua.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור ריפוי ובריאות: מגן דוד זהוב עם המילים בריאות, ריפוי, שמחה, חוסן, איזון, התחדשות"></figure>
+            <span class="wc-n">תחתית 3</span>
+            <h3>תידור ריפוי ובריאות</h3>
+            <p class="wc-words">בריאות · ריפוי · שמחה · חוסן · איזון · התחדשות</p>
+          </li>
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-zugiut.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור זוגיות מוצלחת: מגן דוד זהוב עם המילים אהבה, חיבור נשמתי, כבוד, שותפות, חברות, שמחה"></figure>
+            <span class="wc-n">תחתית 4</span>
+            <h3>תידור זוגיות מוצלחת</h3>
+            <p class="wc-words">אהבה · חיבור נשמתי · כבוד · שותפות · חברות · שמחה</p>
+          </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block packs" id="packages-2" aria-labelledby="packages-2-h">
+    <div class="gut">
+      <div class="pack-head">
+        <div>
+          <span class="eyebrow">חבילה 2 · עץ טבעי</span>
+          <h2 class="h2" id="packages-2-h">ארבע כוונות אחרות, אותו עץ.</h2>
+        </div>
+        <div class="pack-side">
+          <p class="pack-price"><strong>220 ₪</strong><span>לחבילה של 4 תחתיות · מחיר סופי כולל משלוח</span></p>
+          <p class="pack-lead">עוד ארבע תחתיות מעץ טבעי, בלי צבע, עם מגן דוד זהוב: ייעוד, הגשמה, שמירה ושפע.</p>
+          <a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%94%D7%92%D7%A9%D7%9E%D7%AA%20%D7%94%D7%99%D7%A2%D7%95%D7%93%2C%20%D7%94%D7%92%D7%A9%D7%9E%D7%94%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA%2C%20%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%A2%D7%9C%D7%99%D7%95%D7%A0%D7%94%2C%20%D7%A9%D7%A4%D7%A2%20%D7%95%D7%A4%D7%A8%D7%A0%D7%A1%D7%94%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 2</a>
+        </div>
+      </div>
+      <ol class="wood-grid">
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-yiud.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור הגשמת היעוד: מגן דוד זהוב עם המילים אמונה, ביטחון, מזל, ייעוד, מימוש, הגשמה"></figure>
+            <span class="wc-n">תחתית 1</span>
+            <h3>תידור הגשמת היעוד</h3>
+            <p class="wc-words">אמונה · ביטחון · מזל · ייעוד · מימוש · הגשמה</p>
+          </li>
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-hagshama.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור הגשמה עצמית: מגן דוד זהוב עם המילים ביטחון, ערך עצמי, אהבה, סיפוק, אמונה, קבלה"></figure>
+            <span class="wc-n">תחתית 2</span>
+            <h3>תידור הגשמה עצמית</h3>
+            <p class="wc-words">ביטחון · ערך עצמי · אהבה · סיפוק · אמונה · קבלה</p>
+          </li>
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-shmira.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור שמירה עליונה: מגן דוד זהוב עם המילים שמירה, הגנה, חסד, ניסים, ברכה, ביטחון"></figure>
+            <span class="wc-n">תחתית 3</span>
+            <h3>תידור שמירה עליונה</h3>
+            <p class="wc-words">שמירה · הגנה · חסד · ניסים · ברכה · ביטחון</p>
+          </li>
+          <li class="wc">
+            <figure class="wc-pic"><img src="img/wood-shefa.webp" width="800" height="800" loading="lazy" alt="תחתית עץ תידור שפע ופרנסה: מגן דוד זהוב עם המילים שפע, חופש, כסף, יציבות, זרימה, עצמאות"></figure>
+            <span class="wc-n">תחתית 4</span>
+            <h3>תידור שפע ופרנסה</h3>
+            <p class="wc-words">שפע · חופש · כסף · יציבות · זרימה · עצמאות</p>
+          </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="order" aria-labelledby="order-h">
+    <div class="gut grid2">
+      <div>
+        <span class="eyebrow">קופסת מתנה</span>
+        <h2 class="h2" id="order-h">הִתְעַלִי<br>בקופסת מתנה.</h2>
+        <p class="price"><strong>220 ₪</strong><span>לקופסה</span></p>
+        <p class="price-note">המחירים סופיים. המשלוח בדואר ישראל כלול במחיר ומגיע תוך עד 14 ימי עסקים. תשלום בביט או בהעברה בנקאית.</p>
+        <div class="choose" id="order-choose" role="group" aria-labelledby="choose-t">
+          <p class="choose-t" id="choose-t">בחרו חבילה, ותיפתח לכם הודעת וואטסאפ מוכנה עם החבילה שבחרתם:</p>
+          <div class="choose-row">
+            <a class="pick" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%98%D7%99%D7%94%D7%95%D7%A8%20%D7%A8%D7%95%D7%97%D7%A0%D7%99%2C%20%D7%A9%D7%9E%D7%97%D7%94%20%D7%95%D7%94%D7%AA%D7%A2%D7%9C%D7%95%D7%AA%2C%20%D7%A8%D7%99%D7%A4%D7%95%D7%99%20%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%2C%20%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%D7%9E%D7%95%D7%A6%D7%9C%D7%97%D7%AA%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">
+              <span class="pick-n">חבילה 1</span>
+              <span class="pick-d">טיהור רוחני · שמחה והתעלות · ריפוי ובריאות · זוגיות מוצלחת</span>
+              <span class="pick-go"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 1 בוואטסאפ</span>
+            </a>
+            <a class="pick" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%94%D7%92%D7%A9%D7%9E%D7%AA%20%D7%94%D7%99%D7%A2%D7%95%D7%93%2C%20%D7%94%D7%92%D7%A9%D7%9E%D7%94%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA%2C%20%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%A2%D7%9C%D7%99%D7%95%D7%A0%D7%94%2C%20%D7%A9%D7%A4%D7%A2%20%D7%95%D7%A4%D7%A8%D7%A0%D7%A1%D7%94%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">
+              <span class="pick-n">חבילה 2</span>
+              <span class="pick-d">הגשמת היעוד · הגשמה עצמית · שמירה עליונה · שפע ופרנסה</span>
+              <span class="pick-go"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>להזמנת חבילה 2 בוואטסאפ</span>
+            </a>
+          </div>
+          <div class="ctas"><a class="btn btn-glass" href="tel:+972526879434">להתקשר</a></div>
+        </div>
+        <p class="cancel-note">אפשר לבטל עסקה תוך 14 יום לפי חוק הגנת הצרכן. <button type="button" data-dialog="dlg-cancel">איך מבטלים</button></p>
+        <ul class="who">
+          <li><b>לעצמך</b><span>טקס קטן על השולחן, שמזכיר כל בוקר במה בוחרים להאמין.</span></li>
+          <li><b>מתנה עם משמעות</b><span>לחג, לבית חדש, ליום הולדת, או סתם כך.</span></li>
+          <li><b>לבית ולמשפחה</b><span>מילים של אהבה ואמונה שנשארות על השולחן.</span></li>
+        </ul>
+      </div>
+      <div class="order-side">
+        <figure class="lid"><img src="img/lid-hq.webp" width="1600" height="1000" loading="lazy" alt="מכסה קופסת הִתְעַלִי עם הלוגו משינוי לריפוי"><canvas id="lidCanvas" aria-hidden="true"></canvas></figure>
+        <div class="phone">
+          <span class="num" id="phone">052-6879434</span>
+          <button class="copy" id="copy" type="button">העתקת המספר</button>
+        </div>
+      </div>
+    </div>
+    <footer class="site-foot">
+  <div class="gut foot-row">
+    <img src="img/logo.webp" width="900" height="482" alt="משינוי לריפוי">
+    <span>כי שינוי גדול מתחיל בלגימה קטנה.</span>
+  </div>
+  <nav class="gut legal-links" aria-label="מידע משפטי">
+    <button type="button" data-dialog="dlg-terms">תקנון ותנאי מכירה</button>
+    <button type="button" data-dialog="dlg-cancel" class="cancel-link">ביטול עסקה והחזרות</button>
+    <button type="button" data-dialog="dlg-privacy">מדיניות פרטיות</button>
+    <button type="button" data-dialog="dlg-a11y">הצהרת נגישות</button>
+  </nav>
+  <p class="gut biz">הִתְעַלִי · משינוי לריפוי · עוסק פטור מס׳ <span dir="ltr">031517998</span> · ראש פינה · <span dir="ltr">052-6879434</span></p>
+  <p class="gut disclaimer">התחתיות הן מוצר רוחני ודקורטיבי, והשפעתן נשענת על אמונה וכוונה אישית ולא על הוכחה מדעית. המוצר אינו מוצר רפואי ואינו מחליף ייעוץ, אבחון או טיפול רפואי.</p>
+  <p class="gut site-support">תמיכה באתר: <a href="tel:+972526879434" dir="ltr">052-6879434</a></p>
+</footer>
+  </section>
+</main>
+
+
+
+
+<button class="a11y-btn" id="a11yBtn" type="button" data-a11y-open aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M19.5 7.6c-2.4.6-4.9.9-7.5.9s-5.1-.3-7.5-.9l-.4 1.6c1.9.5 3.9.8 5.9 1v3.3L8.3 21l1.6.6 2.1-6.1 2.1 6.1 1.6-.6-1.7-7.5V10.2c2-.2 4-.5 5.9-1z"/></svg></button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-modal="false" aria-labelledby="a11yTitle" hidden>
+  <div class="a11y-head"><h2 id="a11yTitle">התאמות נגישות</h2><button class="a11y-x" id="a11yClose" type="button" aria-label="סגירת תפריט הנגישות">×</button></div>
+  <div class="a11y-size" role="group" aria-label="גודל טקסט"><span>גודל טקסט</span><div><button type="button" id="a11yMinus" aria-label="הקטנת טקסט">א-</button><button type="button" id="a11yPlus" aria-label="הגדלת טקסט">א+</button></div></div>
+  <div class="a11y-grid"><button class="a11y-opt" type="button" data-mode="contrast" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>ניגודיות גבוהה</button><button class="a11y-opt" type="button" data-mode="gray" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/></svg>שחור לבן</button><button class="a11y-opt" type="button" data-mode="links" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>הדגשת קישורים</button><button class="a11y-opt" type="button" data-mode="font" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 10 4h1l6 16"/><path d="M6.5 14h8"/></svg>גופן קריא</button><button class="a11y-opt" type="button" data-mode="spacing" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>ריווח טקסט</button><button class="a11y-opt" type="button" data-mode="still" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>עצירת אנימציות</button><button class="a11y-opt" type="button" data-mode="cursor" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l12 11-6 1 3 6-3 1-3-6-4 4z"/></svg>סמן גדול</button><button class="a11y-opt" type="button" data-mode="guide" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v4H3z"/></svg>סרגל קריאה</button></div>
+  <button class="a11y-reset" id="a11yReset" type="button">איפוס הגדרות</button>
+  <button type="button" class="a11y-statement" data-dialog="dlg-a11y">להצהרת הנגישות המלאה</button>
+  <details>
+    <summary>הצהרת נגישות בקצרה</summary>
+    <p>אנחנו רוצים שכל אחד ואחת יוכלו להכיר את הִתְעַלִי ולהזמין בקלות. באתר יש כלי נגישות שמאפשר להגדיל טקסט, לשנות ניגודיות וגופן, להדגיש קישורים, להגדיל את הסמן ולעצור אנימציות. אפשר לנווט באתר כולו גם עם המקלדת (Tab, Enter, Esc), ולכל התמונות יש תיאור טקסטואלי.</p>
+    <p>אם נתקלתם בקושי באתר, או שאתם צריכים עזרה בהזמנה, אפשר לפנות אלינו בוואטסאפ או בטלפון <span dir="ltr">052-6879434</span> ונשמח לעזור.</p>
+  </details>
+</div>
+<div class="a11y-ruler" id="a11yGuide" hidden></div>
+<script>
+/* phone and tablet menu: standalone */
+(function(){
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');if(!btn||!nav)return;var bar=btn.closest('.bar');
+  function set(on){bar.classList.toggle('open',on);btn.setAttribute('aria-expanded',on?'true':'false');if(on){var f=nav.querySelector('a');if(f)f.focus()}}
+  btn.addEventListener('click',function(){set(!bar.classList.contains('open'))});
+  [].forEach.call(nav.querySelectorAll('a'),function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&bar.classList.contains('open')){set(false);btn.focus()}});
+  document.addEventListener('click',function(e){if(bar.classList.contains('open')&&!bar.contains(e.target))set(false)});
+})();
+</script>
+<dialog class="legal" id="dlg-terms" aria-labelledby="dlg-terms-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-terms-h">תקנון ותנאי מכירה</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">עודכן: דצמבר 2026</p>
+    <h3>1. כללי</h3><p>האתר מציג את מוצרי העסק „הִתְעַלִי״ – משינוי לריפוי (עוסק פטור מס׳ <span dir="ltr">031517998</span>). ההזמנה באתר נעשית בפנייה בוואטסאפ או בטלפון 052-6879434. הזמנה מהווה הסכמה לתנאים אלה.</p>
+    <h3>2. המוצרים</h3><p>קופסת מתנה „הִתְעַלִי״ וחבילות של ארבע תחתיות עץ טבעי. התחתיות עשויות עץ טבעי, ולכן ייתכנו הבדלים קלים בגוון ובסיבי העץ בין מוצר למוצר ובין המוצר לתמונות באתר. התמונות להמחשה.</p>
+    <h3>3. מחירים ותשלום</h3><p>המחירים באתר בשקלים והם המחירים הסופיים לתשלום. העסק הוא עוסק פטור ואינו גובה מע״מ. אמצעי תשלום: ביט או העברה בנקאית. ההזמנה מאושרת לאחר תיאום הפרטים וקבלת התשלום. לאחר ההזמנה יישלח אליכם בכתב (בוואטסאפ) סיכום ההזמנה, המחיר, מועד האספקה ותנאי הביטול.</p>
+    <h3>4. אספקה</h3><p>המשלוח כלול במחיר המוצר, ללא תוספת תשלום. המשלוח נשלח באמצעות דואר ישראל לכל הארץ. זמן אספקה: עד 14 ימי עסקים. אין אפשרות לאיסוף עצמי.</p>
+    <h3>5. ביטול עסקה והחזרות</h3><p>זכות הביטול מפורטת בעמוד „ביטול עסקה והחזרות״, בהתאם לחוק הגנת הצרכן.</p>
+    <h3>6. אופי המוצר</h3><p>התחתיות הן מוצר רוחני ודקורטיבי. השמות והמילים שעליהן (כמו „ריפוי״, „בריאות״ ו„שמירה״) מבטאים כוונה, ברכה ואמונה. אין בהן ובתוכן האתר הבטחה לתוצאה כלשהי, והמוצר אינו מוצר רפואי ואינו מחליף ייעוץ, אבחון או טיפול רפואי.</p>
+    <h3>7. אחריות</h3><p>מוצר שהגיע פגום או שונה ממה שהוזמן יוחלף או שכספו יוחזר במלואו. אחריות העסק מוגבלת למחיר המוצר שנרכש, ככל שהדין מתיר.</p>
+    <h3>8. קניין רוחני</h3><p>העיצובים, הטקסטים, הלוגו והתמונות באתר שייכים לעסק „הִתְעַלִי״ – משינוי לריפוי ואין להעתיקם ללא אישור.</p>
+    <h3>9. דין וסמכות שיפוט</h3><p>על התקנון יחולו דיני מדינת ישראל, וסמכות השיפוט נתונה לבתי המשפט המוסמכים בישראל.</p>
+    <h3>10. יצירת קשר</h3><p>וואטסאפ וטלפון: <span dir="ltr">052-6879434</span>.</p>
+  </div>
+</dialog>
+<dialog class="legal" id="dlg-cancel" aria-labelledby="dlg-cancel-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-cancel-h">ביטול עסקה והחזרות</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">בהתאם לחוק הגנת הצרכן, התשמ״א–1981, ולתקנות הגנת הצרכן (ביטול עסקה)</p>
+    <p><a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%91%D7%A7%D7%A9/%D7%AA%20%D7%9C%D7%91%D7%98%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%A9%D7%9D%3A%20___%20%2C%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%94%D7%94%D7%96%D7%9E%D7%A0%D7%94%3A%20___" target="_blank" rel="noopener"><span class="btn-ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>שליחת בקשת ביטול בוואטסאפ</a></p>
+    <p>אפשר גם להתקשר: <span dir="ltr">052-6879434</span>.</p>
+    <h3>איך זה עובד</h3>
+    <ol class="steps-legal">
+      <li><b>שולחים הודעת ביטול</b> בוואטסאפ או בטלפון, עם שם מלא, טלפון ותאריך ההזמנה.</li>
+      <li><b>מקבלים אישור</b> מאיתנו שהבקשה התקבלה.</li>
+      <li><b>מחזירים את המוצר</b> באריזתו, שלם וכשלא נעשה בו שימוש. אופן ההחזרה (הבאה, משלוח או איסוף) מתואם איתכם בוואטסאפ.</li>
+      <li><b>מקבלים החזר כספי</b> תוך 14 ימים מיום הודעת הביטול, בביט או בהעברה בנקאית, כמו ששילמתם.</li>
+    </ol>
+    <h3>עד מתי אפשר לבטל</h3><p>תוך 14 ימים מיום קבלת המוצר, או מיום קבלת המסמך עם פרטי העסקה, לפי המאוחר מביניהם. אזרח ותיק (מגיל 65), אדם עם מוגבלות ועולה חדש (עד 5 שנים מיום העלייה) רשאים לבטל עסקה שנעשתה בשיחה, כולל בטלפון או בוואטסאפ, תוך 4 חודשים, בתנאי שהמוצר לא נעשה בו שימוש.</p>
+    <h3>כמה כסף מקבלים בחזרה</h3>
+    <div class="refund-table" role="table" aria-label="דוגמה להחזר על הזמנה של 220 ₪">
+      <div role="row"><span role="cell">ביטול בלי פגם במוצר (התחרטות)</span><span role="cell"><b>209 ₪</b> (דמי ביטול 11 ₪, שהם 5%)</span></div>
+      <div role="row"><span role="cell">המוצר פגום, לא הגיע בזמן או לא תאם את ההזמנה</span><span role="cell"><b>220 ₪</b> מלאים, בלי דמי ביטול</span></div>
+    </div>
+    <p>דמי הביטול הם 5% ממחיר העסקה או 100 ₪, לפי הנמוך מביניהם.</p>
+  </div>
+</dialog>
+<dialog class="legal" id="dlg-privacy" aria-labelledby="dlg-privacy-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-privacy-h">מדיניות פרטיות</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">עודכן: דצמבר 2026</p>
+    <h3>מה אנחנו אוספים</h3><p>האתר עצמו לא אוסף פרטים אישיים, לא משתמש בעוגיות מעקב ולא בכלי ניתוח תנועה. כשמזמינים בוואטסאפ או בטלפון אנחנו מקבלים את הפרטים שמסרתם: שם, טלפון וכתובת למשלוח.</p>
+    <h3>למה</h3><p>רק כדי לטפל בהזמנה, לתאם משלוח ולחזור אליכם. לא נשלח הודעות פרסום בלי הסכמה מפורשת שלכם.</p>
+    <h3>עם מי משתפים</h3><p>הפרטים לא נמכרים ולא מועברים לאחרים, למעט מה שנחוץ למשלוח (דואר ישראל) או מה שהחוק מחייב. ההתכתבות בוואטסאפ כפופה גם למדיניות הפרטיות של WhatsApp (Meta).</p>
+    <h3>כמה זמן שומרים</h3><p>פרטי הזמנה נשמרים כל עוד נדרש לטיפול בהזמנה ולפי חובות שמירת המסמכים בחוק.</p>
+    <h3>הגדרות נגישות</h3><p>אם בחרתם הגדרות בכלי הנגישות, הן נשמרות רק בדפדפן שלכם, במכשיר שלכם, ולא מגיעות אלינו.</p>
+    <h3>הזכויות שלכם</h3><p>לפי חוק הגנת הפרטיות אפשר לבקש לעיין בפרטים שלכם, לתקן אותם או למחוק אותם. פנו אלינו בוואטסאפ או בטלפון <span dir="ltr">052-6879434</span>.</p>
+  </div>
+</dialog>
+<dialog class="legal" id="dlg-a11y" aria-labelledby="dlg-a11y-h">
+  <div class="legal-in">
+    <div class="legal-top"><h2 id="dlg-a11y-h">הצהרת נגישות</h2><button type="button" class="legal-x" data-close aria-label="סגירה">×</button></div>
+    <p class="legal-date">עודכנה: דצמבר 2026</p>
+    <p>אנחנו רוצים שכל אחד ואחת יוכלו להכיר את הִתְעַלִי ולהזמין בקלות, ופועלים להנגיש את האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות ולתקן הישראלי 5568 (המבוסס על הנחיות WCAG 2.0 ברמה AA).</p>
+    <h3>מה הונגש באתר</h3><ul>
+      <li>ניווט מלא במקלדת (Tab, Enter, Esc) וקישור „דילוג לתוכן״.</li>
+      <li>טקסט חלופי לכל התמונות, כותרות מסודרות ושפת האתר מוגדרת לעברית.</li>
+      <li>כלי נגישות: הגדלת טקסט, ניגודיות גבוהה, שחור לבן, הדגשת קישורים, גופן קריא, ריווח טקסט, עצירת אנימציות, סמן גדול וסרגל קריאה.</li>
+      <li>כפתור לעצירת התנועה במסך הראשון, והתחשבות בהגדרת „הפחתת תנועה״ של המכשיר.</li>
+      <li>התאמה למחשב, לטאבלט ולטלפון.</li></ul>
+    <h3>מגבלות ידועות</h3><p>ההזמנה מתבצעת דרך WhatsApp, שהוא שירות חיצוני שאינו בשליטתנו. מי שמתקשה בכך מוזמן להתקשר ונשמח לקבל את ההזמנה בטלפון.</p>
+    <h3>רכז/ת נגישות ופנייה</h3><p>רכזת הנגישות: עינב נועם עורקבי · טלפון וּוואטסאפ: <span dir="ltr">052-6879434</span>. נתקלתם בקושי? ספרו לנו ונטפל בהקדם.</p>
+  </div>
+</dialog>
+<script>
+/* legal dialogs: standalone */
+(function(){
+  var lastOpener=null;
+  function open(id,from){var d=document.getElementById(id);if(!d)return;lastOpener=from||null;
+    if(typeof d.showModal==='function'){try{d.showModal()}catch(e){d.setAttribute('open','')}}else d.setAttribute('open','');
+    var x=d.querySelector('[data-close]');if(x)x.focus()}
+  function close(d){if(typeof d.close==='function')d.close();else d.removeAttribute('open');if(lastOpener)lastOpener.focus()}
+  [].forEach.call(document.querySelectorAll('[data-dialog]'),function(b){b.addEventListener('click',function(){open(b.getAttribute('data-dialog'),b)})});
+  [].forEach.call(document.querySelectorAll('dialog.legal'),function(d){
+    [].forEach.call(d.querySelectorAll('[data-close]'),function(x){x.addEventListener('click',function(){close(d)})});
+    d.addEventListener('click',function(e){if(e.target===d)close(d)});
+    d.addEventListener('close',function(){if(lastOpener)lastOpener.focus()});
+  });
+})();
+</script>
+<script>
+/* accessibility tool: standalone, runs even if the rest of the page's script fails */
+(function(){
+  var root=document.documentElement,panel=document.getElementById('a11yPanel'),guide=document.getElementById('a11yGuide'),btn=document.getElementById('a11yBtn');
+  if(!panel)return;
+  var openers=[].slice.call(document.querySelectorAll('[data-a11y-open]')),last=btn;
+  var st={fs:0,modes:{}},KEY='hitali-a11y';
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&typeof sv==='object')st={fs:sv.fs||0,modes:sv.modes||{}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function still(on){try{document.dispatchEvent(new CustomEvent('a11y:still',{detail:on}))}catch(e){}}
+  function apply(){
+    root.classList.remove('a11y-fs-1','a11y-fs-2','a11y-fs-3');if(st.fs>0)root.classList.add('a11y-fs-'+st.fs);
+    [].forEach.call(panel.querySelectorAll('.a11y-opt'),function(b){var m=b.getAttribute('data-mode'),on=!!st.modes[m];root.classList.toggle('a11y-'+m,on);b.setAttribute('aria-pressed',on?'true':'false')});
+    if(guide)guide.hidden=!st.modes.guide;
+  }
+  function setOpen(on,from){panel.hidden=!on;openers.forEach(function(o){o.setAttribute('aria-expanded',on?'true':'false')});
+    if(on){last=from||btn;var x=panel.querySelector('.a11y-x');if(x)x.focus()}else if(last)last.focus()}
+  openers.forEach(function(o){o.addEventListener('click',function(){setOpen(panel.hidden,o)})});
+  var cl=document.getElementById('a11yClose');if(cl)cl.addEventListener('click',function(){setOpen(false)});
+  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&!panel.hidden)setOpen(false)});
+  document.getElementById('a11yPlus').addEventListener('click',function(){st.fs=Math.min(3,st.fs+1);apply();save()});
+  document.getElementById('a11yMinus').addEventListener('click',function(){st.fs=Math.max(0,st.fs-1);apply();save()});
+  [].forEach.call(panel.querySelectorAll('.a11y-opt'),function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-mode');st.modes[m]=!st.modes[m];apply();save();if(m==='still')still(!!st.modes[m])})});
+  document.getElementById('a11yReset').addEventListener('click',function(){var wasStill=!!st.modes.still;st={fs:0,modes:{}};apply();save();if(wasStill)still(false)});
+  if(guide){guide.style.top='50%';
+    addEventListener('mousemove',function(e){if(!guide.hidden)guide.style.top=e.clientY+'px'});
+    addEventListener('touchmove',function(e){if(!guide.hidden&&e.touches[0])guide.style.top=e.touches[0].clientY+'px'},{passive:true})}
+  apply();
+})();
+</script>
+<div class="dock" aria-label="הזמנה מהירה">
+  <span class="p">220 ₪<small>להזמנה בוואטסאפ</small></span>
+  <span class="dock-picks"><a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%201%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%98%D7%99%D7%94%D7%95%D7%A8%20%D7%A8%D7%95%D7%97%D7%A0%D7%99%2C%20%D7%A9%D7%9E%D7%97%D7%94%20%D7%95%D7%94%D7%AA%D7%A2%D7%9C%D7%95%D7%AA%2C%20%D7%A8%D7%99%D7%A4%D7%95%D7%99%20%D7%95%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%2C%20%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%D7%9E%D7%95%D7%A6%D7%9C%D7%97%D7%AA%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">חבילה 1</a><a class="btn btn-primary" href="https://wa.me/972526879434?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%94%202%20%D7%A9%D7%9C%20%D7%94%D7%AA%D7%A2%D7%9C%D7%99%20%28%D7%94%D7%92%D7%A9%D7%9E%D7%AA%20%D7%94%D7%99%D7%A2%D7%95%D7%93%2C%20%D7%94%D7%92%D7%A9%D7%9E%D7%94%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA%2C%20%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%A2%D7%9C%D7%99%D7%95%D7%A0%D7%94%2C%20%D7%A9%D7%A4%D7%A2%20%D7%95%D7%A4%D7%A8%D7%A0%D7%A1%D7%94%29%20%E2%80%93%20220%20%E2%82%AA%20%D7%9B%D7%95%D7%9C%D7%9C%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97." target="_blank" rel="noopener">חבילה 2</a></span>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGsap=typeof window.gsap!=='undefined';
+  var root=document.documentElement;
+
+  /* 3D product: coaster (layered disc) or box (cuboid) */
+  var obj=document.getElementById('obj'),stage=document.getElementById('stage');
+  var current='coaster';
+  function build(kind){
+    var vw=innerWidth,vh=innerHeight,narrow=vw<900,html='';
+    obj.className='obj '+kind;
+    if(kind==='coaster'){
+      var d=narrow?Math.min(vw*.62,320):Math.min(vh*.48,vw*.32),t=Math.max(10,d*.045),n=14;
+      stage.style.setProperty('--sw',d+'px');stage.style.setProperty('--sh',d+'px');
+      for(var i=0;i<n;i++){var z=-t/2+t*i/(n-1);html+='<div class="layer'+(i===0||i===n-1?' rim':'')+'" style="transform:translateZ('+z.toFixed(1)+'px)"></div>'}
+      html+='<div class="face" style="background-image:url(img/wood-hagshama.webp);transform:translateZ('+(t/2+.5)+'px)"></div>';
+      html+='<div class="face back" style="transform:rotateY(180deg) translateZ('+(t/2+.5)+'px)"><img src="img/logo.webp" alt=""></div>';
+    }else{
+      var w=narrow?Math.min(vw*.7,360):Math.min(vw*.36,vh*.62),h=w*900/1200,tk=w*.16;
+      stage.style.setProperty('--sw',w+'px');stage.style.setProperty('--sh',h+'px');
+      html+='<div class="face" style="background-image:url(img/box.webp);transform:translateZ('+tk/2+'px)"></div>';
+      html+='<div class="face" style="background-image:url(img/lid.webp);transform:rotateY(180deg) translateZ('+tk/2+'px)"></div>';
+      html+='<div class="side" style="width:'+tk+'px;height:'+h+'px;left:'+(w/2-tk/2)+'px;top:0;transform:rotateY(90deg) translateZ('+w/2+'px)"></div>';
+      html+='<div class="side" style="width:'+tk+'px;height:'+h+'px;left:'+(w/2-tk/2)+'px;top:0;transform:rotateY(-90deg) translateZ('+w/2+'px)"></div>';
+      html+='<div class="side" style="width:'+w+'px;height:'+tk+'px;left:0;top:'+(h/2-tk/2)+'px;transform:rotateX(90deg) translateZ('+h/2+'px)"></div>';
+      html+='<div class="side" style="width:'+w+'px;height:'+tk+'px;left:0;top:'+(h/2-tk/2)+'px;transform:rotateX(-90deg) translateZ('+h/2+'px)"></div>';
+    }
+    obj.innerHTML=html;
+  }
+  build(current);
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build(current)},150)});
+
+  /* floating objects: drops (coaster) <-> gold stars (box) */
+  function fill(el,kind){el.innerHTML='<svg><use href="#o-'+kind+'"/></svg>'}
+  var berriesFG=document.getElementById('berriesFG'),berriesBG=document.getElementById('berriesBG'),lotusLayer=document.getElementById('lotusLayer');
+  var allBerries=document.querySelectorAll('.berry');
+  allBerries.forEach(function(b){fill(b,'drop');b.dataset.rx=0;b.dataset.ry=0;b.dataset.angle=Math.random()*360;b.dataset.baseX=0;b.dataset.baseY=0});
+
+  /* flavor switch */
+  var cards=document.querySelectorAll('.card'),isSwitching=false,switchSpin=0,blur=0;
+  var themes={coaster:{inner:'#FFFDF6',mid:'#CFEDE8',outer:'#7CC7C0'},box:{inner:'#FFFDF6',mid:'#F4EBD2',outer:'#D6BC74'}};
+  function selectCard(card){
+    if(isSwitching||card.dataset.flavor===current)return;
+    cards.forEach(function(c){c.classList.toggle('active',c===card);c.setAttribute('aria-pressed',c===card?'true':'false')});
+    switchFlavor(card.dataset.flavor);
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){selectCard(c)})});
+
+  function switchFlavor(flavor){
+    var t=themes[flavor],heroCenter=document.querySelector('.hero-center');
+    if(!hasGsap||reduce){
+      root.style.setProperty('--bg-inner',t.inner);root.style.setProperty('--bg-mid',t.mid);root.style.setProperty('--bg-outer',t.outer);
+      current=flavor;build(flavor);allBerries.forEach(function(b){fill(b,flavor==='box'?'star':'drop')});return;
+    }
+    isSwitching=true;
+    gsap.to(root,{'--bg-inner':t.inner,'--bg-mid':t.mid,'--bg-outer':t.outer,duration:1.5,ease:'power2.inOut'});
+    var s={val:0,blur:0};
+    gsap.to(s,{val:360,blur:15,duration:.6,ease:'power2.in',onUpdate:function(){switchSpin=s.val;blur=s.blur},
+      onComplete:function(){
+        current=flavor;build(flavor);
+        gsap.to(s,{val:720,blur:0,duration:1.5,ease:'back.out(0.7)',onUpdate:function(){switchSpin=s.val;blur=s.blur},
+          onComplete:function(){switchSpin=0;blur=0}});
+      }});
+    var done=0,list=document.querySelectorAll('.berry');
+    list.forEach(function(berry){
+      var bW=berry.offsetWidth/2,bH=berry.offsetHeight/2,host=berry.parentElement.getBoundingClientRect();
+      var cx=host.width/2-berry.offsetLeft-bW,cy=host.height/2-berry.offsetTop-bH;
+      var a0=parseFloat(berry.dataset.angle)||0,bx=parseFloat(berry.dataset.baseX)||0,by=parseFloat(berry.dataset.baseY)||0;
+      var nx=(Math.random()-.5)*200,ny=(Math.random()-.5)*200;
+      var op=getComputedStyle(berry).opacity;
+      gsap.set(berry,{rotation:a0,x:bx,y:by});
+      gsap.timeline()
+        .to(berry,{x:cx,y:cy,rotation:a0+45,scale:.1,opacity:0,duration:.5,ease:'power2.in',onComplete:function(){fill(berry,flavor==='box'?'star':'drop');heroCenter.style.zIndex=13}})
+        .to(berry,{duration:.3})
+        .to(berry,{onStart:function(){heroCenter.style.zIndex=6},x:nx,y:ny,rotation:a0+90,scale:1,opacity:op,duration:.9,ease:'back.out(1.5)',
+          onComplete:function(){berry.dataset.angle=a0+90;berry.dataset.baseX=nx;berry.dataset.baseY=ny;berry.dataset.rx=0;berry.dataset.ry=0;
+            gsap.set(berry,{clearProps:'transform,opacity'});
+            if(++done===list.length)isSwitching=false}});
+    });
+  }
+
+  /* pointer: tilt, parallax, repulsion */
+  var pausedAt=0,mouse={x:0,y:0,px:-9999,py:-9999,active:false},cur={x:0,y:0},heroVisible=true;
+  addEventListener('mousemove',function(e){mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;mouse.px=e.clientX;mouse.py=e.clientY;mouse.active=true});
+  var hero=document.getElementById('hero');
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){heroVisible=e[0].isIntersecting}).observe(hero);
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!heroVisible)return;
+    if(paused){mouse.active=false}
+    var time=paused?pausedAt:(pausedAt=Date.now()*.001);
+    var tx=mouse.active?mouse.x:Math.sin(time*.5)*.25, ty=mouse.active?mouse.y:Math.cos(time*.4)*.2;
+    if(reduce){tx=0;ty=0}
+    cur.x+=(tx-cur.x)*.05;cur.y+=(ty-cur.y)*.05;
+
+    obj.style.transform='rotateZ(-8deg) rotateX('+(14-cur.y*20)+'deg) rotateY('+(cur.x*40+switchSpin)+'deg)';
+    obj.style.filter=blur>0.1?'blur('+blur.toFixed(1)+'px)':'';
+
+    berriesFG.style.transform='translate('+cur.x*60+'px,'+cur.y*60+'px)';
+    berriesBG.style.transform='translate('+cur.x*-30+'px,'+cur.y*-30+'px)';
+    lotusLayer.style.transform='translate('+cur.x*-15+'px,'+cur.y*-15+'px)';
+
+    if(!isSwitching){
+      allBerries.forEach(function(berry,i){
+        var r=berry.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height/2;
+        var dx=mouse.px-bx,dy=mouse.py-by,dist=Math.sqrt(dx*dx+dy*dy)||1;
+        var trx=0,try_=0,speed=1;
+        if(dist<400){var f=(400-dist)/400;trx=dx/dist*f*-80;try_=dy/dist*f*-80;speed=1+f*5}
+        var rx=+berry.dataset.rx,ry=+berry.dataset.ry,ang=+berry.dataset.angle,baseX=+berry.dataset.baseX,baseY=+berry.dataset.baseY;
+        rx+=(trx-rx)*.1;ry+=(try_-ry)*.1;ang+=(reduce||paused)?0:.2*speed;
+        berry.dataset.rx=rx;berry.dataset.ry=ry;berry.dataset.angle=ang;
+        var dur=[5,7,6,8,5.5,6.5,9,11,10][i%9],ph=(time+i*.7)*(Math.PI*2/dur);
+        var fy=reduce?0:Math.sin(ph)*15,fa=reduce?0:Math.cos(ph)*6;
+        berry.style.transform='translate('+(rx+baseX)+'px,'+(ry+baseY+fy)+'px) rotate('+(ang+fa)+'deg)';
+      });
+    }
+    document.querySelectorAll('.lotus').forEach(function(l,i){
+      var dur=10+i*2,ph=(time+i*1.2)*(Math.PI*2/dur);
+      l.style.transform=reduce?'':'translate('+Math.cos(ph*.5)*15+'px,'+Math.sin(ph)*20+'px) rotate('+Math.sin(ph*.3)*15+'deg)';
+    });
+  }
+  animate();
+  var paused=false,pb=document.getElementById('pause');
+  function setPaused(on){paused=on;document.body.classList.toggle('paused',on);pb.setAttribute('aria-pressed',on?'true':'false');pb.textContent=on?'הפעלת התנועה':'עצירת התנועה'}
+  if(root.classList.contains('a11y-still'))setPaused(true);
+  document.addEventListener('a11y:still',function(e){setPaused(!!e.detail)});
+  pb.addEventListener('click',function(){paused=!paused;document.body.classList.toggle('paused',paused);pb.setAttribute('aria-pressed',paused?'true':'false');pb.textContent=paused?'הפעלת התנועה':'עצירת התנועה'});
+
+  /* rising water bubbles */
+  var bubbles=document.getElementById('bubbles');
+  function createBubble(){
+    if(!heroVisible||document.hidden||paused)return;
+    var b=document.createElement('span'),size=Math.random()*20+10,dur=Math.random()*6+4;
+    b.className='bubble';b.style.width=b.style.height=size+'px';b.style.left=Math.random()*100+'%';
+    b.style.setProperty('--o',(Math.random()*.4+.25).toFixed(2));
+    b.style.animation='floatUp '+dur+'s linear forwards';
+    bubbles.appendChild(b);setTimeout(function(){b.remove()},dur*1000);
+  }
+  if(!reduce)setInterval(createBubble,400);
+
+
+  /* animated lid: watercolor bands, gold veins, twinkling glitter, a passing sheen */
+  (function(){
+    var cv=document.getElementById('lidCanvas');if(!cv||!cv.getContext)return;
+    var ctx=cv.getContext('2d'),logo=new Image(),base=null,veins=[],sparks=[],w=0,h=0,dpr=1,vis=false,raf=0,ready=false;
+    logo.src='img/logo.webp';
+    var sd=7;function r(){sd=(sd*16807)%2147483647;return (sd-1)/2147483646}
+    function wave(y0,amp,ph,len,W){var pts=[];for(var i=0;i<=90;i++){var t=i/90;pts.push([t*W,y0+Math.sin(t*Math.PI*len+ph)*amp+Math.sin(t*Math.PI*len*2.6+ph*1.7)*amp*.32])}return pts}
+    function build(){
+      var W=w+40,H=h;base=document.createElement('canvas');base.width=Math.round(W*dpr);base.height=Math.round(H*dpr);
+      var b=base.getContext('2d');b.scale(dpr,dpr);sd=7;veins=[];
+      var g=b.createLinearGradient(0,0,W,H);g.addColorStop(0,'#FCF8EE');g.addColorStop(1,'#F3ECDC');b.fillStyle=g;b.fillRect(0,0,W,H);
+      var rg=b.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,W*.55);rg.addColorStop(0,'rgba(255,255,255,.55)');rg.addColorStop(1,'rgba(255,255,255,0)');b.fillStyle=rg;b.fillRect(0,0,W,H);
+      function band(top,y0,amp,ph){
+        var edge=top?0:H,cols=['124,199,192','168,221,214','214,240,236','96,176,170','186,228,222'];
+        for(var k=0;k<11;k++){
+          var pts=wave(y0+(r()-.5)*H*.05,amp*(.7+r()*.6),ph+r()*.9,1.2+r()*.6,W);
+          b.save();b.filter='blur('+(1+r()*5).toFixed(1)+'px)';b.beginPath();b.moveTo(0,edge);pts.forEach(function(q){b.lineTo(q[0],q[1])});b.lineTo(W,edge);b.closePath();
+          b.fillStyle='rgba('+cols[k%5]+','+(.13+r()*.16).toFixed(2)+')';b.fill();b.restore();
+        }
+        for(var s=0;s<12;s++){var pl=wave(y0+(top?-1:1)*r()*H*.1,amp*.9,ph+r(),1.35,W);b.beginPath();pl.forEach(function(q,i){i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1])});b.strokeStyle='rgba(70,150,146,'+(.08+r()*.14).toFixed(2)+')';b.lineWidth=.6+r()*1.6;b.stroke()}
+        var v=wave(y0+(top?1:-1)*H*.012,amp*.8,ph+.4,1.5,W);veins.push(v);
+        b.beginPath();v.forEach(function(q,i){i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1])});b.strokeStyle='rgba(184,151,63,.9)';b.lineWidth=1.6;b.setLineDash([2,4,9,3,1,6]);b.stroke();b.setLineDash([]);
+        for(var i=0;i<520;i++){var q=v[Math.floor(r()*v.length)],t=r();b.beginPath();b.arc(q[0]+(r()-.5)*30,q[1]+(r()-.5)*(t<.7?12:48),.35+r()*1.3,0,6.283);b.fillStyle=r()<.35?'rgba(236,212,130,'+(.5+r()*.5).toFixed(2)+')':'rgba(184,151,63,'+(.45+r()*.5).toFixed(2)+')';b.fill()}
+      }
+      band(true,H*.17,H*.05,.3);band(false,H*.83,H*.055,2.1);
+      sparks=[];for(var s2=0;s2<46;s2++){var vv=veins[s2%2],qq=vv[Math.floor(r()*vv.length)];sparks.push({x:qq[0]+(r()-.5)*36,y:qq[1]+(r()-.5)*26,s:2+r()*3.4,sp:.0012+r()*.002,ph:r()*6.28})}
+    }
+    function star(x,y,s,a){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.fillStyle='#FFF4C8';ctx.beginPath();
+      ctx.moveTo(0,-s);ctx.quadraticCurveTo(s*.18,-s*.18,s,0);ctx.quadraticCurveTo(s*.18,s*.18,0,s);ctx.quadraticCurveTo(-s*.18,s*.18,-s,0);ctx.quadraticCurveTo(-s*.18,-s*.18,0,-s);ctx.fill();
+      ctx.globalAlpha=a*.5;ctx.fillStyle='#E2C377';ctx.beginPath();ctx.arc(0,0,s*.45,0,6.283);ctx.fill();ctx.restore()}
+    function draw(t){
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      var sway=reduce?0:Math.sin(t*.00035)*14;
+      ctx.drawImage(base,-20+sway,0,w+40,h);
+      if(logo.complete&&logo.naturalWidth){var lw=w*.6,lh=lw*logo.naturalHeight/logo.naturalWidth,fy=reduce?0:Math.sin(t*.0009)*3;ctx.drawImage(logo,(w-lw)/2,(h-lh)/2-h*.01+fy,lw,lh)}
+      if(!reduce){
+        for(var i=0;i<sparks.length;i++){var s=sparks[i],a=Math.sin(t*s.sp+s.ph);if(a>0){a=a*a*a;star(s.x+sway-20+20,s.y,s.s*(.6+a*.6),a)}}
+        var per=6500,ph=(t%per)/per,x0=-w*.4+ph*w*1.8;
+        ctx.save();ctx.globalCompositeOperation='soft-light';var sg=ctx.createLinearGradient(x0-w*.18,0,x0+w*.18,h*.35);
+        sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.75)');sg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sg;ctx.fillRect(0,0,w,h);ctx.restore();
+      }
+    }
+    function size(){var rc=cv.getBoundingClientRect();if(!rc.width)return;dpr=Math.min(devicePixelRatio||1,2);w=rc.width;h=rc.height;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);build();ready=true;draw(performance.now())}
+    function loop(t){raf=0;if(!vis)return;if(!(typeof paused!=='undefined'&&paused))draw(t);raf=requestAnimationFrame(loop)}
+    logo.onload=function(){if(ready)draw(performance.now())};
+    size();var rt2;addEventListener('resize',function(){clearTimeout(rt2);rt2=setTimeout(size,150)});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!ready)size();if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
+  })();
+
+  /* animated card: watercolor bands, gold veins, glitter, sheen */
+  (function(){
+    var cv=document.getElementById('cardCanvas');if(!cv||!cv.getContext)return;
+    var ctx=cv.getContext('2d'),base=null,veins=[],sparks=[],w=0,h=0,dpr=1,vis=false,raf=0,ready=false,sd=11;
+    function r(){sd=(sd*16807)%2147483647;return (sd-1)/2147483646}
+    function wave(y0,amp,ph,len,W){var a=[];for(var i=0;i<=90;i++){var t=i/90;a.push([t*W,y0+Math.sin(t*Math.PI*len+ph)*amp+Math.sin(t*Math.PI*len*2.6+ph*1.7)*amp*.32])}return a}
+    function build(){
+      var W=w+40,H=h;base=document.createElement('canvas');base.width=Math.round(W*dpr);base.height=Math.round(H*dpr);
+      var b=base.getContext('2d');b.scale(dpr,dpr);sd=11;veins=[];
+      b.fillStyle='#FBF7EC';b.fillRect(0,0,W,H);
+      function band(top,y0,amp,ph){
+        var edge=top?0:H,cols=['124,199,192','168,221,214','214,240,236','96,176,170','186,228,222'];
+        for(var k=0;k<10;k++){var pts=wave(y0+(r()-.5)*H*.04,amp*(.7+r()*.6),ph+r()*.9,1.1+r()*.6,W);
+          b.save();b.filter='blur('+(1+r()*4).toFixed(1)+'px)';b.beginPath();b.moveTo(0,edge);pts.forEach(function(q){b.lineTo(q[0],q[1])});b.lineTo(W,edge);b.closePath();
+          b.fillStyle='rgba('+cols[k%5]+','+(.14+r()*.16).toFixed(2)+')';b.fill();b.restore()}
+        for(var s=0;s<10;s++){var pl=wave(y0+(top?-1:1)*r()*H*.06,amp*.9,ph+r(),1.3,W);b.beginPath();pl.forEach(function(q,i){i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1])});b.strokeStyle='rgba(70,150,146,'+(.08+r()*.14).toFixed(2)+')';b.lineWidth=.5+r()*1.4;b.stroke()}
+        var v=wave(y0+(top?1:-1)*H*.01,amp*.8,ph+.4,1.4,W);veins.push(v);
+        b.beginPath();v.forEach(function(q,i){i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1])});b.strokeStyle='rgba(184,151,63,.9)';b.lineWidth=1.3;b.setLineDash([2,4,9,3,1,6]);b.stroke();b.setLineDash([]);
+        for(var i=0;i<380;i++){var q=v[Math.floor(r()*v.length)],t=r();b.beginPath();b.arc(q[0]+(r()-.5)*26,q[1]+(r()-.5)*(t<.7?10:36),.3+r()*1.1,0,6.283);b.fillStyle=r()<.35?'rgba(236,212,130,'+(.5+r()*.5).toFixed(2)+')':'rgba(184,151,63,'+(.45+r()*.5).toFixed(2)+')';b.fill()}
+      }
+      band(true,H*.08,H*.045,.6);band(false,H*.93,H*.045,2.4);
+      sparks=[];for(var s2=0;s2<36;s2++){var vv=veins[s2%2],qq=vv[Math.floor(r()*vv.length)];sparks.push({x:qq[0]+(r()-.5)*30,y:qq[1]+(r()-.5)*20,s:1.6+r()*2.8,sp:.0012+r()*.002,ph:r()*6.28})}
+    }
+    function star(x,y,s,a){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.fillStyle='#FFF4C8';ctx.beginPath();
+      ctx.moveTo(0,-s);ctx.quadraticCurveTo(s*.18,-s*.18,s,0);ctx.quadraticCurveTo(s*.18,s*.18,0,s);ctx.quadraticCurveTo(-s*.18,s*.18,-s,0);ctx.quadraticCurveTo(-s*.18,-s*.18,0,-s);ctx.fill();ctx.restore()}
+    function draw(t){
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+      var sway=reduce?0:Math.sin(t*.00035)*12;ctx.drawImage(base,-20+sway,0,w+40,h);
+      if(!reduce){
+        for(var i=0;i<sparks.length;i++){var s=sparks[i],a=Math.sin(t*s.sp+s.ph);if(a>0){a=a*a*a;star(s.x+sway-20,s.y,s.s*(.6+a*.6),a)}}
+        var per=7000,ph=(t%per)/per,x0=-w*.4+ph*w*1.8;
+        ctx.save();ctx.globalCompositeOperation='soft-light';var g=ctx.createLinearGradient(x0-w*.16,0,x0+w*.16,h*.3);
+        g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();
+      }
+    }
+    function size(){var rc=cv.getBoundingClientRect();if(!rc.width)return;dpr=Math.min(devicePixelRatio||1,2);w=rc.width;h=rc.height;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);build();ready=true;draw(performance.now())}
+    function loop(t){raf=0;if(!vis)return;if(!(typeof paused!=='undefined'&&paused))draw(t);raf=requestAnimationFrame(loop)}
+    size();var rt3;addEventListener('resize',function(){clearTimeout(rt3);rt3=setTimeout(size,150)});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!ready)size();if(vis&&!reduce&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
+  })();
+
+  /* copy phone */
+  var cb=document.getElementById('copy'),num=document.getElementById('phone');
+  cb.addEventListener('click',function(){
+    var ok=function(){cb.textContent='הועתק ✓';setTimeout(function(){cb.textContent='העתקת המספר'},2000)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(num);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='המספר מסומן'};
+    try{navigator.clipboard.writeText('0526879434').then(ok,sel)}catch(e){sel()}
+  });
+})();
+</script>
+</body>
+</html>
