@@ -1,0 +1,80 @@
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#33264f;color:#fff;color-scheme:dark;font:600 17px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+h1,h2,#hud b,#msg,.main{font-family:"Passion One","Arial Black",sans-serif}
+button{font:inherit;color:#fff;background:#1d1730cc;border:2px solid #ffffff3d;border-radius:12px;min-height:46px;padding:8px 16px;cursor:pointer;touch-action:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{background:#ffc51f;border-color:#ffc51f;color:#21160a;font-size:28px;line-height:1}
+
+#hud,#touch{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;text-shadow:0 2px 5px #0009}
+.race #hud{opacity:1}
+.tl{position:absolute;left:18px;top:10px;display:flex;align-items:baseline;gap:6px}
+.tl b{font-size:64px;line-height:1}
+.tr{position:absolute;right:72px;top:16px;text-align:right;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+#pausebtn{position:absolute;right:14px;top:14px;width:46px;padding:0;display:flex;gap:5px;align-items:center;justify-content:center}
+#pausebtn i{width:5px;height:17px;background:#fff;border-radius:1px}
+.race #pausebtn{pointer-events:auto}
+#map{position:absolute;left:14px;top:84px;width:100px;height:100px}
+#drift{position:absolute;left:0;right:0;top:17%;text-align:center;opacity:0;transition:opacity .2s}
+#drift b{font-size:54px;line-height:1;color:#ffd23c;-webkit-text-stroke:7px #1a1226;paint-order:stroke fill}
+#drift span{font-size:24px;margin-left:10px}
+#msg{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(44px,13vmin,96px);line-height:1;-webkit-text-stroke:10px #1a1226;paint-order:stroke fill}
+#dash{position:absolute;right:20px;bottom:18px;text-align:right;width:170px}
+#dash b{font-size:60px;line-height:.9}
+#dash span{margin-left:5px}
+#dash small{font-size:17px}
+#bar{height:12px;border-radius:6px;background:#1a1226b0;overflow:hidden;margin:4px 0}
+#fill{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(.3);background:#ffc51f}
+
+#touch{display:none}
+.touch.race #touch{display:block;opacity:1}
+.touch.race #touch>*{pointer-events:auto;position:absolute}
+#steer{left:18px;bottom:30px;width:min(40vw,210px);height:92px;border-radius:46px;background:#1d173080;border:2px solid #ffffff55;touch-action:none}
+#steer::before,#steer::after{content:"";position:absolute;top:36px;border:9px solid transparent}
+#steer::before{left:8px;border-right-color:#fff}
+#steer::after{right:8px;border-left-color:#fff}
+#knob{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px;border-radius:50%;background:#fff;opacity:.9}
+#touch button{border-radius:50%;padding:0;text-align:center}
+#touch button.on{background:#fff;color:#21160a}
+#tdrift{right:18px;bottom:26px;width:104px;height:104px;font-size:24px;background:#ffc51fe0;color:#21160a;border-color:#fff8}
+#tboost{right:130px;bottom:22px;width:76px;height:76px}
+#tbrake{right:34px;bottom:142px;width:70px;height:70px}
+.touch #dash{right:0;left:0;margin:auto;bottom:10px;width:130px;text-align:center}
+.touch #dash b{font-size:44px}
+
+section{position:fixed;z-index:2;display:grid;gap:12px}
+#menu{left:0;right:0;bottom:0;padding:90px max(20px,calc(50vw - 360px)) 22px;background:linear-gradient(#1a122600,#1a1226d9 38%)}
+.race #menu,.loading #menu,.end #menu{display:none}
+h1{margin:0;font-size:clamp(42px,8vw,70px);line-height:.95;font-weight:700;text-shadow:0 3px 0 #1a1226}
+#tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#tracks button{text-align:left;font-size:23px;line-height:1.1;padding:12px 14px}
+#tracks small{display:block;font-size:16px;margin-top:3px}
+#tracks button[aria-pressed=true]{background:#fff;color:#21160a;border-color:#fff}
+#paints{display:flex;gap:10px}
+#paints button{flex:1;min-height:44px;border-color:#0000;padding:0}
+#paints button[aria-pressed=true]{border:4px solid #fff}
+#menu .main{min-height:60px;font-size:34px}
+#help{margin:0;font-size:16px;text-align:center}
+#paused,#done{left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 32px));max-height:96vh;overflow:auto;padding:22px;border-radius:20px;background:#1a1226ed}
+h2{margin:0;font-size:46px;line-height:1;text-align:center}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:20px}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#load{position:fixed;inset:0;margin:0;display:none;place-content:center;font-size:24px;background:#33264f}
+.loading #load{display:grid}
+@media(max-height:460px){
+  #menu{padding-top:30px;padding-bottom:12px;gap:8px}
+  h1{font-size:36px}
+  #tracks button{padding:6px 12px}
+  #menu .main{min-height:46px;font-size:28px}
+  #help{display:none}
+  #map{width:84px;height:84px}
+  #drift{top:10%}
+  section{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(orientation:portrait){
+  .touch #dash{left:auto;right:16px;top:72px;bottom:auto;text-align:right}
+  .touch #drift{top:25%}
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snow and sand rally</title>
+<meta name="claude:search" content="A 3D off-road racing game played in the browser. Pick a snow track with frozen lakes or a desert track with dunes, choose a jeep colour, then race three rival buggies and hold long drifts to earn points and boost. Works with touch or keyboard. Low-poly dusk scenery, arcade rally drifting, similar to kart and dirt racers.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Passion+One:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<canvas id="view" aria-label="Race view"></canvas>
+
+<div id="hud">
+  <div class="tl"><b id="pos">1</b><span id="posof">of 4</span></div>
+  <div class="tr"><div id="lap">Lap 1 of 2</div><div id="time">0:00.0</div></div>
+  <canvas id="map" width="220" height="220" aria-label="Track map"></canvas>
+  <div id="drift"><b id="dpts">0</b><span id="dmul"></span></div>
+  <div id="msg" aria-live="polite"></div>
+  <div id="dash"><b id="kmh">0</b><span>km/h</span><div id="bar"><i id="fill"></i></div><small id="score">Drift 0</small></div>
+  <button id="pausebtn" aria-label="Pause"><i></i><i></i></button>
+</div>
+
+<div id="touch">
+  <div id="steer" aria-label="Steering pad"><i id="knob"></i></div>
+  <button id="tbrake">Brake</button>
+  <button id="tboost">Boost</button>
+  <button id="tdrift">Drift</button>
+</div>
+
+<section id="menu">
+  <h1>Snow and sand rally</h1>
+  <div id="tracks">
+    <button data-t="snow">Frostbite Lake<small>Snow, ice and low grip</small></button>
+    <button data-t="desert">Ember Dunes<small>Sand, jumps and speed</small></button>
+  </div>
+  <div id="paints" aria-label="Jeep colour"></div>
+  <button id="go" class="main">Race</button>
+  <p id="help"></p>
+</section>
+
+<section id="paused" hidden>
+  <h2>Paused</h2>
+  <button id="resume" class="main">Resume</button>
+  <button id="restart">Restart</button>
+  <button id="mute">Sound: on</button>
+  <button id="quit">Change track</button>
+</section>
+
+<section id="done" hidden>
+  <h2 id="place"></h2>
+  <dl id="stats"></dl>
+  <button id="again" class="main">Race again</button>
+  <button id="other">Change track</button>
+</section>
+
+<p id="load">Loading the track</p>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="world.js"></script>
+<script src="jeep.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
