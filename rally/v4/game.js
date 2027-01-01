@@ -65,7 +65,7 @@ function mark(c, w, x, z, alpha) {
   const o = c.marks[w], y = world.height(x, z) + .05;
   if (!o || Math.hypot(x - o.x, z - o.z) > 6) { c.marks[w] = { x, y, z, a: 0 }; return; }
   const dx = x - o.x, dz = z - o.z, l = Math.hypot(dx, dz); if (l < .7) return;
-  const nx = -dz / l * .2, nz = dx / l * .2, k = sn * 12, q = sn * 16; sn = (sn + 1) % SK;
+  const nx = -dz / l * .27, nz = dx / l * .27, k = sn * 12, q = sn * 16; sn = (sn + 1) % SK;
   const L = o.nx === undefined ? [nx, nz] : [o.nx, o.nz];
   sp.set([o.x - L[0], o.y, o.z - L[1], o.x + L[0], o.y, o.z + L[1], x - nx, y, z - nz, x + nx, y, z + nz], k);
   for (let i = 0; i < 4; i++) sc.set([ink.r, ink.g, ink.b, i < 2 ? o.a : alpha], q + i * 4);
@@ -123,13 +123,13 @@ function drive(c, dt) {
     c.y = gy; c.vy = rate; c.air = 0;
   } else if (c.y - gy < .12 && c.vy < 1) { c.y = gy; c.vy = rate; c.air = 0; } else c.air += dt;
   if (c.air < .08) {
-    fv.set(fx * 3, (h[0] + h[1] - h[2] - h[3]) / 2, fz * 3); lv.set(-rx * 2.16, (h[0] + h[2] - h[1] - h[3]) / 2, -rz * 2.16);
+    fv.set(fx * WHEEL_Z * 2, (h[0] + h[1] - h[2] - h[3]) / 2, fz * WHEEL_Z * 2); lv.set(-rx * WHEEL_X * 2, (h[0] + h[2] - h[1] - h[3]) / 2, -rz * WHEEL_X * 2);
     c.n.lerp(tn.crossVectors(fv, lv).normalize(), Math.min(1, dt * 14)).normalize();
   } else c.n.lerp(tn.set(-fx * .06, 1, -fz * .06), dt * .8).normalize();
 
   // trees and rocks
   for (const o of world.solids) {
-    const dx = c.x - o.x, dz = c.z - o.z, r = o.r + 1.15; if (dx > r || dx < -r || dz > r || dz < -r) continue;
+    const dx = c.x - o.x, dz = c.z - o.z, r = o.r + 1.3; if (dx > r || dx < -r || dz > r || dz < -r) continue;
     const d = Math.hypot(dx, dz) || .01; if (d >= r) continue;
     const nx = dx / d, nz = dz / d, v = c.vx * nx + c.vz * nz; c.x = o.x + nx * r; c.z = o.z + nz * r;
     if (v < 0) { c.vx -= nx * v * 1.45; c.vz -= nz * v * 1.45; if (c === me && v < -5) { thud(1); dropDrift(); } }
@@ -150,7 +150,7 @@ function drive(c, dt) {
       const k = .25 + a * .9, x = c.x - fx * 1.7 + rx * w, z = c.z - fz * 1.7 + rz * w;
       puff(x, gy + .25, z, c.vx * .35 + rx * vr * .5 + (Math.random() - .5) * 4, 1.2 + Math.random() * 3 * k, c.vz * .35 + rz * vr * .5 + (Math.random() - .5) * 4, .45 + k * .8 * Math.random(), .6 + Math.random() * .7, .22 + k * .42);
     }
-    if (!wet && (c === me || spd > 12)) for (const w of [1, -1]) mark(c, w, c.x - fx * 1.5 + rx * w * 1.08, c.z - fz * 1.5 + rz * w * 1.08, clamp(.16 + a * .8 + c.lock * .4, 0, .65) * (onIce ? .5 : 1));
+    if (!wet && (c === me || spd > 12)) for (const w of [1, -1]) mark(c, w, c.x - fx * WHEEL_Z + rx * w * WHEEL_X, c.z - fz * WHEEL_Z + rz * w * WHEEL_X, clamp(.16 + a * .8 + c.lock * .4, 0, .65) * (onIce ? .5 : 1));
   } else c.marks.length = 0, delete c.marks[-1];
 }
 
@@ -172,8 +172,8 @@ function recover(c) { place(c, c.prog, clamp(c.lane, -4, 4)); c.y += 1; if (c ==
 function bump() {
   for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
     const a = cars[i], b = cars[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || .01;
-    if (d > 2.7 || Math.abs(a.y - b.y) > 2) continue;
-    const nx = dx / d, nz = dz / d, o = (2.7 - d) / 2, v = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
+    if (d > 3.1 || Math.abs(a.y - b.y) > 2) continue;
+    const nx = dx / d, nz = dz / d, o = (3.1 - d) / 2, v = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
     a.x -= nx * o; a.z -= nz * o; b.x += nx * o; b.z += nz * o;
     if (v < 0) { const k = v * .7; a.vx += nx * k; a.vz += nz * k; b.vx -= nx * k; b.vz -= nz * k; if (v < -4 && (a === me || b === me)) thud(.6); }
   }
@@ -197,7 +197,7 @@ function emit(dt) {
   dust.ep.forEach((e, i) => {
     const c = cars[i >> 1], w = i & 1 ? 1 : -1, fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), rx = -fz, rz = fx, vr = c.vx * rx + c.vz * rz, a = Math.min(Math.abs(c.slip), 1.1);
     const on = c.air < .08 && c.speed > 3 ? clamp(c.speed / 16, 0, 1) : 0, slip = a * 3.6 + c.lock * 2.2 + (c.boosting ? .8 : 0);
-    e.set(c.x - fx * 1.75 + rx * w * 1.05, c.y + .18, c.z - fz * 1.75 + rz * w * 1.05, on * (.35 + slip + (c.wet ? 1.4 : 0)) * (c.onIce ? .45 : 1) + c.burst * 9);
+    e.set(c.x - fx * 2.15 + rx * w * WHEEL_X, c.y + .2, c.z - fz * 2.15 + rz * w * WHEEL_X, on * (.35 + slip + (c.wet ? 1.4 : 0)) * (c.onIce ? .45 : 1) + c.burst * 9);
     dust.ev[i].set(c.vx * .42 + rx * vr * .45 - fx * 1.5, 1 + a * 1.6, c.vz * .42 + rz * vr * .45 - fz * 1.5, 1.1 + a * 2.4 + c.burst * 3 + (c.wet ? 2 : 0)); dust.wet[i] = c.wet ? 1 : 0;
   });
   for (const c of cars) c.burst = Math.max(0, c.burst - dt * 6);
@@ -284,17 +284,17 @@ let cx = 0, cz = 1, orbit = 0; const look = new THREE.Vector3(), goal = new THRE
 function film(dt, snap) {
   const tall = cam.aspect < .8;
   if (mode === 'menu') {
-    orbit += dt * .16; const a = me.yaw + .75 + Math.sin(orbit) * .55, d = tall ? 10 : 7.2;
+    orbit += dt * .16; const a = me.yaw + .75 + Math.sin(orbit) * .55, d = tall ? 10 : 8;
     cam.position.set(me.x + Math.sin(a) * d, 0, me.z + Math.cos(a) * d); cam.position.y = Math.max(me.y + 1.5, world.height(cam.position.x, cam.position.z) + .7);
-    cam.lookAt(me.x, me.y + (tall ? -1.5 : -.1), me.z); cam.fov = tall ? 62 : 50; cam.updateProjectionMatrix(); return;
+    cam.lookAt(me.x, me.y + (tall ? -1.3 : .2), me.z); cam.fov = tall ? 62 : 50; cam.updateProjectionMatrix(); return;
   }
   // look partly where the jeep points and partly where it travels, so a slide shows its side
   const w = clamp(me.speed / 10, 0, 1) * (me.vf > -1 ? .6 : 0), sp = me.speed || 1;
   let tx = Math.sin(me.yaw) * (1 - w) + me.vx / sp * w, tz = Math.cos(me.yaw) * (1 - w) + me.vz / sp * w; const k = snap ? 1 : 1 - Math.exp(-5 * dt);
-  cx += (tx - cx) * k; cz += (tz - cz) * k; const l = Math.hypot(cx, cz) || 1, d = (tall ? 8.4 : 7.4) + me.speed * .035;
-  goal.set(me.x - cx / l * d, me.y + (tall ? 3.9 : 3), me.z - cz / l * d); goal.y = Math.max(goal.y, world.height(goal.x, goal.z) + 1.3);
+  cx += (tx - cx) * k; cz += (tz - cz) * k; const l = Math.hypot(cx, cz) || 1, d = (tall ? 10 : 8.8) + me.speed * .035;
+  goal.set(me.x - cx / l * d, me.y + (tall ? 4.9 : 3.9), me.z - cz / l * d); goal.y = Math.max(goal.y, world.height(goal.x, goal.z) + 1.3);
   cam.position.x = goal.x; cam.position.z = goal.z; cam.position.y += (goal.y - cam.position.y) * (snap ? 1 : 1 - Math.exp(-9 * dt));
-  look.set(me.x + cx / l * 5, me.y + 1.1, me.z + cz / l * 5); cam.lookAt(look);
+  look.set(me.x + cx / l * 5, me.y + 1.6, me.z + cz / l * 5); cam.lookAt(look);
   const f = cam.userData.fov + clamp(me.speed - 18, 0, 30) * .3 + (me.boosting ? 5 : 0); cam.fov += (f - cam.fov) * (snap ? 1 : dt * 4); cam.updateProjectionMatrix();
 }
 
@@ -313,8 +313,8 @@ function load() {
 }
 function dress() {
   for (const c of cars) { scene.remove(c.g); c.g.traverse(o => { if (o.material) { if (o.material.map !== glowTex) o.material.map?.dispose(); o.material.dispose(); } }); }
-  const rest = PAINTS.filter((_, i) => i !== paint), nums = ['12', '58', '93'];
-  me = addCar(PAINTS[paint][0], '77', 1, 0); cars = [me, ...nums.map((n, i) => addCar(rest[i][0], n, 1, [-3.2, 3.2, .6][i]))]; cars.forEach((c, i) => c.base = [1, .97, .93, .89][i]);
+  const rest = PAINTS.filter((_, i) => i !== paint), nums = ['4412', '4458', '4493'];
+  me = addCar(PAINTS[paint][0], '4400', 1, 0); cars = [me, ...nums.map((n, i) => addCar(rest[i][0], n, 1, [-3.2, 3.2, .6][i]))]; cars.forEach((c, i) => c.base = [1, .97, .93, .89][i]);
   blur?.track(cars.flatMap(c => c.moving));
 }
 function toMenu() { mode = 'menu'; document.body.classList.remove('race', 'end'); $('done').hidden = $('paused').hidden = true; grid(); me.base = .8; place(me, 6, 0); picks(); }

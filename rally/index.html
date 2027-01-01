@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D off-road racing game played in the browser. Pick a snow track with reflective frozen lakes or a desert track with dunes and a water crossing, choose a jeep colour, then race three rival buggies and use the hand brake, and hold long drifts to earn points and boost. Works with touch or keyboard. Low-poly dusk scenery, arcade rally drifting, similar to kart and dirt racers.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Passion+One:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v3/style.css">
+<link rel="stylesheet" href="v4/style.css">
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Race view"></canvas>
@@ -64,10 +64,10 @@
 
 <p id="load">Loading the track</p>
 <script>addEventListener("error",e=>{if(e.target.tagName==="LINK")return;const l=document.getElementById("load");l.textContent="The game could not start: "+(e.message||"a file did not load");l.style.display="grid"},true)</script>
-<script src="v3/three.min.js"></script>
-<script src="v3/world.js"></script>
-<script src="v3/jeep.js"></script>
-<script src="v3/fx.js"></script>
-<script src="v3/game.js"></script>
+<script src="v4/three.min.js"></script>
+<script src="v4/world.js"></script>
+<script src="v4/jeep.js"></script>
+<script src="v4/fx.js"></script>
+<script src="v4/game.js"></script>
 </body>
 </html>
