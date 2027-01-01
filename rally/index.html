@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D off-road racing game played in the browser. Pick a snow track with reflective frozen lakes or a desert track with dunes and a water crossing, choose a jeep colour, then race three rival buggies and use the hand brake, and hold long drifts to earn points and boost. Works with touch or keyboard. Low-poly dusk scenery, arcade rally drifting, similar to kart and dirt racers.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Passion+One:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="v3/style.css">
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Race view"></canvas>
@@ -36,7 +36,7 @@
     <button data-t="desert">Ember Dunes<small>Sand, jumps and speed</small></button>
   </div>
   <div id="paints" aria-label="Jeep colour"></div>
-  <button id="go" class="main">Race</button>
+  <div id="row"><button id="go" class="main">Race</button><button id="fxopen">Effects</button></div>
   <p id="help"></p>
 </section>
 
@@ -45,7 +45,7 @@
   <button id="resume" class="main">Resume</button>
   <button id="restart">Restart</button>
   <button id="mute">Sound: on</button>
-  <button id="gfx">Graphics: full</button>
+  <button id="fxopen2">Effects</button>
   <button id="quit">Change track</button>
 </section>
 
@@ -56,11 +56,18 @@
   <button id="other">Change track</button>
 </section>
 
+<section id="fx" hidden>
+  <div id="fxlist"></div>
+  <p id="fxnote"></p>
+  <button id="fxdone" class="main">Done</button>
+</section>
+
 <p id="load">Loading the track</p>
-<script src="three.min.js"></script>
-<script src="world.js"></script>
-<script src="jeep.js"></script>
-<script src="fx.js"></script>
-<script src="game.js"></script>
+<script>addEventListener("error",e=>{if(e.target.tagName==="LINK")return;const l=document.getElementById("load");l.textContent="The game could not start: "+(e.message||"a file did not load");l.style.display="grid"},true)</script>
+<script src="v3/three.min.js"></script>
+<script src="v3/world.js"></script>
+<script src="v3/jeep.js"></script>
+<script src="v3/fx.js"></script>
+<script src="v3/game.js"></script>
 </body>
 </html>

@@ -15,9 +15,8 @@ renderer.autoClear = true;
 let ratio = Math.min(devicePixelRatio || 1, 1.75); renderer.setPixelRatio(ratio);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .3, 1400);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('rally.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('rally.' + k, JSON.stringify(v)); } catch {} } };
-let full = store.get('full', true);
 function resize() {
-  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); const c = renderer.domElement, k = full ? .6 : .35; blur?.size(c.width, c.height); mirror.size(c.width * k, c.height * k); cam.aspect = w / h;
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); const c = renderer.domElement, k = .6; blur?.size(c.width, c.height); mirror.size(c.width * k, c.height * k); cam.aspect = w / h;
   cam.userData.fov = clamp(2 * Math.atan(Math.tan(.5) / cam.aspect) * 57.3, 56, 78);
 }
 addEventListener('resize', resize); resize();
@@ -309,7 +308,7 @@ function load() {
     world.mirrorTex.value = mirror.tex; blur?.cut();
     if (dust) { dust.U.th.value = world.heights; dust.D.c.value.set(T.puff); dust.D.sun.value.set(T.sun); dust.U.wind.value.set(track === 'snow' ? .8 : 2.4, .1, .4); dust.reset(); }
     flakes.material.color.set(T.puff); sc.fill(0); sgeo.attributes.color.needsUpdate = true; for (const q of pv) q.t = 0;
-    if (!cars.length) dress(); toMenu(); document.body.classList.remove('loading');
+    if (!cars.length) dress(); applyFx(); toMenu(); document.body.classList.remove('loading');
   }, 30);
 }
 function dress() {
@@ -333,15 +332,26 @@ function finish() {
 function picks() {
   document.querySelectorAll('#tracks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === track));
   document.querySelectorAll('#paints button').forEach((b, i) => b.setAttribute('aria-pressed', i === paint));
-  $('gfx').textContent = 'Graphics: ' + (full ? 'full' : 'fast'); $('mute').textContent = 'Sound: ' + (muted ? 'off' : 'on');
+  $('mute').textContent = 'Sound: ' + (muted ? 'off' : 'on');
 }
 $('paints').innerHTML = PAINTS.map(([c, n]) => `<button aria-label="${n}" style="background:${c}"></button>`).join('');
-document.querySelectorAll('#paints button').forEach((b, i) => b.addEventListener('click', () => { if (!world || i === paint) return; paint = i; store.set('paint', i); dress(); toMenu(); }));
+document.querySelectorAll('#paints button').forEach((b, i) => b.addEventListener('click', () => { if (!world || i === paint) return; paint = i; store.set('paint', i); dress(); applyFx(); toMenu(); }));
 document.querySelectorAll('#tracks button').forEach(b => b.addEventListener('click', () => { if (b.dataset.t === track) return; track = b.dataset.t; store.set('track', track); load(); }));
 const on = (id, f) => $(id).addEventListener('click', f);
 on('go', start); on('again', start); on('restart', start); on('other', toMenu); on('quit', toMenu); on('pausebtn', pause); on('resume', resume);
-function setFull(v, keep) { full = v; if (keep) store.set('full', v); blur?.cut(); ratio = Math.min(devicePixelRatio || 1, v ? 1.75 : 1.5); renderer.setPixelRatio(ratio); resize(); picks(); }
-on('gfx', () => setFull(!full, true));
+// --- effect switches
+const FXS = [['blur', 'Motion blur'], ['mirror', 'Reflections'], ['dust', 'Particles'], ['scatter', 'Snow and sand glow'], ['pbr', 'PBR materials'], ['detail', 'Ground detail']];
+const fx = Object.assign({ blur: true, mirror: true, dust: true, scatter: true, pbr: true, detail: true }, store.get('fx', {}));
+function applyFx() {
+  scatterOn.value = fx.scatter ? 1 : 0; mirrorOn.value = fx.mirror ? 1 : 0; (dust ? dust.pts : puffs).visible = fx.dust;
+  if (world) { scene.environment = fx.pbr ? world.env : null; world.ground.material.normalScale.setScalar(fx.pbr ? 1 : 0); }
+  for (const c of cars) c.hull.children[0].material.clearcoat = fx.pbr ? 1 : 0;
+  $('fxlist').innerHTML = FXS.map(([k, n]) => `<button id="fx-${k}" aria-pressed="${!!fx[k]}"><span>${n}</span><b>${fx[k] ? 'On' : 'Off'}</b></button>`).join('');
+  $('fxnote').textContent = !hdr ? 'This device cannot draw motion blur.' : calm ? 'Motion blur is off because Reduce Motion is on in your device settings.' : !dust ? 'This device uses the simpler particles.' : 'Tap an effect to compare. From the main menu, the jeep keeps driving while you do.';
+}
+$('fxlist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.id.slice(3); fx[k] = !fx[k]; store.set('fx', fx); blur?.cut(); applyFx(); });
+for (const id of ['fxopen', 'fxopen2']) on(id, () => { $('fx').hidden = false; document.body.classList.add('fx'); });
+on('fxdone', () => { $('fx').hidden = true; document.body.classList.remove('fx'); });
 on('mute', () => { muted = !muted; store.set('muted', muted); if (au) au.out.gain.value = muted ? 0 : .5; picks(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); au?.c.suspend(); } else au?.c.resume(); });
 
@@ -373,17 +383,17 @@ function frame(now) {
     const n = Math.max(1, Math.ceil(dt * 90)); for (let i = 0; i < n && dt > 0; i++) tick(dt / n);
     for (const c of cars) pose(c);
     film(dt); world.wave.value += dt; if (dust) { emit(dt); dust.step(dt, clock + now / 1000); } else stepPuffs(dt);
-    for (const b of world.blocks) { const s = b.boundingSphere; b.visible = Math.hypot(s.center.x - cam.position.x, s.center.z - cam.position.z) < s.radius + (full ? 95 : 45); } stepFlakes(dt);
+    for (const b of world.blocks) { const s = b.boundingSphere; b.visible = fx.detail && Math.hypot(s.center.x - cam.position.x, s.center.z - cam.position.z) < s.radius + 95; } stepFlakes(dt);
     world.sky.position.copy(cam.position); world.sky.material.uniforms.t.value += dt;
     world.sun.target.position.set(me.x, me.y, me.z); world.sun.position.copy(world.sun.target.position).addScaledVector(world.sunDir, 80);
     pmat.uniforms.k.value = renderer.domElement.height / (2 * Math.tan(cam.fov / 114.6)); if (dust) dust.D.k.value = pmat.uniforms.k.value;
     if (mode === 'race') readouts(now); hum();
     // drop resolution on slower phones
-    if (raw < .2) { slow += raw; if (++frames === 90) { if (slow / 90 > .024) { if (full && ratio <= 1) setFull(false); else if (ratio > .8) { ratio = Math.max(.8, ratio * .8); renderer.setPixelRatio(ratio); resize(); } } slow = frames = 0; } }
+    if (raw < .2) { slow += raw; if (++frames === 90) { if (slow / 90 > .042) { if (ratio > 1) { ratio = Math.max(1, ratio * .85); renderer.setPixelRatio(ratio); resize(); } } slow = frames = 0; } }
   }
   scene.updateMatrixWorld(); cam.updateMatrixWorld();
-  mirror.draw(scene, cam, world, [...world.lakes, skid, flakes, dust ? dust.pts : puffs, ...world.blocks]);
-  if (full && blur) blur.draw(scene, cam, mode === 'pause' ? 0 : dt, !calm); else { renderer.setRenderTarget(null); renderer.render(scene, cam); }
+  if (fx.mirror) mirror.draw(scene, cam, world, [...world.lakes, skid, flakes, dust ? dust.pts : puffs, ...world.blocks]);
+  if (blur) blur.draw(scene, cam, mode === 'pause' ? 0 : dt, !calm && fx.blur); else { renderer.setRenderTarget(null); renderer.render(scene, cam); }
 }
 window.rally = { get state() { return { mode, clock, track, cars, me, world, drift, rank: me && rank(me) }; }, tick, autopilot(v) { auto = v; } };
 Promise.race([document.fonts?.load('700 20px "Passion One"') ?? 0, new Promise(r => setTimeout(r, 1500))]).catch(() => {}).then(() => { load(); requestAnimationFrame(frame); });

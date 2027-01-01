@@ -79,3 +79,10 @@ dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
   .touch #dash{left:auto;right:16px;top:72px;bottom:auto;text-align:right}
   .touch #drift{top:25%}
 }
+#row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px}
+#fx{left:0;right:0;bottom:0;z-index:3;padding:16px max(16px,calc(50vw - 360px)) 20px;background:#1a1226e6}
+#fxlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}
+#fxlist button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;line-height:1.1;padding:8px 12px}
+#fxlist button[aria-pressed=true]{background:#ffc51f;border-color:#ffc51f;color:#21160a}
+#fxnote{margin:0;text-align:center}
+body.fx #menu,body.fx #paused{display:none}

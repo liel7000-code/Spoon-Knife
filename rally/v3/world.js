@@ -68,21 +68,22 @@ function surfaceMat(p) {
 
 // Subsurface scattering for snow, ice, sand and cactus: sunlight wraps past the shadow edge,
 // picks up the tint of the material, and glows through when the sun is behind it.
+const scatterOn = { value: 1 }, mirrorOn = { value: 1 };
 function scatterLight(m, tint, wrap, through, glint = 0) {
-  const u = { sTint: { value: new THREE.Color(tint) }, sAmt: { value: new THREE.Vector3(wrap, through, glint) } };
+  const u = { sOn: scatterOn, sTint: { value: new THREE.Color(tint) }, sAmt: { value: new THREE.Vector3(wrap, through, glint) } };
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSW;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvec4 sw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nsw=instanceMatrix*sw;\n#endif\nvSW=(modelMatrix*sw).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 sTint,sAmt; varying vec3 vSW;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float sOn; uniform vec3 sTint,sAmt; varying vec3 vSW;')
       .replace('#include <opaque_fragment>', `{
         vec3 L=directionalLights[0].direction, V=normalize(vViewPosition); float n=dot(normal,L);
         float soft=max((n+sAmt.x)/(1.+sAmt.x),0.)-max(n,0.);
         float thru=pow(clamp(dot(V,-normalize(L+normal*.35)),0.,1.),3.)*sAmt.y;
-        outgoingLight+=directionalLights[0].color*sTint*diffuseColor.rgb*(soft*.3+thru*.3);
+        outgoingLight+=directionalLights[0].color*sTint*diffuseColor.rgb*(soft*.45+thru*.45)*sOn;
         float dist=length(vViewPosition);
         if(sAmt.z>0.&&dist<26.){ vec2 q=floor(vSW.xz*22.); vec3 h=fract(sin(vec3(dot(q,vec2(127.1,311.7)),dot(q,vec2(269.5,183.3)),dot(q,vec2(419.2,371.9))))*43758.5);
-          vec3 f=normalize(normal+(h*2.-1.)*.7); float g=pow(max(dot(reflect(-L,f),V),0.),60.)*step(.9,h.x); outgoingLight+=directionalLights[0].color*g*sAmt.z*(1.-dist/26.); }
+          vec3 f=normalize(normal+(h*2.-1.)*.7); float g=pow(max(dot(reflect(-L,f),V),0.),60.)*step(.9,h.x); outgoingLight+=directionalLights[0].color*sOn*g*sAmt.z*(1.-dist/26.); }
       }
       #include <opaque_fragment>`);
   };
@@ -242,11 +243,11 @@ function makeWorld(kind, renderer) {
     // the surface samples the planar reflection: more at a glancing angle, bent by cracks or ripples
     const mat = new THREE.MeshStandardMaterial({ map: tx, transparent: true, opacity: ice ? .74 : .42, roughness: ice ? .14 : .06, envMapIntensity: .25 });
     mat.onBeforeCompile = s => {
-      Object.assign(s.uniforms, { mirror, mirrorTex, wave });
+      Object.assign(s.uniforms, { mirror, mirrorTex, wave, mirrorOn });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 mirror; varying vec4 vM; varying vec3 vW;').replace('#include <project_vertex>', '#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz; vM=mirror*vec4(vW,1.);');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D mirrorTex; uniform float wave; varying vec4 vM; varying vec3 vW;')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D mirrorTex; uniform float wave,mirrorOn; varying vec4 vM; varying vec3 vW;')
         .replace('#include <opaque_fragment>', `{
-          float c=clamp(dot(normal,normalize(vViewPosition)),0.,1.), F=mix(${ice ? '.3,.92' : '.22,.95'},pow(1.-c,3.));
+          float c=clamp(dot(normal,normalize(vViewPosition)),0.,1.), F=mix(${ice ? '.3,.92' : '.22,.95'},pow(1.-c,3.))*mirrorOn;
           vec2 b=${ice ? '(diffuseColor.rg-.5)*.02' : 'vec2(sin(vW.x*1.7+vW.z*.9+wave*2.1)+sin(vW.z*3.1-wave*2.7),sin(vW.z*1.9-vW.x*.7+wave*1.8))*.006'};
           vec2 q=vM.xy/vM.w+b; vec3 r=texture2D(mirrorTex,q).rgb*.5+(texture2D(mirrorTex,q+vec2(.0016,.001)).rgb+texture2D(mirrorTex,q-vec2(.0016,-.001)).rgb)*.25;
           outgoingLight=mix(outgoingLight,r${ice ? '*vec3(.93,.97,1.)' : ''},F); diffuseColor.a=mix(diffuseColor.a,1.,F);
@@ -375,6 +376,6 @@ function makeWorld(kind, renderer) {
   const pm = new THREE.PMREMGenerator(renderer), env = pm.fromScene(envScene, 0, 1, 2000).texture; pm.dispose();
 
   const heights = new THREE.DataTexture(H, W, W, THREE.RedFormat, THREE.FloatType); heights.needsUpdate = true;
-  return { heights, mirror, mirrorTex, wave, lakes, blocks, water, kind, T, group, path, N, LEN, height, solids, sun, sunDir, sky, env, ice,
+  return { ground, heights, mirror, mirrorTex, wave, lakes, blocks, water, kind, T, group, path, N, LEN, height, solids, sun, sunDir, sky, env, ice,
     dispose() { group.traverse(o => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.normalMap?.dispose(); o.material.roughnessMap?.dispose(); o.material.dispose(); } }); env.dispose(); heights.dispose(); } };
 }
