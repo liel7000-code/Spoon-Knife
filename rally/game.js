@@ -2,18 +2,22 @@
 {
 const $ = id => document.getElementById(id), LAPS = 2, G = 17;
 const PAINTS = [['#ffb612', 'Yellow'], ['#e8402a', 'Red'], ['#1fa2d6', 'Blue'], ['#f3f1ec', 'White'], ['#8ac926', 'Lime']];
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('rally.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('rally.' + k, JSON.stringify(v)); } catch {} } };
 const coarse = matchMedia('(pointer:coarse)').matches || new URLSearchParams(location.search).has('touch');
 if (coarse) document.body.classList.add('touch');
-$('help').textContent = coarse ? 'Your jeep accelerates by itself. Slide the left pad to steer, hold Drift to slide.' : 'Arrows or WASD to drive, Space to drift, Shift to boost, R to reset, Esc to pause.';
+$('help').textContent = coarse ? 'Your jeep accelerates by itself. Slide the left pad to steer, hold Drift to slide, tap Hand brake for tight turns.' : 'Arrows or WASD to drive, Space to drift, X for the hand brake, Shift to boost, R to reset, Esc to pause.';
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NoToneMapping;
-let ratio = Math.min(devicePixelRatio || 1, 2); renderer.setPixelRatio(ratio);
+const hdr = canRender(renderer, THREE.HalfFloatType), gpuDust = canRender(renderer, THREE.FloatType), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dust = gpuDust ? makeParticles(renderer) : null, mirror = makeMirror(renderer, hdr), blur = hdr ? makeBlur(renderer) : null;
+renderer.autoClear = true;
+let ratio = Math.min(devicePixelRatio || 1, 1.75); renderer.setPixelRatio(ratio);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .3, 1400);
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('rally.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('rally.' + k, JSON.stringify(v)); } catch {} } };
+let full = store.get('full', true);
 function resize() {
-  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); const c = renderer.domElement, k = full ? .6 : .35; blur?.size(c.width, c.height); mirror.size(c.width * k, c.height * k); cam.aspect = w / h;
   cam.userData.fov = clamp(2 * Math.atan(Math.tan(.5) / cam.aspect) * 57.3, 56, 78);
 }
 addEventListener('resize', resize); resize();
@@ -21,7 +25,7 @@ addEventListener('resize', resize); resize();
 let track = store.get('track', 'snow'), paint = store.get('paint', 0), muted = store.get('muted', false);
 if (!THEMES[track]) track = 'snow';
 if (!PAINTS[paint]) paint = 0;
-let world, cars = [], me, mirror, mode = 'menu', clock = 0, count = 0, msgT = 0;
+let world, cars = [], me, mode = 'menu', clock = 0, count = 0, msgT = 0;
 
 // --- spray, falling snow, tyre marks
 const PMAX = 900, pp = new Float32Array(PMAX * 3), pa = new Float32Array(PMAX), ps = new Float32Array(PMAX), pv = [];
@@ -33,9 +37,9 @@ const pmat = new THREE.ShaderMaterial({
   vertexShader: 'attribute float a,s; uniform float k; varying float v; void main(){ v=a; vec4 p=modelViewMatrix*vec4(position,1.); gl_PointSize=min(s*k/max(-p.z,.5),k*.5); gl_Position=projectionMatrix*p; }',
   fragmentShader: 'uniform vec3 c; varying float v; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(c*(1.06-.16*gl_PointCoord.y),v*smoothstep(1.,.15,d));\n#include <colorspace_fragment>\n}'
 });
-const puffs = new THREE.Points(pgeo, pmat); puffs.frustumCulled = false; puffs.renderOrder = 5; scene.add(puffs);
+const puffs = new THREE.Points(pgeo, pmat); puffs.frustumCulled = false; puffs.renderOrder = 5; scene.add(dust ? dust.pts : puffs); // the CPU version only runs where the GPU one cannot
 let pn = 0;
-function puff(x, y, z, vx, vy, vz, s, life, a) { const q = pv[pn], i = pn * 3; pn = (pn + 1) % PMAX; pp[i] = x; pp[i+1] = y; pp[i+2] = z; q.x = vx; q.y = vy; q.z = vz; q.t = q.life = life; q.s = s; q.a = a; }
+function puff(x, y, z, vx, vy, vz, s, life, a) { if (dust) return; const q = pv[pn], i = pn * 3; pn = (pn + 1) % PMAX; pp[i] = x; pp[i+1] = y; pp[i+2] = z; q.x = vx; q.y = vy; q.z = vz; q.t = q.life = life; q.s = s; q.a = a; }
 function stepPuffs(dt) {
   for (let i = 0; i < PMAX; i++) {
     const q = pv[i]; if (q.t <= 0) { pa[i] = 0; ps[i] = 0; continue; }
@@ -72,11 +76,11 @@ function mark(c, w, x, z, alpha) {
 // --- cars
 function addCar(color, num, skill, lane) {
   const j = makeJeep(color, num); scene.add(j.g);
-  return { ...j, color, skill, lane, marks: [], n: new THREE.Vector3(0, 1, 0), inp: { steer: 0, gas: 0, brake: 0, hand: 0, boost: 0 } };
+  return { ...j, color, skill, lane, marks: [], n: new THREE.Vector3(0, 1, 0), inp: { steer: 0, gas: 0, brake: 0, hand: 0, boost: 0, park: 0 } };
 }
 function place(c, prog, lane) {
   const N = world.N, i = ((Math.round(prog) % N) + N) % N, p = world.path[i];
-  Object.assign(c, { x: p.x - p.dz * lane, z: p.z + p.dx * lane, yaw: Math.atan2(p.dx, p.dz), vx: 0, vz: 0, vy: 0, yr: 0, idx: i, prog, air: 0, slip: 0, speed: 0, vf: 0, stuck: 0, steerA: 0, spin: 0, roll: 0, pitch: 0, squat: 0, sqV: 0, off: 0, marks: [] });
+  Object.assign(c, { x: p.x - p.dz * lane, z: p.z + p.dx * lane, yaw: Math.atan2(p.dx, p.dz), vx: 0, vz: 0, vy: 0, yr: 0, idx: i, prog, air: 0, slip: 0, speed: 0, vf: 0, stuck: 0, steerA: 0, spin: 0, roll: 0, pitch: 0, squat: 0, sqV: 0, burst: 0, lock: 0, off: 0, marks: [] });
   c.y = world.height(c.x, c.z); c.gy = c.y;
 }
 function grid() {
@@ -88,21 +92,24 @@ const fv = new THREE.Vector3(), lv = new THREE.Vector3(), uv = new THREE.Vector3
 function drive(c, dt) {
   const T = world.T, I = c.inp, fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), rx = -fz, rz = fx;
   let vf = c.vx * fx + c.vz * fz, vr = c.vx * rx + c.vz * rz;
-  const spd = Math.hypot(vf, vr), onIce = world.ice && c.gy < .06, rough = c.off > HALF_ROAD + 2.5;
-  const grip = T.grip * (onIce ? .42 : 1) * (I.hand ? .55 : 1) * (rough ? .85 : 1), ground = c.air < .08;
-  c.onIce = onIce; c.steerA += (I.steer - c.steerA) * Math.min(1, dt * 9);
+  const spd = Math.hypot(vf, vr), onIce = world.ice && c.gy < .06, wet = world.water && c.gy < -.12, rough = c.off > HALF_ROAD + 2.5;
+  const grip = T.grip * (onIce ? .42 : 1) * (I.park ? .38 : I.hand ? .55 : 1) * (rough ? .85 : 1), ground = c.air < .08;
+  c.onIce = onIce; c.wet = wet; c.lock += ((I.park ? 1 : 0) - c.lock) * Math.min(1, dt * 14); c.steerA += (I.steer - c.steerA) * Math.min(1, dt * 9);
   const s = Math.atan2(vr, Math.abs(vf) + 1.5); c.slip = s;
   const boosting = I.boost && c.boost > 0 && vf > 2; c.boosting = boosting;
   if (boosting) c.boost = Math.max(0, c.boost - dt * .3);
   if (ground) {
     const top = T.top * c.skill * (boosting ? 1.28 : 1) * (rough ? .72 : 1);
-    vf += I.gas * (15 * (onIce ? .75 : 1) + (boosting ? 13 : 0)) * Math.max(-.6, 1 - vf / top) * dt;
+    vf += I.gas * (1 - c.lock) * (15 * (onIce ? .75 : 1) + (boosting ? 13 : 0)) * Math.max(-.6, 1 - vf / top) * dt;
     if (I.brake) vf += (vf > .5 ? -22 * (onIce ? .5 : 1) : vf > -10 ? -8 : 0) * dt;
     if (I.hand) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 4.5 * dt);
+    // hand brake: the rear wheels lock, so the jeep sheds speed and the tail swings round
+    if (I.park) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 12.5 * (onIce ? .5 : 1) * dt);
+    if (wet) vf -= vf * .45 * dt;
     vf -= vf * (I.gas ? .03 : .28) * dt + (fx * c.n.x + fz * c.n.z) * -G * .6 * dt;
     const dv = clamp(-vr * 9 * dt, -grip * dt, grip * dt); vr += dv;
     vf += Math.abs(dv) * .42 * Math.abs(Math.sin(s)) * Math.sign(vf) * I.gas;
-    const want = -c.steerA * (1.5 + (I.hand ? .65 : 0)) * clamp(Math.abs(vf) / 8, 0, 1) * Math.sign(vf) * (1 - .3 * Math.min(spd / 45, 1)) - s * 1.7 * clamp(spd / 8, 0, 1) * (vf > 0 ? 1 : 0);
+    const want = -c.steerA * (1.5 + (I.park ? 1.5 : I.hand ? .65 : 0)) * clamp(Math.abs(vf) / 8, 0, 1) * Math.sign(vf) * (1 - .3 * Math.min(spd / 45, 1)) - s * (I.park ? .55 : 1.7) * clamp(spd / 8, 0, 1) * (vf > 0 ? 1 : 0);
     c.yr += (want - c.yr) * Math.min(1, dt * 7);
   } else c.yr *= 1 - dt * .5;
   c.yaw += c.yr * dt; c.vx = fx * vf + rx * vr; c.vz = fz * vf + rz * vr;
@@ -113,7 +120,7 @@ function drive(c, dt) {
   const gy = (h[0] + h[1] + h[2] + h[3]) / 4, rate = clamp((gy - c.gy) / dt, -20, 9); c.gy = gy;
   c.vy -= G * dt; c.y += c.vy * dt;
   if (c.y <= gy) {
-    if (c.air > .3) { c.sqV -= Math.min(-c.vy * .32, 4); for (let i = 0; i < 12; i++) puff(c.x + (Math.random() - .5) * 3, gy + .2, c.z + (Math.random() - .5) * 3, c.vx * .5 + (Math.random() - .5) * 7, 1 + Math.random() * 2.5, c.vz * .5 + (Math.random() - .5) * 7, .9, .9, .6); if (c === me) thud(.5); }
+    if (c.air > .3) { c.sqV -= Math.min(-c.vy * .32, 4); c.burst = 1; for (let i = 0; i < 12; i++) puff(c.x + (Math.random() - .5) * 3, gy + .2, c.z + (Math.random() - .5) * 3, c.vx * .5 + (Math.random() - .5) * 7, 1 + Math.random() * 2.5, c.vz * .5 + (Math.random() - .5) * 7, .9, .9, .6); if (c === me) thud(.5); }
     c.y = gy; c.vy = rate; c.air = 0;
   } else if (c.y - gy < .12 && c.vy < 1) { c.y = gy; c.vy = rate; c.air = 0; } else c.air += dt;
   if (c.air < .08) {
@@ -133,7 +140,7 @@ function drive(c, dt) {
   for (let k = -12; k <= 12; k++) { const i = (c.idx + k + N) % N, p = world.path[i], d = (c.x - p.x) ** 2 + (c.z - p.z) ** 2; if (d < bd) { bd = d; bi = i; } }
   let step = bi - c.idx; if (step > N / 2) step -= N; if (step < -N / 2) step += N;
   c.prog += step; c.idx = bi; c.off = Math.sqrt(bd);
-  c.spin += vf * dt / WHEEL_R + (I.gas && Math.abs(s) > .25 ? dt * 9 : 0);
+  c.spin += vf * dt / WHEEL_R + (I.gas && Math.abs(s) > .25 ? dt * 9 : 0); c.rear = (c.rear || 0) + (vf * dt / WHEEL_R + (I.gas && Math.abs(s) > .25 ? dt * 9 : 0)) * (1 - c.lock);
   const ar = clamp(c.yr * vf * .006, -.11, .11); c.roll += (ar - c.roll) * dt * 7;
   c.pitch += ((I.brake ? .05 : 0) - I.gas * .03 - (boosting ? .04 : 0) - c.pitch) * dt * 6;
   c.sqV += (-c.squat * 130 - c.sqV * 11) * dt; c.squat = clamp(c.squat + c.sqV * dt, -.3, .2);
@@ -144,7 +151,7 @@ function drive(c, dt) {
       const k = .25 + a * .9, x = c.x - fx * 1.7 + rx * w, z = c.z - fz * 1.7 + rz * w;
       puff(x, gy + .25, z, c.vx * .35 + rx * vr * .5 + (Math.random() - .5) * 4, 1.2 + Math.random() * 3 * k, c.vz * .35 + rz * vr * .5 + (Math.random() - .5) * 4, .45 + k * .8 * Math.random(), .6 + Math.random() * .7, .22 + k * .42);
     }
-    if (c === me || spd > 12) for (const w of [1, -1]) mark(c, w, c.x - fx * 1.5 + rx * w * 1.08, c.z - fz * 1.5 + rz * w * 1.08, clamp(.16 + a * .8, 0, .6) * (onIce ? .5 : 1));
+    if (!wet && (c === me || spd > 12)) for (const w of [1, -1]) mark(c, w, c.x - fx * 1.5 + rx * w * 1.08, c.z - fz * 1.5 + rz * w * 1.08, clamp(.16 + a * .8 + c.lock * .4, 0, .65) * (onIce ? .5 : 1));
   } else c.marks.length = 0, delete c.marks[-1];
 }
 
@@ -161,7 +168,7 @@ function steerAI(c, dt) {
   c.stuck = c.speed < 2.5 ? c.stuck + dt : 0;
   if (c.stuck > 2.5 || c.off > 45) recover(c);
 }
-function recover(c) { place(c, c.prog, clamp(c.lane, -4, 4)); c.y += 1; }
+function recover(c) { place(c, c.prog, clamp(c.lane, -4, 4)); c.y += 1; if (c === me) blur?.cut(); }
 
 function bump() {
   for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
@@ -181,12 +188,21 @@ function pose(c) {
     const [a, b] = WHEELS[i], plane = c.y + lv.y * a + fv.y * b;
     const t = WHEEL_R + (c.air > .08 ? -.16 : clamp((c.h ? c.h[i] : plane) - plane, -.2, .2)); w.steer.position.y += (t - w.steer.position.y) * .35;
     if (i < 2) w.steer.rotation.y = -clamp(c.steerA * .42 + clamp(c.slip, -.6, .6) * .7, -.6, .6);
-    w.spin.rotation.x = c.spin;
+    w.spin.rotation.x = i < 2 ? c.spin : c.rear || 0;
   });
-  c.tail.material.emissiveIntensity = c.inp.brake || c.inp.hand ? 3 : .7;
+  c.tail.material.emissiveIntensity = c.inp.brake || c.inp.hand || c.inp.park ? 3 : .7;
   c.flames.forEach(f => { f.visible = !!c.boosting; const k = 1 + Math.random() * .8; f.scale.set(k, k, 1); });
 }
-function copyPose(a, b) { b.position.copy(a.position); b.quaternion.copy(a.quaternion); b.children.forEach((k, i) => copyPose(a.children[i], k)); }
+// each jeep feeds two emitters behind its rear wheels
+function emit(dt) {
+  dust.ep.forEach((e, i) => {
+    const c = cars[i >> 1], w = i & 1 ? 1 : -1, fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), rx = -fz, rz = fx, vr = c.vx * rx + c.vz * rz, a = Math.min(Math.abs(c.slip), 1.1);
+    const on = c.air < .08 && c.speed > 3 ? clamp(c.speed / 16, 0, 1) : 0, slip = a * 3.6 + c.lock * 2.2 + (c.boosting ? .8 : 0);
+    e.set(c.x - fx * 1.75 + rx * w * 1.05, c.y + .18, c.z - fz * 1.75 + rz * w * 1.05, on * (.35 + slip + (c.wet ? 1.4 : 0)) * (c.onIce ? .45 : 1) + c.burst * 9);
+    dust.ev[i].set(c.vx * .42 + rx * vr * .45 - fx * 1.5, 1 + a * 1.6, c.vz * .42 + rz * vr * .45 - fz * 1.5, 1.1 + a * 2.4 + c.burst * 3 + (c.wet ? 2 : 0)); dust.wet[i] = c.wet ? 1 : 0;
+  });
+  for (const c of cars) c.burst = Math.max(0, c.burst - dt * 6);
+}
 
 // --- drift scoring
 const drift = { pts: 0, t: 0, idle: 0, best: 0 };
@@ -200,7 +216,7 @@ const mult = () => Math.min(5, 1 + Math.floor(drift.t / 1.4));
 
 // --- input
 const keys = {}, pad = { steer: 0 };
-const MAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'h', ShiftLeft: 'b', ShiftRight: 'b' };
+const MAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'h', ShiftLeft: 'b', ShiftRight: 'b', KeyX: 'x', KeyH: 'x' };
 addEventListener('keydown', e => {
   if (e.code === 'Escape' || e.code === 'KeyP') { if (mode === 'race') pause(); else if (mode === 'pause') resume(); }
   if (mode !== 'race') return;
@@ -214,7 +230,7 @@ const slide = e => { const r = sEl.getBoundingClientRect(), w = r.width / 2 - 34
 sEl.addEventListener('pointerdown', e => { sEl.setPointerCapture(e.pointerId); slide(e); });
 sEl.addEventListener('pointermove', e => { if (sEl.hasPointerCapture(e.pointerId)) slide(e); });
 for (const t of ['pointerup', 'pointercancel']) sEl.addEventListener(t, () => { pad.steer = 0; $('knob').style.transform = ''; });
-for (const k of ['drift', 'boost', 'brake']) {
+for (const k of ['drift', 'boost', 'brake', 'hand']) {
   const b = $('t' + k);
   b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); pad[k] = 1; b.classList.add('on'); });
   for (const t of ['pointerup', 'pointercancel']) b.addEventListener(t, () => { pad[k] = 0; b.classList.remove('on'); });
@@ -223,7 +239,7 @@ for (const t of ['contextmenu', 'gesturestart', 'dblclick']) document.addEventLi
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 function readInput() {
   const I = me.inp; I.steer = clamp((keys.r ? 1 : 0) - (keys.l ? 1 : 0) + Math.sign(pad.steer) * Math.abs(pad.steer) ** 1.3, -1, 1);
-  I.brake = keys.d || pad.brake ? 1 : 0; I.gas = keys.u || coarse && !I.brake ? 1 : 0; I.hand = keys.h || pad.drift ? 1 : 0; I.boost = keys.b || pad.boost ? 1 : 0;
+  I.brake = keys.d || pad.brake ? 1 : 0; I.gas = keys.u || coarse && !I.brake ? 1 : 0; I.hand = keys.h || pad.drift ? 1 : 0; I.boost = keys.b || pad.boost ? 1 : 0; I.park = keys.x || pad.hand ? 1 : 0;
 }
 
 // --- sound
@@ -271,7 +287,7 @@ function film(dt, snap) {
   if (mode === 'menu') {
     orbit += dt * .16; const a = me.yaw + .75 + Math.sin(orbit) * .55, d = tall ? 10 : 7.2;
     cam.position.set(me.x + Math.sin(a) * d, 0, me.z + Math.cos(a) * d); cam.position.y = Math.max(me.y + 1.5, world.height(cam.position.x, cam.position.z) + .7);
-    cam.lookAt(me.x, me.y + (tall ? -.5 : -.1), me.z); cam.fov = tall ? 62 : 50; cam.updateProjectionMatrix(); return;
+    cam.lookAt(me.x, me.y + (tall ? -1.5 : -.1), me.z); cam.fov = tall ? 62 : 50; cam.updateProjectionMatrix(); return;
   }
   // look partly where the jeep points and partly where it travels, so a slide shows its side
   const w = clamp(me.speed / 10, 0, 1) * (me.vf > -1 ? .6 : 0), sp = me.speed || 1;
@@ -290,19 +306,20 @@ function load() {
     if (world) { scene.remove(world.group); world.dispose(); }
     world = makeWorld(track, renderer); scene.add(world.group); const T = world.T;
     scene.environment = world.env; scene.fog = new THREE.Fog(T.fog, 60, T.fogFar); pmat.uniforms.c.value.set(T.puff); ink.set(T.rut).multiplyScalar(.6);
+    world.mirrorTex.value = mirror.tex; blur?.cut();
+    if (dust) { dust.U.th.value = world.heights; dust.D.c.value.set(T.puff); dust.D.sun.value.set(T.sun); dust.U.wind.value.set(track === 'snow' ? .8 : 2.4, .1, .4); dust.reset(); }
     flakes.material.color.set(T.puff); sc.fill(0); sgeo.attributes.color.needsUpdate = true; for (const q of pv) q.t = 0;
     if (!cars.length) dress(); toMenu(); document.body.classList.remove('loading');
   }, 30);
 }
 function dress() {
   for (const c of cars) { scene.remove(c.g); c.g.traverse(o => { if (o.material) { if (o.material.map !== glowTex) o.material.map?.dispose(); o.material.dispose(); } }); }
-  if (mirror) scene.remove(mirror);
   const rest = PAINTS.filter((_, i) => i !== paint), nums = ['12', '58', '93'];
   me = addCar(PAINTS[paint][0], '77', 1, 0); cars = [me, ...nums.map((n, i) => addCar(rest[i][0], n, 1, [-3.2, 3.2, .6][i]))]; cars.forEach((c, i) => c.base = [1, .97, .93, .89][i]);
-  mirror = new THREE.Group(); mirror.scale.y = -1; const g = me.g.clone(); g.traverse(o => o.castShadow = false); mirror.add(g); scene.add(mirror);
+  blur?.track(cars.flatMap(c => c.moving));
 }
 function toMenu() { mode = 'menu'; document.body.classList.remove('race', 'end'); $('done').hidden = $('paused').hidden = true; grid(); me.base = .8; place(me, 6, 0); picks(); }
-function start() { sound(); me.base = me.skill = 1; grid(); mode = 'race'; count = 3.6; clock = 0; document.body.classList.remove('end'); document.body.classList.add('race'); $('done').hidden = $('paused').hidden = true; cx = Math.sin(me.yaw); cz = Math.cos(me.yaw); pad.steer = 0; for (const k in keys) keys[k] = 0; film(0, true); document.activeElement?.blur(); }
+function start() { sound(); me.base = me.skill = 1; grid(); mode = 'race'; count = 3.6; clock = 0; document.body.classList.remove('end'); document.body.classList.add('race'); $('done').hidden = $('paused').hidden = true; cx = Math.sin(me.yaw); cz = Math.cos(me.yaw); pad.steer = 0; for (const k in keys) keys[k] = 0; film(0, true); blur?.cut(); document.activeElement?.blur(); }
 function pause() { if (mode !== 'race') return; mode = 'pause'; $('paused').hidden = false; hum(); $('resume').focus(); }
 function resume() { mode = 'race'; $('paused').hidden = true; document.activeElement?.blur(); }
 function finish() {
@@ -316,13 +333,15 @@ function finish() {
 function picks() {
   document.querySelectorAll('#tracks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === track));
   document.querySelectorAll('#paints button').forEach((b, i) => b.setAttribute('aria-pressed', i === paint));
-  $('mute').textContent = 'Sound: ' + (muted ? 'off' : 'on');
+  $('gfx').textContent = 'Graphics: ' + (full ? 'full' : 'fast'); $('mute').textContent = 'Sound: ' + (muted ? 'off' : 'on');
 }
 $('paints').innerHTML = PAINTS.map(([c, n]) => `<button aria-label="${n}" style="background:${c}"></button>`).join('');
 document.querySelectorAll('#paints button').forEach((b, i) => b.addEventListener('click', () => { if (!world || i === paint) return; paint = i; store.set('paint', i); dress(); toMenu(); }));
 document.querySelectorAll('#tracks button').forEach(b => b.addEventListener('click', () => { if (b.dataset.t === track) return; track = b.dataset.t; store.set('track', track); load(); }));
 const on = (id, f) => $(id).addEventListener('click', f);
 on('go', start); on('again', start); on('restart', start); on('other', toMenu); on('quit', toMenu); on('pausebtn', pause); on('resume', resume);
+function setFull(v, keep) { full = v; if (keep) store.set('full', v); blur?.cut(); ratio = Math.min(devicePixelRatio || 1, v ? 1.75 : 1.5); renderer.setPixelRatio(ratio); resize(); picks(); }
+on('gfx', () => setFull(!full, true));
 on('mute', () => { muted = !muted; store.set('muted', muted); if (au) au.out.gain.value = muted ? 0 : .5; picks(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); au?.c.suspend(); } else au?.c.resume(); });
 
@@ -334,8 +353,8 @@ function tick(dt) {
   }
   if (racing && !hold) { clock += dt; me.lapT += dt; }
   for (const c of cars) {
-    if (c === me && racing && !auto) readInput(); else steerAI(c, dt);
-    if (hold) { c.inp.gas = c.inp.boost = c.inp.hand = 0; c.inp.brake = 0; c.inp.steer = 0; }
+    if (c === me && racing && !auto) readInput(); else { c.inp.park = 0; steerAI(c, dt); }
+    if (hold) { c.inp.gas = c.inp.boost = c.inp.hand = c.inp.park = 0; c.inp.brake = 0; c.inp.steer = 0; }
     const was = Math.floor(c.prog / world.N); drive(c, dt);
     const lap = Math.floor(c.prog / world.N);
     if (racing && lap > was && lap > 0 && c === me && lap > me.lapDone) { me.lapDone = lap; me.best = me.best ? Math.min(me.best, me.lapT) : me.lapT; if (lap < LAPS) { say('Final lap', 1.4); beep(660, .3); me.lapT = 0; } }
@@ -353,16 +372,18 @@ function frame(now) {
   if (mode !== 'pause') {
     const n = Math.max(1, Math.ceil(dt * 90)); for (let i = 0; i < n && dt > 0; i++) tick(dt / n);
     for (const c of cars) pose(c);
-    mirror.visible = world.ice && me.gy < .6; if (mirror.visible) copyPose(me.g, mirror.children[0]);
-    film(dt); stepPuffs(dt); stepFlakes(dt);
+    film(dt); world.wave.value += dt; if (dust) { emit(dt); dust.step(dt, clock + now / 1000); } else stepPuffs(dt);
+    for (const b of world.blocks) { const s = b.boundingSphere; b.visible = Math.hypot(s.center.x - cam.position.x, s.center.z - cam.position.z) < s.radius + (full ? 95 : 45); } stepFlakes(dt);
     world.sky.position.copy(cam.position); world.sky.material.uniforms.t.value += dt;
     world.sun.target.position.set(me.x, me.y, me.z); world.sun.position.copy(world.sun.target.position).addScaledVector(world.sunDir, 80);
-    pmat.uniforms.k.value = renderer.domElement.height / (2 * Math.tan(cam.fov / 114.6));
+    pmat.uniforms.k.value = renderer.domElement.height / (2 * Math.tan(cam.fov / 114.6)); if (dust) dust.D.k.value = pmat.uniforms.k.value;
     if (mode === 'race') readouts(now); hum();
     // drop resolution on slower phones
-    if (raw < .2) { slow += raw; if (++frames === 90) { if (slow / 90 > .024 && ratio > .8) { ratio = Math.max(.8, ratio * .8); renderer.setPixelRatio(ratio); resize(); } slow = frames = 0; } }
+    if (raw < .2) { slow += raw; if (++frames === 90) { if (slow / 90 > .024) { if (full && ratio <= 1) setFull(false); else if (ratio > .8) { ratio = Math.max(.8, ratio * .8); renderer.setPixelRatio(ratio); resize(); } } slow = frames = 0; } }
   }
-  renderer.render(scene, cam);
+  scene.updateMatrixWorld(); cam.updateMatrixWorld();
+  mirror.draw(scene, cam, world, [...world.lakes, skid, flakes, dust ? dust.pts : puffs, ...world.blocks]);
+  if (full && blur) blur.draw(scene, cam, mode === 'pause' ? 0 : dt, !calm); else { renderer.setRenderTarget(null); renderer.render(scene, cam); }
 }
 window.rally = { get state() { return { mode, clock, track, cars, me, world, drift, rank: me && rank(me) }; }, tick, autopilot(v) { auto = v; } };
 Promise.race([document.fonts?.load('700 20px "Passion One"') ?? 0, new Promise(r => setTimeout(r, 1500))]).catch(() => {}).then(() => { load(); requestAnimationFrame(frame); });

@@ -8,7 +8,7 @@ const wheelGeo = (() => {
   parts.push([new THREE.CylinderGeometry(.37, .37, .3, 18).rotateZ(Math.PI / 2), '#2c2a33']);
   for (let i = 0; i < 6; i++) for (const s of [-1, 1]) parts.push([new THREE.BoxGeometry(.05, .3, .09).translate(s * .18, .18, 0).rotateX(i / 6 * Math.PI * 2), '#8d8b99']);
   for (const s of [-1, 1]) parts.push([new THREE.CylinderGeometry(.09, .09, .06, 10).rotateZ(Math.PI / 2).translate(s * .2, 0, 0), '#d8d6e0']);
-  return mergeGeo(parts);
+  return mergeGeo(parts, { '#1b1a20': [.92, 0], '#131217': [.85, 0], '#2c2a33': [.45, .8], '#8d8b99': [.28, 1], '#d8d6e0': [.15, 1] });
 })();
 const ringGeo = mergeGeo([-1, 1].map(s => [new THREE.TorusGeometry(.385, .03, 6, 26).rotateY(Math.PI / 2).translate(s * .245, 0, 0), '#ffffff']));
 
@@ -58,10 +58,10 @@ function makeJeep(paint, number) {
   dark.push([new THREE.SphereGeometry(.17, 12, 9).translate(.28, 1.72, -.35), '#f4f1ea'], [new THREE.BoxGeometry(.24, .09, .1).translate(.28, 1.72, -.22), '#17161c'], [new THREE.BoxGeometry(.4, .45, .3).translate(.28, 1.36, -.4), '#d24a2a']);
   dark.push([new THREE.TorusGeometry(.34, .15, 8, 18).rotateX(Math.PI / 2).translate(0, 1.66, -1.75), '#1b1a20']);
 
-  const g = new THREE.Group(), hull = new THREE.Group(); g.add(hull);
-  const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; hull.add(m); return m; };
-  add(mergeGeo(body), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .34, metalness: .15, envMapIntensity: .8 }));
-  add(mergeGeo(dark), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: .25, envMapIntensity: .8 }));
+  const moving = [], g = new THREE.Group(), hull = new THREE.Group(); g.add(hull);
+  const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; hull.add(m); moving.push(m); return m; };
+  add(mergeGeo(body), new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, metalness: .25, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: 1 }));
+  add(mergeGeo(dark, { [K]: [.55, .3], [M]: [.3, .95], '#a9a6b4': [.38, 1], '#d9d6e2': [.12, 1], '#ff5a2b': [.35, .1], '#17161c': [.8, 0], '#f4f1ea': [.15, 0], '#d24a2a': [.9, 0], '#1b1a20': [.92, 0] }), surfaceMat({ envMapIntensity: 1 }));
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.12, .78), new THREE.MeshStandardMaterial({ color: '#2b3550', transparent: true, opacity: .45, roughness: .08, side: THREE.DoubleSide })); glass.position.set(0, 1.69, .48); glass.rotation.x = -.66; hull.add(glass);
 
   const c = document.createElement('canvas'); c.width = 256; c.height = 96; const q = c.getContext('2d');
@@ -81,10 +81,10 @@ function makeJeep(paint, number) {
   glow(.36, 1, 2.4, .9, '#fff0cc', .5); glow(-.36, 1, 2.4, .9, '#fff0cc', .5);
   const flames = [-.25, .25].map(x => { const f = glow(x, .95, -2.5, 1, '#ff8a2b', 1); f.visible = false; return f; });
 
-  const wm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85 }), rm = lit(paint, .55);
+  const wm = surfaceMat(), rm = lit(paint, .55);
   const wheels = WHEELS.map(([x, z]) => {
-    const steer = new THREE.Group(), spin = new THREE.Group(), t = new THREE.Mesh(wheelGeo, wm); t.castShadow = true;
+    const steer = new THREE.Group(), spin = new THREE.Group(), t = new THREE.Mesh(wheelGeo, wm); t.castShadow = true; moving.push(t);
     spin.add(t, new THREE.Mesh(ringGeo, rm)); steer.add(spin); steer.position.set(x, WHEEL_R, z); g.add(steer); return { steer, spin };
   });
-  return { g, hull, wheels, tail, flames };
+  return { g, moving, hull, wheels, tail, flames };
 }

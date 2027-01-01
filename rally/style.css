@@ -40,6 +40,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #touch button.on{background:#fff;color:#21160a}
 #tdrift{right:18px;bottom:26px;width:104px;height:104px;font-size:24px;background:#ffc51fe0;color:#21160a;border-color:#fff8}
 #tboost{right:130px;bottom:22px;width:76px;height:76px}
+#thand{right:112px;bottom:106px;width:80px;height:80px;line-height:1.05;background:#d8351ee0}
 #tbrake{right:34px;bottom:142px;width:70px;height:70px}
 .touch #dash{right:0;left:0;margin:auto;bottom:10px;width:130px;text-align:center}
 .touch #dash b{font-size:44px}

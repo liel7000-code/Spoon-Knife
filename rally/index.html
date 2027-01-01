@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Snow and sand rally</title>
-<meta name="claude:search" content="A 3D off-road racing game played in the browser. Pick a snow track with frozen lakes or a desert track with dunes, choose a jeep colour, then race three rival buggies and hold long drifts to earn points and boost. Works with touch or keyboard. Low-poly dusk scenery, arcade rally drifting, similar to kart and dirt racers.">
+<meta name="claude:search" content="A 3D off-road racing game played in the browser. Pick a snow track with reflective frozen lakes or a desert track with dunes and a water crossing, choose a jeep colour, then race three rival buggies and use the hand brake, and hold long drifts to earn points and boost. Works with touch or keyboard. Low-poly dusk scenery, arcade rally drifting, similar to kart and dirt racers.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Passion+One:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -24,6 +24,7 @@
 <div id="touch">
   <div id="steer" aria-label="Steering pad"><i id="knob"></i></div>
   <button id="tbrake">Brake</button>
+  <button id="thand">Hand brake</button>
   <button id="tboost">Boost</button>
   <button id="tdrift">Drift</button>
 </div>
@@ -44,6 +45,7 @@
   <button id="resume" class="main">Resume</button>
   <button id="restart">Restart</button>
   <button id="mute">Sound: on</button>
+  <button id="gfx">Graphics: full</button>
   <button id="quit">Change track</button>
 </section>
 
@@ -58,6 +60,7 @@
 <script src="three.min.js"></script>
 <script src="world.js"></script>
 <script src="jeep.js"></script>
+<script src="fx.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
